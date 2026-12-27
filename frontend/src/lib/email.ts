@@ -15,16 +15,46 @@ function escapeHtml(raw: string): string {
 }
 
 export function isEmailConfigured(): boolean {
-  return Boolean(
+  const smtpConfigured = Boolean(
     process.env.EMAIL_SERVER_HOST?.trim() &&
       process.env.EMAIL_SERVER_USER?.trim() &&
       process.env.EMAIL_SERVER_PASSWORD?.trim() &&
       process.env.EMAIL_FROM?.trim()
   );
+  const gmailOAuthConfigured = Boolean(
+    process.env.CLIENT_ID?.trim() &&
+      process.env.CLIENT_SECRET?.trim() &&
+      process.env.REFRESH_TOKEN?.trim() &&
+      process.env.EMAIL_USER?.trim() &&
+      process.env.EMAIL_FROM?.trim()
+  );
+  return smtpConfigured || gmailOAuthConfigured;
 }
 
 function createTransporter() {
   const port = Number(process.env.EMAIL_SERVER_PORT || 587);
+  const oauthConfigured = Boolean(
+    process.env.CLIENT_ID?.trim() &&
+      process.env.CLIENT_SECRET?.trim() &&
+      process.env.REFRESH_TOKEN?.trim() &&
+      process.env.EMAIL_USER?.trim()
+  );
+
+  if (oauthConfigured) {
+    return nodemailer.createTransport({
+      host: process.env.EMAIL_SERVER_HOST?.trim() || "smtp.gmail.com",
+      port,
+      secure: port === 465,
+      auth: {
+        type: "OAuth2",
+        user: process.env.EMAIL_USER?.trim(),
+        clientId: process.env.CLIENT_ID?.trim(),
+        clientSecret: process.env.CLIENT_SECRET?.trim(),
+        refreshToken: process.env.REFRESH_TOKEN?.trim(),
+      },
+    });
+  }
+
   return nodemailer.createTransport({
     host: process.env.EMAIL_SERVER_HOST?.trim(),
     port,

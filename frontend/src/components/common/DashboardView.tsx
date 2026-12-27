@@ -123,7 +123,7 @@ export function DashboardView({ user, isPreview = false }: DashboardViewProps) {
       label: "Verify your email address",
       detail: verifiedDate
         ? `Verified on ${verifiedDate}`
-        : "Check your inbox for the verification link (requires SMTP setup)",
+        : "Check your inbox for the verification link (requires email delivery setup)",
       done: Boolean(user.emailVerifiedAt),
       href: null,
     },
@@ -256,12 +256,19 @@ export function DashboardView({ user, isPreview = false }: DashboardViewProps) {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3 shrink-0">
             <Link
               href="/nutriher"
               className="inline-flex items-center justify-center gap-2 min-h-[46px] rounded-full bg-[#347d69] hover:bg-[#266151] px-6 py-2.5 text-sm font-semibold text-white shadow-card transition-all duration-200 hover:-translate-y-0.5"
             >
               Explore NutriHer (12)
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/mentalwellbeing"
+              className="inline-flex items-center justify-center gap-2 min-h-[46px] rounded-full bg-[#C978A5] hover:bg-[#A477BD] px-6 py-2.5 text-sm font-semibold text-white shadow-card transition-all duration-200 hover:-translate-y-0.5"
+            >
+              Explore Mental Wellbeing
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
