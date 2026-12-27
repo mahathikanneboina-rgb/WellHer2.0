@@ -11,20 +11,23 @@ import {
   type ReactNode,
 } from "react";
 import {
+  BarChart3,
   Bell,
+  BookHeart,
   BookOpen,
   Brain,
-  CalendarClock,
   ChevronDown,
-  HeartPulse,
-  Home,
+  Flower2,
   LayoutGrid,
   LogOut,
   Menu,
-  Salad,
+  MessageSquareHeart,
+  Moon,
   Search,
+  SmilePlus,
   Sparkles,
   User,
+  Wind,
   X,
 } from "lucide-react";
 import {
@@ -39,31 +42,61 @@ interface MentalWellbeingShellProps {
 }
 
 const SIDEBAR_ITEMS = [
-  { href: "/", label: "Home", icon: Home, exact: true },
-  { href: "/dashboard", label: "Dashboard", icon: LayoutGrid, exact: false },
-  { href: "/nutritech", label: "Nutrition", icon: Salad, exact: false },
-  { href: "/femtech", label: "FemTech", icon: HeartPulse, exact: false },
+  { href: "/mentalwellbeing", label: "Overview", icon: LayoutGrid, exact: true },
   {
-    href: "/mentalwellbeing",
-    label: "Mental Wellbeing",
-    icon: Brain,
-    exact: true,
-    accent: true,
+    href: "/mentalwellbeing/check-in",
+    label: "HERMind Check-In",
+    icon: SmilePlus,
+    exact: false,
+  },
+  {
+    href: "/mentalwellbeing/practices",
+    label: "Mindful Moments",
+    icon: Flower2,
+    exact: false,
   },
   {
     href: "/mentalwellbeing/life-stage",
     label: "Life-Stage Guide",
-    icon: Sparkles,
+    icon: Brain,
     exact: false,
   },
   {
-    href: "#reminders",
-    label: "My Reminders",
-    icon: CalendarClock,
+    href: "/mentalwellbeing/sleep",
+    label: "Sleep Tracker",
+    icon: Moon,
     exact: false,
-    isRemindersTrigger: true,
   },
-  { href: "/complete-profile", label: "Profile", icon: User, exact: false },
+  {
+    href: "/mentalwellbeing/stress",
+    label: "Stress Monitor",
+    icon: Wind,
+    exact: false,
+  },
+  {
+    href: "/mentalwellbeing/insights",
+    label: "Wellness Insights",
+    icon: BarChart3,
+    exact: false,
+  },
+  {
+    href: "/mentalwellbeing/journal",
+    label: "Private Journal",
+    icon: BookHeart,
+    exact: false,
+  },
+  {
+    href: "/mentalwellbeing/assistant",
+    label: "AI Assistant",
+    icon: MessageSquareHeart,
+    exact: false,
+  },
+  {
+    href: "/mentalwellbeing/resources",
+    label: "Resources & Safety",
+    icon: BookOpen,
+    exact: false,
+  },
 ] as const;
 
 export function MentalWellbeingShell({
@@ -141,30 +174,12 @@ export function MentalWellbeingShell({
   };
 
   const renderSidebarNav = (onNavigate?: () => void) => (
-    <nav aria-label="WellHer module navigation" className="space-y-1.5">
+    <nav aria-label="Mental Wellbeing navigation" className="space-y-1">
       {SIDEBAR_ITEMS.map((item) => {
         const Icon = item.icon;
         const isActive = item.exact
           ? pathname === item.href
-          : item.href !== "#reminders" &&
-            (pathname === item.href || pathname.startsWith(`${item.href}/`));
-
-        if ("isRemindersTrigger" in item && item.isRemindersTrigger) {
-          return (
-            <button
-              key={item.label}
-              type="button"
-              onClick={() => {
-                setRemindersOpen((open) => !open);
-                onNavigate?.();
-              }}
-              className="w-full flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium text-[#5A3F61] hover:bg-[#FBEAF2] hover:text-[#3E2245] transition-colors cursor-pointer text-left"
-            >
-              <Icon className="h-4.5 w-4.5 shrink-0 text-[#8B638F]" aria-hidden="true" />
-              <span>{item.label}</span>
-            </button>
-          );
-        }
+          : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
         return (
           <Link
@@ -172,15 +187,15 @@ export function MentalWellbeingShell({
             href={item.href}
             onClick={onNavigate}
             aria-current={isActive ? "page" : undefined}
-            className={`flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium transition-all ${
+            className={`flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium transition-all ${
               isActive
-                ? "bg-gradient-to-r from-[#EA9BC0] to-[#DE85AE] text-white shadow-[0_8px_18px_-10px_rgba(196,95,143,0.65)]"
-                : "text-[#5A3F61] hover:bg-[#FBEAF2] hover:text-[#3E2245]"
+                ? "bg-[#FCEAF3] border border-[#F0C8DC] text-[#A24174] shadow-xs"
+                : "border border-transparent text-[#5A3F61] hover:bg-[#FDF4F8] hover:text-[#3E2245]"
             }`}
           >
             <Icon
-              className={`h-4.5 w-4.5 shrink-0 ${
-                isActive ? "text-white" : "text-[#8B638F]"
+              className={`h-4 w-4 shrink-0 ${
+                isActive ? "text-[#C45C92]" : "text-[#8B638F]"
               }`}
               aria-hidden="true"
             />
@@ -193,72 +208,24 @@ export function MentalWellbeingShell({
 
   return (
     <div className="min-h-[calc(100vh-4rem)] w-full bg-gradient-to-br from-[#FDF0F6] via-[#FFF9F7] to-[#F5EEFA]">
-      <div className="mx-auto max-w-[1440px] flex flex-col lg:flex-row">
-        {/* Desktop Left Sidebar */}
-        <aside className="hidden lg:flex lg:w-[250px] shrink-0 flex-col justify-between border-r border-[#F0D8E4] bg-[#FEF4F8]/95 px-4 py-6 min-h-[calc(100vh-4rem)]">
-          <div className="space-y-7">
-            {/* WellHer lotus logo */}
-            <Link
-              href="/mentalwellbeing"
-              className="flex flex-col items-center text-center gap-1.5 rounded-2xl px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C985AC]"
-            >
-              <span className="h-14 w-14 rounded-2xl bg-gradient-to-br from-[#FCE4EF] via-white to-[#EFE3F7] border border-[#ECCBD9] flex items-center justify-center shadow-sm">
-                <svg
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  aria-hidden="true"
-                  className="h-10 w-10"
-                >
-                  {/* Outer blush petals */}
-                  <path
-                    d="M24 34C15.5 32.5 9.5 26 9 18C15.5 18.5 20.5 23 24 30.5V34Z"
-                    fill="#E998BE"
-                    fillOpacity="0.88"
-                  />
-                  <path
-                    d="M24 34C32.5 32.5 38.5 26 39 18C32.5 18.5 27.5 23 24 30.5V34Z"
-                    fill="#C998D8"
-                    fillOpacity="0.88"
-                  />
-                  {/* Inner soft petals */}
-                  <path
-                    d="M24 33C18.5 29.5 15.5 23 17 15C21 17.5 23.2 22.5 24 29.5V33Z"
-                    fill="#F4B7D2"
-                  />
-                  <path
-                    d="M24 33C29.5 29.5 32.5 23 31 15C27 17.5 24.8 22.5 24 29.5V33Z"
-                    fill="#DFBBE9"
-                  />
-                  {/* Center lotus bloom */}
-                  <path
-                    d="M24 9C27.8 14.5 28.5 22 24 31C19.5 22 20.2 14.5 24 9Z"
-                    fill="#C76797"
-                  />
-                  {/* Subtle sage base accent */}
-                  <path
-                    d="M17 36.5C19.5 35 21.8 34.5 24 34.5C26.2 34.5 28.5 35 31 36.5"
-                    stroke="#7D9B83"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-              <span className="font-display text-xl font-semibold tracking-tight text-[#3E2245]">
-                Well<span className="text-[#B85A84]">Her</span>
-              </span>
-              <span className="text-[11px] font-medium text-[#8B6D8E]">
+      <div className="mx-auto max-w-[1440px] flex flex-col lg:flex-row gap-6 lg:px-6 lg:py-6">
+        {/* Desktop Left Sidebar — Mental Wellbeing features only */}
+        <aside className="hidden lg:block lg:w-64 shrink-0">
+          <div className="sticky top-24 rounded-3xl border border-[#F0D8E4] bg-white p-4 shadow-[0_6px_24px_-12px_rgba(130,48,98,0.14)] space-y-4">
+            <div className="px-3 pb-3 border-b border-[#F3E2EC]">
+              <p className="text-sm font-semibold text-[#A24174]">
                 Mental Wellbeing
-              </span>
-            </Link>
+              </p>
+              <p className="text-xs text-[#8B6D8E] mt-0.5">
+                Gentle emotional &amp; mind care
+              </p>
+            </div>
 
             {renderSidebarNav()}
-          </div>
 
-          {/* Subtle bottom wellness card */}
-          <div className="mt-8 space-y-3">
-            <div className="rounded-3xl border border-[#EFD6E3] bg-gradient-to-br from-[#FBE8F1] to-[#F4EAF9] p-4 text-center space-y-1.5">
-              <span className="mx-auto h-8 w-8 rounded-full bg-white/80 border border-[#EBD2E0] flex items-center justify-center text-[#C46690]">
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
+            <div className="rounded-2xl border border-[#EFD6E3] bg-gradient-to-br from-[#FBE8F1] to-[#F4EAF9] p-3.5 text-center space-y-1">
+              <span className="mx-auto h-7 w-7 rounded-full bg-white/85 border border-[#EBD2E0] flex items-center justify-center text-[#C46690]">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
               <p className="text-xs font-semibold text-[#4B2A52]">
                 Your Mind, Our Priority
@@ -267,14 +234,6 @@ export function MentalWellbeingShell({
                 Private, gentle tracking built for your own pace.
               </p>
             </div>
-
-            <Link
-              href="/mentalwellbeing/resources"
-              className="flex items-center justify-center gap-2 rounded-2xl border border-[#EBD6E3] bg-white/80 px-3 py-2.5 text-xs font-medium text-[#6B4573] hover:bg-white transition-colors"
-            >
-              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              Safety &amp; Resources
-            </Link>
           </div>
         </aside>
 

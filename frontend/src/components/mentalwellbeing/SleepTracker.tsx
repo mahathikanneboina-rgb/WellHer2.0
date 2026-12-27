@@ -1,38 +1,16 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
-  Clock,
-  Lightbulb,
-  Loader2,
+  AlarmClock,
   Moon,
-  Pencil,
+  MoonStar,
+  RotateCcw,
   Sparkles,
-  Trash2,
-  TrendingUp,
+  Sun,
+  Sunrise,
 } from "lucide-react";
-import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import {
-  buildDateRangeKeys,
-  computeSleepDurationMinutes,
-  formatDurationHours,
-  formatShortDateLabel,
-  summarizeSleepRecords,
-} from "@/lib/mentalwellbeing/analytics";
-import { EmptyState } from "@/components/mentalwellbeing/EmptyState";
-import { SafetyBanner } from "@/components/mentalwellbeing/SafetyBanner";
 import type { SleepRecord } from "@/types/mentalWellbeing";
 
 interface SleepTrackerProps {
@@ -41,705 +19,288 @@ interface SleepTrackerProps {
   dbConfigured: boolean;
 }
 
-const SLEEP_HYGIENE_TIPS = [
-  "Keep a consistent wind-down cue—like dimming bright screens 30 minutes before bed.",
-  "Aim for a cool, quiet, comfortable sleeping space whenever possible.",
-  "Try gentle evening stretching (like Viparita Karani or Savasana) or slow 4-4-6 breathing.",
-  "Notice how daytime caffeine or late heavy meals affect your rest quality over time.",
-] as const;
+type CalculatorMode = "wake" | "bed" | "now";
+
+const FALL_ASLEEP_MINUTES = 15;
+
+function minutesFromTime(value: string) {
+  const [hours, minutes] = value.split(":").map(Number);
+  return hours * 60 + minutes;
+}
+
+function minutesToTime(totalMinutes: number) {
+  const normalized = ((totalMinutes % 1440) + 1440) % 1440;
+  const hours = Math.floor(normalized / 60);
+  const minutes = normalized % 60;
+  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+}
+
+function formatTime(value: string) {
+  const [hours, minutes] = value.split(":").map(Number);
+  const suffix = hours >= 12 ? "PM" : "AM";
+  const displayHours = hours % 12 || 12;
+  return `${displayHours}:${String(minutes).padStart(2, "0")} ${suffix}`;
+}
+
+function formatCurrentTime(date: Date) {
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  return `${hours}:${minutes}`;
+}
 
 export function SleepTracker({
   initialRecords,
   todayKey,
   dbConfigured,
 }: SleepTrackerProps) {
-  const [records, setRecords] = useState<SleepRecord[]>(initialRecords);
-  const existingToday =
-    initialRecords.find((item) => item.dateKey === todayKey) ?? null;
+  void initialRecords;
+  void todayKey;
+  void dbConfigured;
 
-  const [dateKey, setDateKey] = useState(todayKey);
-  const [bedtime, setBedtime] = useState(existingToday?.bedtime ?? "22:30");
-  const [wakeTime, setWakeTime] = useState(existingToday?.wakeTime ?? "06:45");
-  const [durationMinutes, setDurationMinutes] = useState<number>(
-    existingToday?.durationMinutes ??
-      computeSleepDurationMinutes("22:30", "06:45")
-  );
-  const [manualDuration, setManualDuration] = useState(false);
-  const [qualityScore, setQualityScore] = useState<number>(
-    existingToday?.qualityScore ?? 78
-  );
-  const [notes, setNotes] = useState(existingToday?.notes ?? "");
+  const [mode, setMode] = useState<CalculatorMode>("wake");
+  const [wakeTime, setWakeTime] = useState("06:30");
+  const [bedTime, setBedTime] = useState("23:00");
 
-  const [saving, setSaving] = useState(false);
-  const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
-  const [statusMessage, setStatusMessage] = useState<{
-    type: "success" | "error";
-    text: string;
-  } | null>(null);
-  const [chartRange, setChartRange] = useState<7 | 30>(7);
+  const currentTime = useMemo(() => formatCurrentTime(new Date()), [mode]);
 
-  const byDate = useMemo(() => {
-    const map = new Map<string, SleepRecord>();
-    for (const item of records) {
-      map.set(item.dateKey, item);
-    }
-    return map;
-  }, [records]);
-
-  const existingForDate = byDate.get(dateKey) ?? null;
-  const summary = useMemo(() => summarizeSleepRecords(records), [records]);
-  const latest = records[0] ?? null;
-
-  const loadDateIntoForm = (targetDate: string) => {
-    setDateKey(targetDate);
-    setStatusMessage(null);
-    const match = byDate.get(targetDate);
-    if (match) {
-      setBedtime(match.bedtime);
-      setWakeTime(match.wakeTime);
-      setDurationMinutes(match.durationMinutes);
-      setManualDuration(false);
-      setQualityScore(match.qualityScore);
-      setNotes(match.notes);
-    } else {
-      setBedtime("22:30");
-      setWakeTime("06:45");
-      setDurationMinutes(computeSleepDurationMinutes("22:30", "06:45"));
-      setManualDuration(false);
-      setQualityScore(75);
-      setNotes("");
-    }
-  };
-
-  const handleTimeChange = (nextBed: string, nextWake: string) => {
-    setBedtime(nextBed);
-    setWakeTime(nextWake);
-    if (!manualDuration) {
-      setDurationMinutes(computeSleepDurationMinutes(nextBed, nextWake));
-    }
-  };
-
-  const handleSubmit = async (event: React.FormEvent) => {
-    event.preventDefault();
-    setStatusMessage(null);
-    setSaving(true);
-
-    try {
-      const response = await fetch("/api/mentalwellbeing/sleep", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          dateKey,
-          bedtime,
-          wakeTime,
-          durationMinutes,
-          qualityScore,
-          notes,
-        }),
-      });
-
-      const payload = (await response.json()) as {
-        success: boolean;
-        data?: SleepRecord;
-        message?: string;
-      };
-
-      if (!response.ok || !payload.success || !payload.data) {
-        setStatusMessage({
-          type: "error",
-          text: payload.message ?? "Unable to save sleep record.",
-        });
-        return;
-      }
-
-      const saved = payload.data;
-      setRecords((prev) => {
-        const filtered = prev.filter((item) => item.dateKey !== saved.dateKey);
-        return [saved, ...filtered].sort((a, b) =>
-          b.dateKey.localeCompare(a.dateKey)
-        );
-      });
-      setStatusMessage({
-        type: "success",
-        text: existingForDate
-          ? `Updated sleep log for ${saved.dateKey}.`
-          : `Saved sleep log for ${saved.dateKey}.`,
-      });
-    } catch {
-      setStatusMessage({
-        type: "error",
-        text: "Network error while saving your sleep record.",
-      });
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const handleDelete = async (id: string) => {
-    setDeletingId(id);
-    setStatusMessage(null);
-    try {
-      const response = await fetch(`/api/mentalwellbeing/sleep/${id}`, {
-        method: "DELETE",
-      });
-      const payload = (await response.json()) as {
-        success: boolean;
-        message?: string;
-      };
-      if (!response.ok || !payload.success) {
-        setStatusMessage({
-          type: "error",
-          text: payload.message ?? "Unable to delete sleep record.",
-        });
-        return;
-      }
-      setRecords((prev) => prev.filter((item) => item.id !== id));
-      setConfirmDeleteId(null);
-      setStatusMessage({ type: "success", text: "Sleep record deleted." });
-    } catch {
-      setStatusMessage({
-        type: "error",
-        text: "Network error while deleting record.",
-      });
-    } finally {
-      setDeletingId(null);
-    }
-  };
-
-  const chartData = useMemo(() => {
-    const keys = buildDateRangeKeys(todayKey, chartRange);
-    return keys
-      .filter((key) => byDate.has(key))
-      .map((key) => {
-        const rec = byDate.get(key)!;
+  const calculatedTimes = useMemo(() => {
+    if (mode === "wake") {
+      const wakeMinutes = minutesFromTime(wakeTime);
+      return [6, 5, 4, 3].map((cycles) => {
+        const minutes =
+          wakeMinutes - FALL_ASLEEP_MINUTES - cycles * 90;
         return {
-          dateKey: key,
-          label: chartRange === 7 ? formatShortDateLabel(key) : key.slice(5),
-          hours: Number((rec.durationMinutes / 60).toFixed(1)),
-          quality: rec.qualityScore,
+          cycles,
+          time: minutesToTime(minutes),
+          label: `${cycles * 1.5} hr sleep`,
         };
       });
-  }, [byDate, chartRange, todayKey]);
+    }
+
+    if (mode === "bed") {
+      const bedMinutes = minutesFromTime(bedTime);
+      return [6, 5, 4, 3].map((cycles) => {
+        const minutes =
+          bedMinutes + FALL_ASLEEP_MINUTES + cycles * 90;
+        return {
+          cycles,
+          time: minutesToTime(minutes),
+          label: `${cycles * 1.5} hr sleep`,
+        };
+      });
+    }
+
+    const nowMinutes = minutesFromTime(formatCurrentTime(new Date()));
+    return [6, 5, 4, 3].map((cycles) => {
+      const minutes = nowMinutes + FALL_ASLEEP_MINUTES + cycles * 90;
+      return {
+        cycles,
+        time: minutesToTime(minutes),
+        label: `${cycles * 1.5} hr sleep`,
+      };
+    });
+  }, [bedTime, mode, wakeTime]);
+
+  const bestCycles = calculatedTimes[1];
+
+  const resetCalculator = () => {
+    setMode("wake");
+    setWakeTime("06:30");
+    setBedTime("23:00");
+  };
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E2D2EE] bg-white/90 px-3 py-1 text-xs font-medium text-[#6B4A87]">
-            <Moon className="h-3.5 w-3.5 text-[#8866AD]" aria-hidden="true" />
-            Sleep &amp; Stress Wellness Monitor &middot; Sleep
+            <MoonStar className="h-3.5 w-3.5 text-[#8866AD]" aria-hidden="true" />
+            Mental Wellbeing &middot; Rest
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#3E2245]">
-            Sleep Wellness Tracker
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#40243D]">
+            Smart Sleep Calculator
           </h1>
-          <p className="text-sm text-[#6E5673] max-w-2xl leading-relaxed">
-            Log your bedtime, wake-up time, duration, and perceived rest quality
-            to build steadier evening habits.
+          <p className="text-sm text-[#786477] max-w-2xl leading-relaxed">
+            Find a bedtime or wake-up time that follows 90-minute sleep cycles.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <Link
-            href="/mentalwellbeing/stress"
-            className="rounded-full border border-[#DFC7DE] bg-[#FAF2FA] px-4 py-1.5 text-xs font-semibold text-[#643C70] hover:bg-[#F3E2F4] transition-colors"
-          >
-            Open Stress Monitor
-          </Link>
-          <Link
-            href="/mentalwellbeing"
-            className="rounded-full border border-[#E6D0DF] bg-white px-4 py-1.5 text-xs font-semibold text-[#5A3463] hover:bg-[#FCEFF5] transition-colors"
-          >
-            Back to Hub
-          </Link>
-        </div>
+        <Link
+          href="/mentalwellbeing"
+          className="shrink-0 self-start sm:self-auto rounded-full border border-[#EADCEB] bg-white px-4 py-1.5 text-xs font-semibold text-[#5A3463] hover:bg-[#FFF5F8] transition-colors"
+        >
+          Back to Hub
+        </Link>
       </div>
 
-      {!dbConfigured && (
-        <div
-          role="status"
-          className="rounded-2xl border border-[#EFE0CC] bg-[#FFF9F2] px-4 py-3 text-xs text-[#735538]"
-        >
-          Database is not configured yet. Add{" "}
-          <code className="font-mono">MONGODB_URI</code> to{" "}
-          <code className="font-mono">frontend/.env.local</code> to persist
-          sleep records.
-        </div>
-      )}
-
-      {/* Top metric cards: Sleep Duration Card, Sleep Quality Card, Summary Card */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="rounded-[1.5rem] border border-[#E5D5EE] bg-white/95 p-5 shadow-[0_10px_24px_-18px_rgba(75,42,82,0.18)]">
-          <p className="text-xs font-semibold text-[#7A5D85] flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-[#8B68B0]" aria-hidden="true" />
-            Latest Sleep Duration
-          </p>
-          <p className="mt-2 font-display text-3xl font-semibold text-[#3E2245]">
-            {latest ? formatDurationHours(latest.durationMinutes) : "—"}
-          </p>
-          <p className="mt-1 text-xs text-[#84698B]">
-            {latest
-              ? `${latest.bedtime} → ${latest.wakeTime} (${latest.dateKey})`
-              : "Log last night's rest below"}
-          </p>
-        </div>
-
-        <div className="rounded-[1.5rem] border border-[#EFD6E3] bg-white/95 p-5 shadow-[0_10px_24px_-18px_rgba(75,42,82,0.18)]">
-          <p className="text-xs font-semibold text-[#7A5D85] flex items-center gap-1.5">
-            <Moon className="h-3.5 w-3.5 text-[#C16B96]" aria-hidden="true" />
-            Latest Sleep Quality
-          </p>
-          <p className="mt-2 font-display text-3xl font-semibold text-[#3E2245]">
-            {latest ? `${latest.qualityScore}%` : "—"}
-          </p>
-          <p className="mt-1 text-xs text-[#84698B]">
-            {latest
-              ? latest.qualityScore >= 75
-                ? "Restful self-rating"
-                : latest.qualityScore >= 50
-                  ? "Moderate self-rating"
-                  : "Light / restless self-rating"
-              : "No ratings logged yet"}
-          </p>
-        </div>
-
-        <div className="rounded-[1.5rem] border border-[#E5D5EE] bg-gradient-to-br from-[#F9F2FC] to-[#FDF2F8] p-5 shadow-[0_10px_24px_-18px_rgba(75,42,82,0.18)]">
-          <p className="text-xs font-semibold text-[#7A5D85] flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-[#9864B0]" aria-hidden="true" />
-            Sleep Summary ({summary.totalLogs} log
-            {summary.totalLogs === 1 ? "" : "s"})
-          </p>
-          <p className="mt-2 font-display text-2xl font-semibold text-[#3E2245]">
-            {summary.averageDurationMinutes !== null
-              ? `${formatDurationHours(summary.averageDurationMinutes)} avg`
-              : "—"}
-          </p>
-          <p className="mt-1 text-xs text-[#84698B]">
-            {summary.averageQualityScore !== null
-              ? `Average rest quality: ${summary.averageQualityScore}%`
-              : "Averages appear once you save records"}
-          </p>
-        </div>
-      </div>
-
-      {/* Log Form + Visual & Hygiene Tips */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-        <form
-          onSubmit={handleSubmit}
-          className="xl:col-span-7 rounded-[1.75rem] border border-[#E7D5EE] bg-white/95 p-5 sm:p-7 shadow-[0_12px_30px_-18px_rgba(75,42,82,0.18)] space-y-5"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2E3F0] pb-4">
-            <div>
-              <h2 className="font-display text-xl font-semibold text-[#3E2245]">
-                {existingForDate
-                  ? `Edit Sleep Record (${dateKey})`
-                  : "Log Daily Sleep"}
-              </h2>
-              <p className="text-xs text-[#7E6484] mt-0.5">
-                Duration calculates automatically from bedtime &amp; wake time
-                (or adjust manually).
-              </p>
-            </div>
-            <input
-              type="date"
-              max={todayKey}
-              value={dateKey}
-              onChange={(e) => loadDateIntoForm(e.target.value)}
-              aria-label="Sleep log date"
-              className="rounded-xl border border-[#E5CFE0] bg-[#FFFAFC] px-3 py-1.5 text-xs text-[#3E2245] focus:border-[#B678C4] focus:outline-none"
-            />
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+        <section className="xl:col-span-7 rounded-[2rem] border border-[#EADCEB] bg-white p-5 sm:p-7 shadow-[0_16px_38px_-22px_rgba(64,36,61,0.28)]">
+          <div className="grid grid-cols-3 gap-2 rounded-2xl border border-[#EADCEB] bg-[#FFF8FA] p-1.5">
+            {([
+              { id: "wake", label: "Wake up at", icon: Sunrise },
+              { id: "bed", label: "Bedtime", icon: Moon },
+              { id: "now", label: "Sleep now", icon: AlarmClock },
+            ] as const).map((item) => {
+              const Icon = item.icon;
+              const active = mode === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setMode(item.id)}
+                  className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-2 py-2 text-xs font-semibold transition-all ${
+                    active
+                      ? "bg-gradient-to-r from-[#C978A5] to-[#A477BD] text-white shadow-[0_8px_18px_-12px_rgba(169,103,151,0.75)]"
+                      : "text-[#786477] hover:bg-white"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  {item.label}
+                </button>
+              );
+            })}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <label className="space-y-1.5">
-              <span className="block text-xs font-semibold text-[#3E2245]">
-                Bedtime
-              </span>
+          {mode === "wake" && (
+            <div className="mt-7">
+              <label htmlFor="smart-wake-time" className="block text-sm font-semibold text-[#40243D]">
+                What time do you want to wake up?
+              </label>
               <input
-                type="time"
-                value={bedtime}
-                onChange={(e) => handleTimeChange(e.target.value, wakeTime)}
-                required
-                className="w-full rounded-xl border border-[#E5CFE0] bg-[#FFFAFC] px-3 py-2 text-sm text-[#3E2245] focus:border-[#9E6BB8] focus:outline-none"
-              />
-            </label>
-
-            <label className="space-y-1.5">
-              <span className="block text-xs font-semibold text-[#3E2245]">
-                Wake-up Time
-              </span>
-              <input
+                id="smart-wake-time"
                 type="time"
                 value={wakeTime}
-                onChange={(e) => handleTimeChange(bedtime, e.target.value)}
-                required
-                className="w-full rounded-xl border border-[#E5CFE0] bg-[#FFFAFC] px-3 py-2 text-sm text-[#3E2245] focus:border-[#9E6BB8] focus:outline-none"
+                onChange={(event) => setWakeTime(event.target.value)}
+                className="mt-3 w-full rounded-2xl border border-[#EADCEB] bg-[#FFF5F8] px-5 py-4 text-2xl font-semibold text-[#40243D] outline-none transition focus:border-[#C978A5] focus:ring-4 focus:ring-[#F2DEE8]"
               />
-            </label>
-
-            <label className="space-y-1.5">
-              <span className="block text-xs font-semibold text-[#3E2245]">
-                Duration (minutes)
-              </span>
-              <input
-                type="number"
-                min={30}
-                max={1080}
-                value={durationMinutes}
-                onChange={(e) => {
-                  setManualDuration(true);
-                  setDurationMinutes(Number(e.target.value));
-                }}
-                required
-                className="w-full rounded-xl border border-[#E5CFE0] bg-[#FFFAFC] px-3 py-2 text-sm text-[#3E2245] focus:border-[#9E6BB8] focus:outline-none"
-              />
-              <span className="block text-[11px] text-[#84698B]">
-                Equals {formatDurationHours(durationMinutes)}
-              </span>
-            </label>
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <label
-                htmlFor="mw-sleep-quality"
-                className="text-sm font-semibold text-[#3E2245]"
-              >
-                Sleep Quality Rating
-              </label>
-              <span className="rounded-full bg-[#F5EAF9] border border-[#E2CEF0] px-3 py-0.5 text-xs font-semibold text-[#5E387B]">
-                {qualityScore}%
-              </span>
-            </div>
-            <input
-              id="mw-sleep-quality"
-              type="range"
-              min={1}
-              max={100}
-              value={qualityScore}
-              onChange={(e) => setQualityScore(Number(e.target.value))}
-              className="w-full accent-[#8E6AB6] cursor-pointer"
-            />
-            <div className="flex justify-between text-[11px] text-[#8B6D90]">
-              <span>Restless (1%)</span>
-              <span>Okay (50%)</span>
-              <span>Deep &amp; Rested (100%)</span>
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <label
-              htmlFor="mw-sleep-notes"
-              className="text-sm font-semibold text-[#3E2245]"
-            >
-              Optional sleep notes
-            </label>
-            <textarea
-              id="mw-sleep-notes"
-              rows={2}
-              maxLength={500}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="E.g. Read before bed, woke up early, peaceful room..."
-              className="w-full rounded-2xl border border-[#E7D3E1] bg-[#FFFAFC] px-4 py-2.5 text-sm text-[#3E2245] placeholder:text-[#9D85A2] focus:border-[#9E6BB8] focus:outline-none"
-            />
-          </div>
-
-          {statusMessage && (
-            <div
-              role="status"
-              className={`rounded-2xl border px-4 py-2.5 text-xs font-medium ${
-                statusMessage.type === "success"
-                  ? "border-[#C7E0D0] bg-[#EFF8F2] text-[#2F6444]"
-                  : "border-[#F1C3D1] bg-[#FDF0F4] text-[#942E50]"
-              }`}
-            >
-              {statusMessage.text}
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={saving}
-            className="inline-flex items-center gap-2 rounded-full bg-[#8D6FB2] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#775A9B] disabled:opacity-60 transition-colors cursor-pointer"
-          >
-            {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-            {existingForDate ? "Update Sleep Log" : "Save Sleep Log"}
-          </button>
-        </form>
-
-        {/* Right column: Illustration + Sleep Hygiene Suggestions */}
-        <div className="xl:col-span-5 space-y-5">
-          <div className="overflow-hidden rounded-[1.75rem] border border-[#EBD6E5] bg-white shadow-[0_12px_30px_-18px_rgba(75,42,82,0.18)]">
-            <div className="relative aspect-[16/9] w-full bg-[#F7EDF7]">
-              <Image
-                src="/mentalwellbeing/sleep-wellness.jpg"
-                alt="Peaceful sleep wellness illustration"
-                fill
-                sizes="(max-width: 1280px) 100vw, 420px"
-                className="object-cover"
+          {mode === "bed" && (
+            <div className="mt-7">
+              <label htmlFor="smart-bed-time" className="block text-sm font-semibold text-[#40243D]">
+                What time are you going to bed?
+              </label>
+              <input
+                id="smart-bed-time"
+                type="time"
+                value={bedTime}
+                onChange={(event) => setBedTime(event.target.value)}
+                className="mt-3 w-full rounded-2xl border border-[#EADCEB] bg-[#FFF5F8] px-5 py-4 text-2xl font-semibold text-[#40243D] outline-none transition focus:border-[#C978A5] focus:ring-4 focus:ring-[#F2DEE8]"
               />
             </div>
-            <div className="p-5 space-y-3">
-              <h2 className="font-display text-lg font-semibold text-[#3E2245] flex items-center gap-2">
-                <Lightbulb
-                  className="h-4.5 w-4.5 text-[#9864B0]"
-                  aria-hidden="true"
-                />
-                General Sleep Hygiene Ideas
-              </h2>
-              <ul className="space-y-2 text-xs text-[#614768] leading-relaxed">
-                {SLEEP_HYGIENE_TIPS.map((tip) => (
-                  <li key={tip} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#B582C8] shrink-0" />
-                    <span>{tip}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="pt-1 flex flex-wrap gap-2">
-                <Link
-                  href="/mentalwellbeing/practices?tab=meditation"
-                  className="rounded-full border border-[#DFC7E4] bg-[#FAF2FA] px-3 py-1 text-[11px] font-semibold text-[#643C70] hover:bg-[#F3E2F4]"
-                >
-                  Evening Breathing
-                </Link>
-                <Link
-                  href="/mentalwellbeing/practices?tab=yoga"
-                  className="rounded-full border border-[#DFC7E4] bg-[#FAF2FA] px-3 py-1 text-[11px] font-semibold text-[#643C70] hover:bg-[#F3E2F4]"
-                >
-                  Gentle Sleep Yoga
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+          )}
 
-      {/* Weekly / Monthly Sleep Charts */}
-      <section className="rounded-[1.75rem] border border-[#E7D5EE] bg-white/95 p-5 sm:p-6 shadow-[0_12px_30px_-18px_rgba(75,42,82,0.18)] space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-display text-lg font-semibold text-[#3E2245]">
-              {chartRange === 7 ? "Weekly" : "Monthly"} Sleep Duration &amp;
-              Quality
-            </h2>
-            <p className="text-xs text-[#7E6484]">
-              Built solely from your saved sleep records.
+          {mode === "now" && (
+            <div className="mt-7 rounded-2xl border border-[#EADCEB] bg-[#FFF5F8] px-5 py-5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#A477BD]">Right now</p>
+              <p className="mt-1 font-display text-3xl font-semibold text-[#40243D]">
+                {formatTime(currentTime)}
+              </p>
+              <p className="mt-1 text-xs text-[#786477]">
+                We add 15 minutes for falling asleep, then 90-minute sleep cycles.
+              </p>
+            </div>
+          )}
+
+          <div className="mt-6 flex items-center justify-between">
+            <p className="text-xs font-semibold text-[#786477]">
+              {mode === "wake"
+                ? `For a ${formatTime(wakeTime)} wake-up`
+                : mode === "bed"
+                  ? `Starting at ${formatTime(bedTime)}`
+                  : "Starting right now"}
             </p>
-          </div>
-          <div className="inline-flex rounded-full border border-[#ECD6E3] bg-[#FAF2F8] p-1">
             <button
               type="button"
-              onClick={() => setChartRange(7)}
-              className={`rounded-full px-3.5 py-1 text-xs font-semibold cursor-pointer ${
-                chartRange === 7
-                  ? "bg-[#8D6FB2] text-white"
-                  : "text-[#6B4A73] hover:bg-white/70"
-              }`}
+              onClick={resetCalculator}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A477BD] hover:text-[#40243D]"
             >
-              7 Days
-            </button>
-            <button
-              type="button"
-              onClick={() => setChartRange(30)}
-              className={`rounded-full px-3.5 py-1 text-xs font-semibold cursor-pointer ${
-                chartRange === 30
-                  ? "bg-[#8D6FB2] text-white"
-                  : "text-[#6B4A73] hover:bg-white/70"
-              }`}
-            >
-              30 Days
+              <RotateCcw className="h-3.5 w-3.5" />
+              Reset
             </button>
           </div>
-        </div>
 
-        {chartData.length === 0 ? (
-          <EmptyState
-            icon={<TrendingUp className="h-5 w-5" />}
-            title="No sleep chart data in this range"
-            description="Save a daily sleep entry above to visualise duration hours and sleep quality."
-          />
-        ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div className="h-60 w-full">
-              <p className="text-xs font-semibold text-[#5E387B] mb-2">
-                Sleep Duration (hours)
-              </p>
-              <ResponsiveContainer width="100%" height="90%">
-                <BarChart
-                  data={chartData}
-                  margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#F1E1EC" />
-                  <XAxis
-                    dataKey="label"
-                    tick={{ fontSize: 11, fill: "#7C6082" }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    domain={[0, 12]}
-                    tick={{ fontSize: 11, fill: "#7C6082" }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      borderRadius: "12px",
-                      border: "1px solid #EBD5E3",
-                      fontSize: "12px",
-                    }}
-                  />
-                  <Bar
-                    dataKey="hours"
-                    name="Hours"
-                    fill="#9A78C1"
-                    radius={[8, 8, 0, 0]}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-
-            <div className="h-60 w-full">
-              <p className="text-xs font-semibold text-[#A44E79] mb-2">
-                Sleep Quality (%)
-              </p>
-              <ResponsiveContainer width="100%" height="90%">
-                <AreaChart
-                  data={chartData}
-                  margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
-                >
-                  <defs>
-                    <linearGradient id="mwSleepQ" x1="0" y1="0" x2="0" y2="1">
-                      <stop
-                        offset="5%"
-                        stopColor="#D474A1"
-                        stopOpacity={0.35}
-                      />
-                      <stop
-                        offset="95%"
-                        stopColor="#D474A1"
-                        stopOpacity={0.02}
-                      />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#F1E1EC" />
-                  <XAxis
-                    dataKey="label"
-                    tick={{ fontSize: 11, fill: "#7C6082" }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    domain={[0, 100]}
-                    tick={{ fontSize: 11, fill: "#7C6082" }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      borderRadius: "12px",
-                      border: "1px solid #EBD5E3",
-                      fontSize: "12px",
-                    }}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="quality"
-                    name="Quality %"
-                    stroke="#C76192"
-                    strokeWidth={2.5}
-                    fill="url(#mwSleepQ)"
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-        )}
-      </section>
-
-      {/* Recent Sleep History */}
-      <section className="rounded-[1.75rem] border border-[#E7D5EE] bg-white/95 p-5 sm:p-6 shadow-[0_12px_30px_-18px_rgba(75,42,82,0.18)] space-y-4">
-        <h2 className="font-display text-lg font-semibold text-[#3E2245]">
-          Recent Sleep History
-        </h2>
-        {records.length === 0 ? (
-          <EmptyState
-            icon={<Moon className="h-5 w-5" />}
-            title="No sleep records yet"
-            description="Once you log your sleep, you can review, edit, or remove records here."
-          />
-        ) : (
-          <div className="space-y-2.5">
-            {records.slice(0, 14).map((rec) => (
-              <article
-                key={rec.id}
-                className="rounded-2xl border border-[#F0DCE6] bg-[#FFFAFC] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            {calculatedTimes.map((item, index) => (
+              <div
+                key={item.cycles}
+                className={`rounded-2xl border p-3.5 text-center ${
+                  index === 1
+                    ? "border-[#C978A5] bg-gradient-to-br from-[#FFF5F8] to-[#F7F0FC]"
+                    : "border-[#EADCEB] bg-white"
+                }`}
               >
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-semibold text-[#3E2245]">
-                      {rec.dateKey}
-                    </span>
-                    <span className="rounded-full bg-[#F5EAF9] border border-[#E4D1EE] px-2.5 py-0.5 text-[11px] font-semibold text-[#643E80]">
-                      {formatDurationHours(rec.durationMinutes)}
-                    </span>
-                    <span className="rounded-full bg-[#FDEEF5] border border-[#F2D1E1] px-2.5 py-0.5 text-[11px] font-semibold text-[#9A426B]">
-                      {rec.qualityScore}% quality
-                    </span>
-                    <span className="text-[11px] text-[#84698B]">
-                      {rec.bedtime} – {rec.wakeTime}
-                    </span>
-                  </div>
-                  {rec.notes && (
-                    <p className="text-xs text-[#644B6A]">{rec.notes}</p>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      loadDateIntoForm(rec.dateKey);
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }}
-                    className="inline-flex items-center gap-1 rounded-full border border-[#E2CCE0] bg-white px-3 py-1.5 text-xs font-semibold text-[#5E3868] hover:bg-[#FCEFF5] cursor-pointer"
-                  >
-                    <Pencil className="h-3 w-3" />
-                    Edit
-                  </button>
-
-                  {confirmDeleteId === rec.id ? (
-                    <button
-                      type="button"
-                      disabled={deletingId === rec.id}
-                      onClick={() => handleDelete(rec.id)}
-                      className="inline-flex items-center gap-1 rounded-full bg-[#C94D73] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#AE3B5F] cursor-pointer disabled:opacity-60"
-                    >
-                      {deletingId === rec.id && (
-                        <Loader2 className="h-3 w-3 animate-spin" />
-                      )}
-                      Confirm
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setConfirmDeleteId(rec.id)}
-                      className="inline-flex items-center gap-1 rounded-full border border-[#F2C9D6] bg-white px-3 py-1.5 text-xs font-semibold text-[#A13D61] hover:bg-[#FDF0F4] cursor-pointer"
-                    >
-                      <Trash2 className="h-3 w-3" />
-                      Delete
-                    </button>
-                  )}
-                </div>
-              </article>
+                {index === 1 && (
+                  <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-[#C978A5]">
+                    Recommended
+                  </p>
+                )}
+                <p className="font-display text-xl sm:text-2xl font-semibold text-[#40243D]">
+                  {formatTime(item.time)}
+                </p>
+                <p className="mt-1 text-[10px] text-[#786477]">{item.label}</p>
+              </div>
             ))}
           </div>
-        )}
-      </section>
+        </section>
 
-      <SafetyBanner compact />
+        <aside className="xl:col-span-5 relative overflow-hidden rounded-[2rem] border border-[#EADCEB] bg-gradient-to-br from-[#FFF5F8] via-white to-[#F7F0FC] p-5 sm:p-7 min-h-[390px]">
+          <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-[#F1DCEB]/70 blur-2xl" />
+          <div className="relative">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#EADCEB] bg-white text-[#A477BD] shadow-sm">
+              {mode === "wake" ? <Sunrise className="h-6 w-6" /> : <MoonStar className="h-6 w-6" />}
+            </span>
+            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#A477BD]">
+              Your WellHer Rest Window
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-semibold text-[#40243D]">
+              {mode === "wake"
+                ? formatTime(calculatedTimes[1].time)
+                : mode === "bed"
+                  ? formatTime(calculatedTimes[1].time)
+                  : formatTime(bestCycles.time)}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#786477]">
+              {mode === "wake"
+                ? "An ideal bedtime based on complete sleep cycles and time to fall asleep."
+                : mode === "bed"
+                  ? "A wake-up time aligned with a likely end to a sleep cycle."
+                  : "A refreshed wake-up time for about 7.5 hours of sleep."}
+            </p>
+          </div>
+
+
+          <div className="absolute bottom-6 left-5 right-5 grid grid-cols-2 gap-3">
+            <div className="rounded-2xl border border-[#EADCEB] bg-white/80 p-3.5">
+              <Sun className="h-4 w-4 text-[#C978A5]" />
+              <p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-[#A477BD]">Cycle length</p>
+              <p className="mt-1 font-display text-lg font-semibold text-[#40243D]">90 minutes</p>
+            </div>
+            <div className="rounded-2xl border border-[#EADCEB] bg-white/80 p-3.5">
+              <Sparkles className="h-4 w-4 text-[#A477BD]" />
+              <p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-[#A477BD]">Fall asleep</p>
+              <p className="mt-1 font-display text-lg font-semibold text-[#40243D]">~15 minutes</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section className="rounded-[1.75rem] border border-[#EADCEB] bg-gradient-to-r from-[#FFF5F8] to-[#F7F0FC] p-5 sm:p-6">
+        <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+          <span className="h-10 w-10 shrink-0 rounded-2xl bg-white border border-[#EADCEB] flex items-center justify-center text-[#A477BD]">
+            <Moon className="h-5 w-5" />
+          </span>
+          <div>
+            <h2 className="font-display text-lg font-semibold text-[#40243D]">Gentle sleep guidance</h2>
+            <p className="mt-1 text-xs leading-relaxed text-[#786477]">
+              Sleep-cycle estimates are educational, not exact guarantees. Adults commonly need 7–9 hours,
+              though individual needs vary. Keep a consistent routine and speak with a clinician if sleep
+              problems persist.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

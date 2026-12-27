@@ -14,9 +14,9 @@ import { SleepTracker } from "@/components/mentalwellbeing/SleepTracker";
 import type { SleepRecord } from "@/types/mentalWellbeing";
 
 export const metadata: Metadata = {
-  title: "Sleep Wellness Tracker",
+  title: "Smart Sleep Calculator",
   description:
-    "Log daily bedtime, wake-up time, duration, and sleep quality with weekly and monthly rest trends.",
+    "Calculate bedtime and wake-up times around 90-minute sleep cycles.",
 };
 
 async function SleepContent() {

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-label="Older adult woman life-stage character">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%"><stop stop-color="#FCFEFB"/><stop offset=".72" stop-color="#EEF5EF"/><stop offset="1" stop-color="#DDE8DF"/></radialGradient>
+    <linearGradient id="skin" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#F0C1A5"/><stop offset="1" stop-color="#C78F73"/></linearGradient>
+    <linearGradient id="hair" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#BDB2BA"/><stop offset=".45" stop-color="#77707B"/><stop offset=".75" stop-color="#4A4148"/><stop offset="1" stop-color="#302A30"/></linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#BFD5C2"/><stop offset=".55" stop-color="#91AE9A"/><stop offset="1" stop-color="#6F927A"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#7D947D" flood-opacity=".24"/></filter>
+  </defs>
+  <rect width="420" height="420" rx="48" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <ellipse cx="210" cy="378" rx="128" ry="18" fill="#7F927F" opacity=".22"/>
+    <path d="M105 178c-2-97 43-142 105-142 68 0 108 49 105 142l-25 149H130Z" fill="url(#hair)"/>
+    <ellipse cx="210" cy="170" rx="92" ry="106" fill="url(#skin)"/>
+    <path d="M118 158c7-69 48-105 92-105 47 0 82 34 94 97-30-27-58-38-94-39-36-1-65 14-92 47Z" fill="url(#hair)"/>
+    <path d="M128 119c20-49 52-70 82-70" fill="none" stroke="#DDD7DD" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+    <path d="M155 170c14-8 29-8 43 0M222 170c14-8 29-8 43 0" fill="none" stroke="#67483D" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="177" cy="189" rx="15" ry="19" fill="#FFF"/><ellipse cx="243" cy="189" rx="15" ry="19" fill="#FFF"/>
+    <ellipse cx="180" cy="191" rx="8" ry="12" fill="#55404D"/><ellipse cx="240" cy="191" rx="8" ry="12" fill="#55404D"/>
+    <circle cx="183" cy="187" r="3" fill="#FFF"/><circle cx="243" cy="187" r="3" fill="#FFF"/>
+    <path d="M210 191c-4 12-3 20 8 24" fill="none" stroke="#C18B70" stroke-width="5" stroke-linecap="round"/>
+    <path d="M174 234c21 20 51 20 72 0" fill="#FFF" stroke="#A66067" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="143" cy="220" rx="18" ry="9" fill="#E7A0A1" opacity=".42"/><ellipse cx="277" cy="220" rx="18" ry="9" fill="#E7A0A1" opacity=".42"/>
+    <path d="M154 229c-8 9-10 16-8 24M266 229c8 9 10 16 8 24" fill="none" stroke="#B98170" stroke-width="3" stroke-linecap="round"/>
+    <rect x="180" y="251" width="60" height="58" rx="26" fill="url(#skin)"/>
+    <path d="M128 300c24-30 52-43 82-43s58 13 82 43l36 70H92Z" fill="url(#dress)"/>
+    <path d="M176 268c12 22 56 22 68 0l-34 42Z" fill="#F7F1E9"/>
+  </g>
+</svg>

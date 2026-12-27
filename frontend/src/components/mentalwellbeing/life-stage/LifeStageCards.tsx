@@ -1,17 +1,104 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Brain, Sparkles } from "lucide-react";
+import Image from "next/image";
+import {
+  ArrowRight,
+  Brain,
+  Flower2,
+  GraduationCap,
+  HeartHandshake,
+  Sparkles,
+} from "lucide-react";
 import {
   LIFE_STAGES,
   type LifeStageSlug,
 } from "@/lib/mentalwellbeing/lifeStageData";
 
-const STAGE_IMAGES: Record<LifeStageSlug, string> = {
-  adolescence: "/mentalwellbeing/lifestage-adolescence.jpg",
-  "young-adulthood": "/mentalwellbeing/lifestage-young-adulthood.jpg",
-  "pregnancy-postpartum": "/mentalwellbeing/mindful-yoga-preview.jpg",
-  "midlife-adulthood": "/mentalwellbeing/lifestage-midlife.jpg",
-  "menopause-older": "/mentalwellbeing/lifestage-menopause.jpg",
+const STAGE_STYLES: Record<
+  Exclude<LifeStageSlug, "midlife-adulthood">,
+  {
+  image: string;
+    cardBg: string;
+    avatarRing: string;
+    badgeBg: string;
+    ageColor: string;
+    icon: typeof Sparkles;
+    hair: string;
+    outfit: string;
+    skin: string;
+  }
+> = {
+  childhood: {
+    image: "/mentalwellbeing/lifestage-childhood.svg",
+    cardBg:
+      "bg-gradient-to-br from-[#FFF9FC] to-[#FFF0F6] border-[#F2CDD9] hover:border-[#DEA9BF]",
+    avatarRing: "border-[#F2CDD9] bg-[#FFF1F6]",
+    badgeBg: "bg-[#FCE9F1] text-[#A44D78] border-[#EFC1D4]",
+    ageColor: "text-[#A44D78]",
+    icon: Sparkles,
+    hair: "#3E263D",
+    outfit: "#D97DA1",
+    skin: "#F2C8B6",
+  },
+  adolescence: {
+    image: "/mentalwellbeing/lifestage-adolescence.svg",
+    cardBg:
+      "bg-gradient-to-br from-[#FFF9FC] to-[#F4F8FD] border-[#DCE7F4] hover:border-[#B6CEE8]",
+    avatarRing: "border-[#D7E5F5] bg-[#F1F6FC]",
+    badgeBg: "bg-[#EBF3FC] text-[#4E74A3] border-[#CFE0F5]",
+    ageColor: "text-[#4D789E]",
+    icon: GraduationCap,
+    hair: "#3E263D",
+    outfit: "#91B7D3",
+    skin: "#F2C8B6",
+  },
+  "young-adulthood": {
+    image: "/mentalwellbeing/lifestage-adulthood.svg",
+    cardBg:
+      "bg-gradient-to-br from-[#FFF9FC] to-[#FDF0F6] border-[#F2D4E3] hover:border-[#DFACC7]",
+    avatarRing: "border-[#F2D4E3] bg-[#FDF2F7]",
+    badgeBg: "bg-[#FCECF4] text-[#B34E7E] border-[#F1C9DC]",
+    ageColor: "text-[#9C4974]",
+    icon: Sparkles,
+    hair: "#4A2D43",
+    outfit: "#B78BCB",
+    skin: "#EDC1AD",
+  },
+  "pregnancy-postpartum": {
+    image: "/mentalwellbeing/lifestage-pregnancy.svg",
+    cardBg:
+      "bg-gradient-to-br from-[#FFF9FC] to-[#F7EFFB] border-[#E7D3EF] hover:border-[#CEABD9]",
+    avatarRing: "border-[#E6D1EE] bg-[#F7EFFA]",
+    badgeBg: "bg-[#F4E9FA] text-[#7D4D99] border-[#DFC7EB]",
+    ageColor: "text-[#7B4D96]",
+    icon: HeartHandshake,
+    hair: "#5A3A50",
+    outfit: "#C67FA5",
+    skin: "#F0C1AE",
+  },
+  breastfeeding: {
+    image: "/mentalwellbeing/lifestage-breastfeeding.svg",
+    cardBg:
+      "bg-gradient-to-br from-[#FFF9FC] to-[#FCEEF4] border-[#ECC9D8] hover:border-[#DDA4BE]",
+    avatarRing: "border-[#ECC9D8] bg-[#FFF1F6]",
+    badgeBg: "bg-[#FCE8F1] text-[#A44D78] border-[#EFC1D4]",
+    ageColor: "text-[#A44D78]",
+    icon: HeartHandshake,
+    hair: "#4D3045",
+    outfit: "#D78DAA",
+    skin: "#F2C7B3",
+  },
+  "menopause-older": {
+    image: "/mentalwellbeing/lifestage-older-adulthood.svg",
+    cardBg:
+      "bg-gradient-to-br from-[#FAFCFA] to-[#F1F7F3] border-[#D0E4D7] hover:border-[#A8CEB6]",
+    avatarRing: "border-[#D0E4D7] bg-[#F1F8F3]",
+    badgeBg: "bg-[#EAF5EE] text-[#3B7352] border-[#C5E0CE]",
+    ageColor: "text-[#3D7454]",
+    icon: Flower2,
+    hair: "#9A8794",
+    outfit: "#82A98E",
+    skin: "#E8BEA7",
+  },
 };
 
 export function LifeStageCards() {
@@ -33,9 +120,8 @@ export function LifeStageCards() {
             Understand Your Mind Through Every Stage of Life
           </h2>
           <p className="text-xs sm:text-sm text-[#6E5673] max-w-2xl leading-relaxed">
-            Explore an interactive 360° 3D brain, stage-specific neuroscience,
-            brain-supportive nutrition, and daily habits. Pregnancy &amp;
-            Postpartum can be selected independently of age.
+            Choose your life stage to explore a 3D brain experience, how sleep
+            and memory work, and nourishing brain-supportive foods.
           </p>
         </div>
 
@@ -48,44 +134,70 @@ export function LifeStageCards() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {LIFE_STAGES.map((stage) => (
-          <Link
-            key={stage.slug}
-            href={`/mentalwellbeing/life-stage/${stage.slug}`}
-            className={`group flex flex-col items-center text-center justify-between rounded-[1.75rem] border ${stage.accentBorder} ${stage.accentBg} p-4 sm:p-5 shadow-[0_10px_24px_-18px_rgba(75,42,82,0.18)] hover:shadow-[0_18px_36px_-18px_rgba(145,84,132,0.3)] hover:-translate-y-1 transition-all duration-300`}
-          >
-            <div className="w-full space-y-2.5">
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/90 border border-[#E9D4E2] px-2.5 py-0.5 text-[10px] font-semibold text-[#6D4180]">
-                <Sparkles className="h-2.5 w-2.5 text-[#C26791]" />
-                {stage.ageBadge}
-              </span>
+      {/* 3-Column Horizontal Cute Stage Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {LIFE_STAGES.filter((stage) =>
+          [
+            "childhood",
+            "adolescence",
+            "young-adulthood",
+            "pregnancy-postpartum",
+            "breastfeeding",
+            "menopause-older",
+          ].includes(stage.slug)
+        ).map((stage) => {
+          const style =
+            STAGE_STYLES[
+              stage.slug as Exclude<LifeStageSlug, "midlife-adulthood">
+            ] ?? STAGE_STYLES["menopause-older"];
+          const StageIcon = style.icon;
 
-              <div className="relative mx-auto h-32 w-32 overflow-hidden rounded-3xl border border-white/90 bg-white shadow-sm">
-                <Image
-                  src={STAGE_IMAGES[stage.slug]}
-                  alt={stage.cardTitle}
-                  fill
-                  sizes="128px"
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+          return (
+            <Link
+              key={stage.slug}
+              href={`/mentalwellbeing/life-stage/${stage.slug}`}
+              className={`life-stage-card group flex items-start gap-4 rounded-[1.5rem] border p-4 sm:p-5 shadow-[0_8px_22px_-16px_rgba(75,42,82,0.16)] ${style.cardBg}`}
+            >
+              {/* Left Cute Avatar Box */}
+              <div className="relative shrink-0">
+                <div
+                  className={`cartoon-stage-avatar relative h-20 w-20 sm:h-22 sm:w-22 overflow-hidden rounded-2xl border-2 shadow-xs ${style.avatarRing}`}
+                >
+                  <Image
+                    src={style.image}
+                    alt={`Illustration of a woman for ${stage.cardTitle}`}
+                    fill
+                    sizes="88px"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <span
+                  aria-hidden="true"
+                  className={`absolute -bottom-1.5 -right-1.5 h-7 w-7 rounded-full border flex items-center justify-center shadow-xs ${style.badgeBg}`}
+                >
+                  <StageIcon className="h-3.5 w-3.5" />
+                </span>
               </div>
 
-              <h3 className="font-display text-lg font-semibold text-[#3E2245] leading-snug">
-                {stage.cardTitle}
-              </h3>
-
-              <p className="text-[11px] text-[#614768] leading-relaxed">
-                {stage.shortDescription}
-              </p>
-            </div>
-
-            <span className="mt-4 w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#D57AA8] to-[#9E6BB8] px-3 py-2 text-[11px] font-semibold text-white shadow-sm group-hover:opacity-95 transition">
-              Explore Brain &amp; Nutrition
-              <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </Link>
-        ))}
+              {/* Right Content */}
+              <div className="min-w-0 flex-1 space-y-1">
+                <h3 className="font-display text-lg font-semibold text-[#3E2245] leading-snug">
+                  {stage.cardTitle}
+                </h3>
+                <p className={`text-xs font-semibold ${style.ageColor}`}>
+                  {stage.ageBadge}
+                </p>
+                <p className="text-xs text-[#614768] leading-relaxed">
+                  {stage.shortDescription}
+                </p>
+                <span className="pt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#9E4E86] group-hover:translate-x-0.5 transition-transform">
+                  Explore 3D Brain &amp; Nutrition
+                  <ArrowRight className="h-3 w-3" />
+                </span>
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

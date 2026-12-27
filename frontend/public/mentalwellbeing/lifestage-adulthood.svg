@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-label="Confident adult woman with voluminous wavy hair">
+  <defs>
+    <radialGradient id="bg" cx="48%" cy="35%" r="74%"><stop stop-color="#FFF9FC"/><stop offset=".74" stop-color="#F7EAF3"/><stop offset="1" stop-color="#E3CCE2"/></radialGradient>
+    <linearGradient id="skin" x1=".15" y1="0" x2=".9" y2="1"><stop stop-color="#F3C3A3"/><stop offset=".55" stop-color="#DDA181"/><stop offset="1" stop-color="#BA7C60"/></linearGradient>
+    <linearGradient id="hair" x1=".1" y1=".1" x2=".9" y2=".9"><stop stop-color="#704735"/><stop offset=".45" stop-color="#41261F"/><stop offset="1" stop-color="#1A1010"/></linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#BFD2B2"/><stop offset=".5" stop-color="#92B49A"/><stop offset="1" stop-color="#668D76"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#8A7187" flood-opacity=".27"/></filter>
+  </defs>
+  <rect width="420" height="420" rx="48" fill="url(#bg)"/>
+  <circle cx="69" cy="94" r="38" fill="#FFE5B8" opacity=".38"/>
+  <g filter="url(#shadow)">
+    <ellipse cx="210" cy="379" rx="132" ry="18" fill="#92708D" opacity=".21"/>
+    <!-- voluminous side-parted waves -->
+    <path d="M83 190C71 88 125 38 204 44c89 7 137 82 111 173-20 70-5 108 28 132H72c31-30 35-82 11-159Z" fill="url(#hair)"/>
+    <path d="M95 173c4-66 43-111 103-119-40 36-43 84-43 133 0 58 31 99 34 154-50-18-79-64-94-168Z" fill="#55382F" opacity=".95"/>
+    <path d="M304 174c-3-72-42-111-106-120 37 36 43 82 42 132-1 58-31 100-34 151 52-18 82-64 98-163Z" fill="#281818" opacity=".95"/>
+    <!-- oval confident face -->
+    <ellipse cx="210" cy="169" rx="91" ry="112" fill="url(#skin)"/>
+    <path d="M119 151c13-72 52-96 98-96 53 0 88 33 99 91-35-28-67-38-99-38-35 0-65 12-98 43Z" fill="url(#hair)"/>
+    <path d="M143 127c15-43 50-69 75-72" fill="none" stroke="#98735F" stroke-width="10" stroke-linecap="round" opacity=".45"/>
+    <!-- almond eyes -->
+    <path d="M146 174c15-11 35-10 48 1M226 175c14-11 34-10 47 1" fill="none" stroke="#6A493D" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="170" cy="191" rx="17" ry="13" fill="#FFF"/><ellipse cx="250" cy="191" rx="17" ry="13" fill="#FFF"/>
+    <ellipse cx="173" cy="192" rx="9" ry="9" fill="#523D42"/><ellipse cx="247" cy="192" rx="9" ry="9" fill="#523D42"/>
+    <circle cx="176" cy="189" r="3" fill="#FFF"/><circle cx="250" cy="189" r="3" fill="#FFF"/>
+    <path d="M210 194c-4 12-3 21 8 24M170 236c26 20 54 20 80 0" fill="none" stroke="#A76064" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="140" cy="220" rx="17" ry="8" fill="#E29A9B" opacity=".38"/><ellipse cx="280" cy="220" rx="17" ry="8" fill="#E29A9B" opacity=".38"/>
+    <rect x="181" y="248" width="58" height="58" rx="26" fill="url(#skin)"/>
+    <!-- elegant tailored outfit and one hand-on-hip pose -->
+    <path d="M125 302c23-30 51-44 85-44 34 0 63 14 85 44l39 68H86Z" fill="url(#dress)"/>
+    <path d="M176 268l34 44 34-44" fill="#EEF4EA"/>
+    <path d="M304 312c38 12 51 35 49 58h-49l-22-49Z" fill="#86A790"/>
+    <path d="M321 341c-13 3-20 12-20 29" fill="none" stroke="#DDA181" stroke-width="16" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-label="Seated mother in loose bun holding a clearly visible baby">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="74%"><stop stop-color="#FFFDFC"/><stop offset=".72" stop-color="#F7EDF3"/><stop offset="1" stop-color="#E1CEDF"/></radialGradient>
+    <linearGradient id="skin" x1=".15" y1="0" x2=".85" y2="1"><stop stop-color="#F1BE9E"/><stop offset=".55" stop-color="#D79A7B"/><stop offset="1" stop-color="#B97860"/></linearGradient>
+    <linearGradient id="hair" x1=".1" y1=".1" x2=".9" y2=".9"><stop stop-color="#604238"/><stop offset=".55" stop-color="#36221D"/><stop offset="1" stop-color="#17100F"/></linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E0CDEB"/><stop offset=".55" stop-color="#C29BCD"/><stop offset="1" stop-color="#9874AD"/></linearGradient>
+    <linearGradient id="baby" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F4CBAA"/><stop offset="1" stop-color="#DDA47F"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#8D6B88" flood-opacity=".27"/></filter>
+  </defs>
+  <rect width="420" height="420" rx="48" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <ellipse cx="210" cy="379" rx="138" ry="18" fill="#80627D" opacity=".22"/>
+    <!-- loose low bun -->
+    <ellipse cx="252" cy="71" rx="42" ry="36" fill="url(#hair)"/>
+    <path d="M107 173c-1-91 43-132 107-132 70 0 104 45 106 132l-21 130H128Z" fill="url(#hair)" opacity=".98"/>
+    <!-- rounded compact face, unlike the long adult face -->
+    <ellipse cx="194" cy="168" rx="78" ry="96" fill="url(#skin)"/>
+    <path d="M116 148c12-61 44-86 82-86 44 0 76 27 90 82-27-21-55-31-86-31-34 0-60 11-86 35Z" fill="url(#hair)"/>
+    <path d="M139 169c13-8 28-8 40 1M213 170c13-8 28-8 40 1" fill="none" stroke="#67483D" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="159" cy="187" rx="14" ry="17" fill="#FFF"/><ellipse cx="233" cy="187" rx="14" ry="17" fill="#FFF"/>
+    <ellipse cx="162" cy="189" rx="8" ry="11" fill="#4F4050"/><ellipse cx="230" cy="189" rx="8" ry="11" fill="#4F4050"/>
+    <circle cx="165" cy="185" r="2.5" fill="#FFF"/><circle cx="233" cy="185" r="2.5" fill="#FFF"/>
+    <path d="M194 191c-3 11-2 18 7 21M159 228c18 16 42 16 61 0" fill="none" stroke="#A66067" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="129" cy="212" rx="16" ry="8" fill="#E79A9E" opacity=".42"/><ellipse cx="259" cy="212" rx="16" ry="8" fill="#E79A9E" opacity=".42"/>
+    <rect x="164" y="244" width="58" height="54" rx="25" fill="url(#skin)"/>
+    <!-- seated mother -->
+    <path d="M118 294c24-32 52-43 82-43 33 0 62 13 85 43l42 86H76Z" fill="url(#dress)"/>
+    <ellipse cx="210" cy="343" rx="128" ry="37" fill="#B48DB4" opacity=".9"/>
+    <path d="M112 302c-38 27-56 48-66 78h79l45-84ZM306 302c38 27 56 48 66 78h-79l-45-84Z" fill="#C29BCD"/>
+    <!-- clearly visible baby, separate facial shape and closed eyes -->
+    <ellipse cx="250" cy="316" rx="70" ry="51" fill="#FFF5E9" stroke="#DFC1B1" stroke-width="3"/>
+    <ellipse cx="255" cy="291" rx="38" ry="41" fill="url(#baby)" stroke="#C58E72" stroke-width="2"/>
+    <path d="M220 283c8-25 31-38 55-28 16 7 23 22 19 40-13-16-31-22-52-21Z" fill="#E8C79F"/>
+    <path d="M239 291c7-5 15-5 21 0M273 291c7-5 15-5 21 0" fill="none" stroke="#60483E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M252 307c9 8 18 8 27 0" fill="none" stroke="#A66A69" stroke-width="3" stroke-linecap="round"/>
+    <!-- supporting hand -->
+    <path d="M286 333c-18 9-39 17-59 24" fill="none" stroke="#D79A7B" stroke-width="19" stroke-linecap="round"/>
+  </g>
+</svg>
