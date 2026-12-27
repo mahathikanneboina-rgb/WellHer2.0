@@ -1,4 +1,9 @@
 import { z } from "zod";
+import {
+  MAX_SYMPTOM_NOTES_LENGTH,
+  SYMPTOM_CATEGORIES,
+  SYMPTOM_SEVERITIES,
+} from "@/types/femtech";
 
 const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_PERIOD_DAYS = 31;
@@ -18,6 +23,7 @@ export function isValidIsoCalendarDate(iso: string): boolean {
   const check = new Date(year, monthIndex, day);
   return (
     check.getFullYear() === year &&
+    check.getMonth() !== undefined &&
     check.getMonth() === monthIndex &&
     check.getDate() === day
   );
@@ -32,7 +38,7 @@ export function getInclusiveDaySpan(startIso: string, endIso: string): number {
 }
 
 const calendarDateString = z
-  .string()
+  .string({ message: "Please provide a valid date." })
   .trim()
   .refine(isValidIsoCalendarDate, {
     message: "Please provide a valid calendar date in YYYY-MM-DD format.",
@@ -55,4 +61,32 @@ export const cycleRecordInputSchema = z
     }
   );
 
+export const symptomEntryInputSchema = z.object({
+  date: calendarDateString,
+  symptoms: z
+    .array(
+      z.enum(SYMPTOM_CATEGORIES, {
+        message: "One or more selected symptoms are invalid.",
+      }),
+      { message: "Please select at least one symptom." }
+    )
+    .transform((items) => Array.from(new Set(items)))
+    .refine((items) => items.length >= 1, {
+      message: "Please select at least one symptom.",
+    }),
+  severity: z.enum(SYMPTOM_SEVERITIES, {
+    message: "Please choose a severity level (Mild, Moderate, or Severe).",
+  }),
+  notes: z
+    .string()
+    .trim()
+    .max(
+      MAX_SYMPTOM_NOTES_LENGTH,
+      `Notes cannot exceed ${MAX_SYMPTOM_NOTES_LENGTH} characters.`
+    )
+    .optional()
+    .default(""),
+});
+
 export type CycleRecordInput = z.infer<typeof cycleRecordInputSchema>;
+export type SymptomEntryInput = z.infer<typeof symptomEntryInputSchema>;

@@ -23,6 +23,7 @@ const features: FeatureCardItem[] = [
     description:
       "Record daily experiences and keep your personal health notes.",
     label: "LOG TODAY",
+    href: "/femtech/symptoms",
   },
   {
     number: "03",
