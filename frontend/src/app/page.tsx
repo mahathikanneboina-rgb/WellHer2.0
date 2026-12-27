@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { HeroCarousel } from "@/components/common/HeroCarousel";
 import { Reveal } from "@/components/common/Reveal";
+import { FeedbackSection } from "@/components/common/FeedbackSection";
 
 const MODULES = [
   {
@@ -289,6 +290,8 @@ export default function HomePage() {
           </div>
         </Reveal>
       </section>
+
+      <FeedbackSection />
     </div>
   );
 }
