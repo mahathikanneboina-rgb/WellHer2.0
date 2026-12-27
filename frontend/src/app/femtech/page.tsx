@@ -31,6 +31,7 @@ const features: FeatureCardItem[] = [
     description:
       "Understand hormones, cycle changes and common health topics.",
     label: "EXPLORE",
+    href: "/femtech/hormones",
   },
   {
     number: "04",
@@ -38,6 +39,7 @@ const features: FeatureCardItem[] = [
     description:
       "Review your recorded information through simple monthly summaries.",
     label: "VIEW INSIGHTS",
+    href: "/femtech/insights",
   },
 ];
 
@@ -79,9 +81,12 @@ export default function FemtechPage() {
               discover reliable educational information.
             </p>
 
-            <div className="mt-8 inline-block rounded-full bg-white px-6 py-3 text-sm font-semibold text-berry">
+            <a
+              href="#discover"
+              className="mt-8 inline-block rounded-full bg-white px-6 py-3 text-sm font-semibold text-berry transition-transform duration-200 hover:-translate-y-0.5"
+            >
               EXPLORE CYCLHER →
-            </div>
+            </a>
           </div>
 
           <div className="flex flex-col justify-between rounded-3xl border border-berry-border bg-white p-8">
@@ -104,7 +109,7 @@ export default function FemtechPage() {
         </section>
 
         {/* Features */}
-        <section>
+        <section id="discover">
           <div className="mb-7">
             <p className="text-sm font-semibold uppercase tracking-widest text-berry">
               DISCOVER

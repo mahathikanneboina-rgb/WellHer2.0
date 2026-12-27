@@ -74,3 +74,82 @@ export interface SymptomEntryDeleteData {
   id: string;
   deleted: boolean;
 }
+
+export interface InsightsCycleInMonth {
+  id: string;
+  startDate: string;
+  endDate: string;
+  periodDurationDays: number;
+  startsInSelectedMonth: boolean;
+}
+
+export interface InsightsCycleInterval {
+  id: string;
+  fromStartDate: string;
+  toStartDate: string;
+  periodDurationDays: number;
+  cycleLengthDays: number | null;
+  includedInAverage: boolean;
+  touchesSelectedMonth: boolean;
+}
+
+export interface InsightsSymptomFrequencyItem {
+  symptom: SymptomCategory;
+  count: number;
+  percentageOfEntries: number;
+}
+
+export interface InsightsSeverityStat {
+  severity: SymptomSeverity;
+  count: number;
+  percentage: number;
+}
+
+export interface InsightsMonthlyTrendPoint {
+  month: string; // YYYY-MM
+  entryCount: number;
+  symptomTagCount: number;
+  isSelectedMonth: boolean;
+}
+
+export interface InsightsSymptomDelta {
+  symptom: SymptomCategory;
+  currentCount: number;
+  previousCount: number;
+  delta: number;
+}
+
+export interface InsightsMonthComparison {
+  previousMonth: string; // YYYY-MM
+  hasEnoughData: boolean;
+  currentEntryCount: number;
+  previousEntryCount: number;
+  entryCountDelta: number;
+  categoryChanges: InsightsSymptomDelta[];
+}
+
+export interface MonthlyInsightsData {
+  month: string; // YYYY-MM
+  previousMonth: string; // YYYY-MM
+  nextMonth: string; // YYYY-MM
+  cycleSummary: {
+    periodsInMonth: InsightsCycleInMonth[];
+    recordedCyclesInMonth: number;
+    totalRecordedCycles: number;
+    averagePeriodDurationInMonthDays: number | null;
+    recordedCycleLengthsInMonth: number[];
+    validIntervalCountOverall: number;
+    excludedGapCountOverall: number;
+    averageCycleLengthDays: number | null;
+    cycleHistory: InsightsCycleInterval[];
+  };
+  symptomSummary: {
+    totalEntriesInMonth: number;
+    totalSymptomTagsInMonth: number;
+    mostFrequentSymptoms: InsightsSymptomFrequencyItem[];
+    frequencyBySymptom: InsightsSymptomFrequencyItem[];
+    severityDistribution: InsightsSeverityStat[];
+    monthlyTrend: InsightsMonthlyTrendPoint[];
+    monthComparison: InsightsMonthComparison;
+  };
+}

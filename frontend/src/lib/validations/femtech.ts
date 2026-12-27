@@ -6,7 +6,25 @@ import {
 } from "@/types/femtech";
 
 const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+const YEAR_MONTH_REGEX = /^\d{4}-\d{2}$/;
 const MAX_PERIOD_DAYS = 31;
+
+export function isValidYearMonth(monthStr: string): boolean {
+  if (!YEAR_MONTH_REGEX.test(monthStr)) return false;
+
+  const [yearStr, monthNumStr] = monthStr.split("-");
+  const year = Number(yearStr);
+  const monthNum = Number(monthNumStr);
+
+  return year >= 1900 && year <= 2100 && monthNum >= 1 && monthNum <= 12;
+}
+
+export const yearMonthSchema = z
+  .string({ message: "Month must be a string." })
+  .trim()
+  .refine(isValidYearMonth, {
+    message: "Please provide a valid month in YYYY-MM format.",
+  });
 
 export function isValidIsoCalendarDate(iso: string): boolean {
   if (!ISO_DATE_REGEX.test(iso)) return false;
