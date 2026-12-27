@@ -115,6 +115,43 @@ export function LifeStageDetailClient({ stage }: LifeStageDetailClientProps) {
         onSelectRegion={setSelectedRegion}
       />
 
+      {stage.breastfeedingLifeCycle && (
+        <section
+          aria-label="Breastfeeding life cycle"
+          className="rounded-[2rem] border border-[#ECCDD9] bg-gradient-to-br from-[#FFF7FA] to-[#FDF1F6] p-5 sm:p-7 space-y-4"
+        >
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#A44D78]">
+              Breastfeeding Life Cycle
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-semibold text-[#3E2245]">
+              A flexible journey, with support at every stage
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {stage.breastfeedingLifeCycle.map((phase, index) => (
+              <article
+                key={phase.title}
+                className="relative rounded-3xl border border-[#EFD5E1] bg-white p-4 pt-5 shadow-[0_8px_20px_-16px_rgba(118,55,91,.3)]"
+              >
+                <span className="absolute -top-2.5 left-4 h-7 w-7 rounded-full bg-[#D87BA2] text-white text-xs font-bold flex items-center justify-center shadow-sm">
+                  {index + 1}
+                </span>
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#A44D78]">
+                  {phase.period}
+                </p>
+                <h3 className="mt-1 font-display text-lg font-semibold text-[#3E2245]">
+                  {phase.title}
+                </h3>
+                <p className="mt-1.5 text-xs text-[#5E4564] leading-relaxed">
+                  {phase.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* 1. Explore Your Brain (Clickable Regions) */}
       <section
         aria-label="Explore Your Brain"
@@ -146,7 +183,7 @@ export function LifeStageDetailClient({ stage }: LifeStageDetailClientProps) {
                   {region.name}
                 </p>
                 <p className="mt-1.5 text-[11px] text-[#664B6C] leading-relaxed">
-                  {stage.regionRelevance[region.key]}
+                  {stage.regionRelevance[region.key] ?? region.generalFunction}
                 </p>
               </button>
             );

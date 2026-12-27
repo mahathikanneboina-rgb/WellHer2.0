@@ -392,7 +392,7 @@ export function DashboardFeatureCards({
                 href="/mentalwellbeing/sleep"
                 className="inline-flex items-center gap-1.5 text-lg font-display font-semibold text-[#3E2245] hover:text-[#7E5EA5] transition-colors leading-snug"
               >
-                Sleep &amp; Stress Monitor
+                Smart Sleep Calculator
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
               <p className="text-xs font-medium text-[#7B5D80]">
@@ -403,57 +403,34 @@ export function DashboardFeatureCards({
         </div>
 
         <p className="mt-3 text-sm text-[#6E5673] leading-relaxed">
-          Record sleep routines and daily stress reflections side by side for
-          steadier rest habits.
+          Find a sleep cycle-friendly bedtime or wake-up time for more refreshed rest.
         </p>
 
         {/* Sleep illustration */}
         <div className="mt-4 relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#EFE0EA] bg-[#F7EDF7]">
           <Image
             src="/mentalwellbeing/sleep-wellness.jpg"
-            alt="Peaceful woman resting under a soft lavender blanket"
+            alt="Peaceful woman resting comfortably with soft botanical details"
             fill
             sizes="(max-width: 1280px) 100vw, 380px"
-            className="object-cover"
+            className="object-cover object-[58%_45%]"
           />
         </div>
 
-        {/* Real stat tiles (no fabricated values) */}
-        <div className="mt-3.5 grid grid-cols-2 gap-2.5">
+        {/* Smart calculator entry */}
+        <div className="mt-3.5">
           <Link
             href="/mentalwellbeing/sleep"
-            className="rounded-2xl border border-[#E8D7EC] bg-[#FAF4FC] p-3 text-center hover:bg-[#F4E9F8] transition-colors"
+            className="flex items-center justify-between rounded-2xl border border-[#E8D7EC] bg-gradient-to-r from-[#FAF4FC] to-[#FDF4F8] p-3.5 hover:border-[#C978A5] hover:shadow-[0_10px_22px_-18px_rgba(201,120,165,0.8)] transition-all"
           >
-            <span className="mx-auto flex h-7 w-7 items-center justify-center rounded-full bg-white border border-[#E4D1EB] text-[#7D5EA3]">
-              <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white border border-[#E4D1EB] text-[#A477BD]">
+              <Moon className="h-4 w-4" aria-hidden="true" />
             </span>
-            <p className="mt-1.5 text-[11px] font-medium text-[#6B4E73]">
-              Sleep Quality
-            </p>
-            <p className="mt-0.5 text-lg font-display font-semibold text-[#3E2245]">
-              {latestSleepQuality !== null ? `${latestSleepQuality}%` : "—"}
-            </p>
-            <p className="text-[10px] font-medium text-[#8B6D90]">
-              {latestSleepDuration ?? "Log your rest"}
-            </p>
-          </Link>
-
-          <Link
-            href="/mentalwellbeing/stress"
-            className="rounded-2xl border border-[#F0D8E4] bg-[#FDF4F8] p-3 text-center hover:bg-[#FAEAF1] transition-colors"
-          >
-            <span className="mx-auto flex h-7 w-7 items-center justify-center rounded-full bg-white border border-[#ECD1DF] text-[#BC618C]">
-              <Wind className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
-            <p className="mt-1.5 text-[11px] font-medium text-[#6B4E73]">
-              Stress Level
-            </p>
-            <p className="mt-0.5 text-lg font-display font-semibold text-[#3E2245]">
-              {latestStressLabel ?? "—"}
-            </p>
-            <p className="text-[10px] font-medium text-[#8B6D90]">
-              {latestStressLabel ? "Latest reflection" : "Add check-in"}
-            </p>
+            <div className="min-w-0 flex-1 px-3 text-left">
+              <p className="text-xs font-semibold text-[#40243D]">Calculate your rest time</p>
+              <p className="mt-0.5 text-[10px] text-[#786477]">Wake up · Bedtime · Sleep now</p>
+            </div>
+            <ArrowRight className="h-4 w-4 shrink-0 text-[#C978A5]" aria-hidden="true" />
           </Link>
         </div>
 
@@ -462,9 +439,9 @@ export function DashboardFeatureCards({
           <p className="text-xs font-semibold text-[#3E2245]">Key Benefits:</p>
           <ul className="space-y-1.5 text-xs text-[#5E4564]">
             {[
-              "Track bedtime & sleep quality",
-              "Notice everyday stress patterns",
-              "Practical sleep hygiene habits",
+              "Plan bedtime around sleep cycles",
+              "Choose a refreshed wake-up time",
+              "Explore gentle sleep hygiene habits",
             ].map((benefit) => (
               <li key={benefit} className="flex items-center gap-2">
                 <CheckCircle2

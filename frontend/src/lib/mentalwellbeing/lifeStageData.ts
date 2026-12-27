@@ -1,7 +1,9 @@
 export type LifeStageSlug =
+  | "childhood"
   | "adolescence"
   | "young-adulthood"
   | "pregnancy-postpartum"
+  | "breastfeeding"
   | "midlife-adulthood"
   | "menopause-older";
 
@@ -9,7 +11,11 @@ export type BrainRegionKey =
   | "prefrontal-cortex"
   | "hippocampus"
   | "amygdala"
-  | "cerebellum";
+  | "cerebellum"
+  | "hypothalamus"
+  | "occipital-lobe"
+  | "temporal-lobe"
+  | "parietal-lobe";
 
 export type NutritionCategory =
   | "healthy-fats"
@@ -22,6 +28,7 @@ export interface BrainRegionDefinition {
   key: BrainRegionKey;
   name: string;
   generalFunction: string;
+  location: string;
   color: string;
   position: [number, number, number];
 }
@@ -64,6 +71,11 @@ export interface LifeStageDefinition {
   subtitle: string;
   characterLabel: string;
   characterTone: string;
+  breastfeedingLifeCycle?: readonly {
+    title: string;
+    period: string;
+    description: string;
+  }[];
   accentBg: string;
   accentBorder: string;
   developmentSummary: string;
@@ -73,7 +85,7 @@ export interface LifeStageDefinition {
   emotionalWellbeingNote: string;
   individualVariationNote: string;
   medicalGuidanceNote?: string;
-  regionRelevance: Record<BrainRegionKey, string>;
+  regionRelevance: Partial<Record<BrainRegionKey, string>>;
   foods: readonly BrainFoodItem[];
   activities: readonly LifeStageActivityItem[];
   dailyHabits: readonly LifeStageHabitItem[];
@@ -87,6 +99,7 @@ export const BRAIN_REGIONS: readonly BrainRegionDefinition[] = [
     name: "Prefrontal Cortex",
     generalFunction:
       "Supports planning, attention, decision-making, working memory, and thoughtful emotional regulation.",
+    location: "Front of the cerebral cortex, above and behind the eyes.",
     color: "#D97AA6",
     position: [0, 0.25, 0.65],
   },
@@ -95,6 +108,7 @@ export const BRAIN_REGIONS: readonly BrainRegionDefinition[] = [
     name: "Hippocampus",
     generalFunction:
       "Plays a central role in forming new memories, spatial learning, and connecting experiences with context.",
+    location: "Deep within the temporal lobes on both sides of the brain.",
     color: "#9E6BB8",
     position: [-0.42, -0.05, 0.05],
   },
@@ -103,6 +117,7 @@ export const BRAIN_REGIONS: readonly BrainRegionDefinition[] = [
     name: "Amygdala",
     generalFunction:
       "Processes emotional salience, threat awareness, and how strongly we notice or remember emotional events.",
+    location: "Deep within each temporal lobe, near the hippocampus.",
     color: "#E09A6C",
     position: [0.38, -0.1, 0.15],
   },
@@ -111,8 +126,45 @@ export const BRAIN_REGIONS: readonly BrainRegionDefinition[] = [
     name: "Cerebellum",
     generalFunction:
       "Coordinates smooth movement, posture, balance, and timing—and also contributes to attention and learning.",
+    location: "At the back and base of the brain, beneath the cerebral hemispheres.",
     color: "#6FA387",
     position: [0, -0.45, -0.5],
+  },
+  {
+    key: "hypothalamus",
+    name: "Hypothalamus",
+    generalFunction:
+      "Helps regulate sleep-wake timing, body temperature, hunger, thirst, stress signals, and hormones.",
+    location: "Near the center of the brain, below the thalamus and above the pituitary gland.",
+    color: "#C779A4",
+    position: [0, -0.18, 0.42],
+  },
+  {
+    key: "occipital-lobe",
+    name: "Occipital Lobe",
+    generalFunction:
+      "Processes visual information such as shape, colour, depth, and movement.",
+    location: "At the back of the cerebral cortex.",
+    color: "#6DB7C7",
+    position: [0, 0.05, -0.72],
+  },
+  {
+    key: "temporal-lobe",
+    name: "Temporal Lobe",
+    generalFunction:
+      "Supports hearing, language understanding, memory processing, and recognition.",
+    location: "Along both sides of the brain, beneath the parietal lobes.",
+    color: "#D6A85D",
+    position: [-0.58, -0.05, -0.05],
+  },
+  {
+    key: "parietal-lobe",
+    name: "Parietal Lobe",
+    generalFunction:
+      "Integrates touch, spatial awareness, body position, attention, and sensory information.",
+    location: "Across the upper middle area of each cerebral hemisphere.",
+    color: "#8DAD72",
+    position: [0.05, 0.52, -0.18],
   },
 ];
 
@@ -128,11 +180,167 @@ export const NUTRITION_CATEGORY_LABELS: ReadonlyArray<{
   { value: "fruits-vegetables", label: "Fruits & Vegetables" },
 ];
 
-export const LIFE_STAGES: readonly LifeStageDefinition[] = [
+const ALL_LIFE_STAGES: readonly LifeStageDefinition[] = [
+  {
+    slug: "childhood",
+    cardTitle: "Childhood",
+    ageBadge: "Ages under 13",
+    shortDescription:
+      "Steady growth, playful energy, learning confidence & healthy habits.",
+    pageTitle: "Growing a Happy, Healthy Childhood",
+    subtitle:
+      "Support learning, emotional safety, movement, sleep, and everyday confidence through the childhood years.",
+    characterLabel: "Child Girl",
+    characterTone: "#F8C9D8",
+    accentBg: "bg-[#FFF3F8]",
+    accentBorder: "border-[#F2CBDA]",
+    developmentSummary:
+      "Childhood is a period of rapid physical, social, emotional, and cognitive growth. Play, caring relationships, movement, sleep, and curiosity help children build confidence and learning skills.",
+    sleepHoursRecommended: "9–12 hours per night",
+    sleepAndMemoryNote:
+      "Regular sleep supports attention, emotional regulation, learning, and memory. Younger children may need more sleep and benefit from a calm, predictable bedtime routine.",
+    focusAndMemoryTips: [
+      "Use short learning activities followed by movement or imaginative play.",
+      "Read or tell a story together every day.",
+      "Break instructions into small, positive, easy-to-follow steps.",
+    ],
+    emotionalWellbeingNote:
+      "Children communicate feelings through behaviour as well as words. Calm listening, reassurance, and predictable routines help them feel safe and understood.",
+    individualVariationNote:
+      "Children develop at different rates. Interests, needs, sleep patterns, and attention spans vary widely.",
+    medicalGuidanceNote:
+      "For persistent sleep, mood, learning, growth, or behaviour concerns, speak with a paediatrician or qualified child healthcare professional.",
+    regionRelevance: {
+      "prefrontal-cortex":
+        "Builds planning, self-control, and attention gradually through play, learning, routines, and supportive guidance.",
+      hippocampus:
+        "Strengthens new memories and helps children connect lessons, experiences, stories, and places.",
+      amygdala:
+        "Responds strongly to emotional and social cues, especially when a child feels safe or threatened.",
+      cerebellum:
+        "Supports coordination, balance, handwriting, sports, and play-based motor learning.",
+    },
+    foods: [
+      {
+        name: "Milk or Fortified Alternatives",
+        emoji: "🥛",
+        importantNutrient: "Calcium, Protein & B12",
+        howItSupports:
+          "Supports normal growth, bones, and nervous system development.",
+        simpleIdeas: "Pasteurized milk, curd, fortified soy drink, or paneer.",
+        dietaryType: "vegetarian",
+        category: "minerals",
+      },
+      {
+        name: "Eggs",
+        emoji: "🥚",
+        importantNutrient: "Protein & Choline",
+        howItSupports:
+          "Provides protein and choline needed for growing tissues and normal metabolism.",
+        simpleIdeas: "Boiled eggs, vegetable omelette, or egg with whole-grain toast.",
+        dietaryType: "non-vegetarian",
+        category: "protein",
+      },
+      {
+        name: "Whole Grains",
+        emoji: "🌾",
+        importantNutrient: "Complex Carbohydrates & Fibre",
+        howItSupports:
+          "Provides steady energy for play, school, and learning.",
+        simpleIdeas: "Oats, poha, dalia, millet, or whole-wheat chapati.",
+        dietaryType: "vegetarian",
+        category: "minerals",
+      },
+      {
+        name: "Fruits",
+        emoji: "🍎",
+        importantNutrient: "Vitamins, Fibre & Hydration",
+        howItSupports:
+          "Adds colourful micronutrients and gentle hydration to everyday meals.",
+        simpleIdeas: "Whole fruit, fruit with curd, or fruit in a small snack box.",
+        dietaryType: "vegetarian",
+        category: "fruits-vegetables",
+      },
+      {
+        name: "Vegetables",
+        emoji: "🥕",
+        importantNutrient: "Vitamins & Minerals",
+        howItSupports:
+          "Supplies varied nutrients that support normal growth and immunity.",
+        simpleIdeas: "Vegetable paratha, soup, cooked mixed vegetables, or carrot sticks.",
+        dietaryType: "vegetarian",
+        category: "vitamins",
+      },
+      {
+        name: "Lentils & Nuts",
+        emoji: "🫘",
+        importantNutrient: "Protein, Iron & Healthy Fats",
+        howItSupports:
+          "Supports growth, steady energy, and normal cellular function.",
+        simpleIdeas: "Dal, soft chickpeas, nut butter on toast, or ground seeds.",
+        dietaryType: "vegetarian",
+        category: "protein",
+      },
+    ],
+    activities: [
+      {
+        title: "10-Minute Calm Breathing",
+        description: "Practice a simple belly-breathing game together.",
+        href: "/mentalwellbeing/practices?tab=meditation",
+        tag: "Calm & Feelings",
+      },
+      {
+        title: "Story & Learning Journal",
+        description: "Draw a picture or write one new thing learned today.",
+        href: "/mentalwellbeing/journal",
+        tag: "Learning",
+      },
+      {
+        title: "Bedtime Sleep Routine",
+        description: "Build a warm, repeatable wind-down routine.",
+        href: "/mentalwellbeing/sleep",
+        tag: "Sleep",
+      },
+    ],
+    dailyHabits: [
+      { pillar: "Sleep", tip: "Aim for 9–12 hours of sleep with a calm and consistent bedtime routine." },
+      { pillar: "Movement", tip: "Make time for active play, outdoor movement, dance, or supervised sport." },
+      { pillar: "Hydration", tip: "Offer water regularly, especially during play and warm weather." },
+      { pillar: "Learning", tip: "Mix reading and schoolwork with imaginative play and hands-on activities." },
+      { pillar: "Stress Care", tip: "Use calm words and listening to help a child name and manage big feelings." },
+    ],
+    didYouKnow: [
+      "Play helps children develop motor, social, language, planning, and emotional skills.",
+      "The brain strengthens learning through repeated practice, adequate sleep, and caring relationships.",
+      "Big feelings are normal; children benefit when adults respond calmly and consistently.",
+    ],
+    quiz: [
+      {
+        question: "Why is regular sleep important for children?",
+        options: [
+          "It replaces the need for learning",
+          "It supports attention, memory, growth, and emotional regulation",
+          "It makes all feelings disappear",
+        ],
+        correctIndex: 1,
+        explanation: "Regular sleep supports attention, learning, memory, growth, and emotional balance.",
+      },
+      {
+        question: "What helps the developing brain learn?",
+        options: [
+          "Only memorising facts",
+          "Repeated practice, play, sleep, movement, and supportive relationships",
+          "Avoiding questions",
+        ],
+        correctIndex: 1,
+        explanation: "Children learn through varied practice, play, rest, movement, and safe relationships.",
+      },
+    ],
+  },
   {
     slug: "adolescence",
     cardTitle: "Adolescence",
-    ageBadge: "13–19 years",
+    ageBadge: "13–17 years",
     shortDescription:
       "Brain maturation, memory consolidation, emotional awareness & study focus.",
     pageTitle: "Understanding Your Growing Brain",
@@ -281,8 +489,8 @@ export const LIFE_STAGES: readonly LifeStageDefinition[] = [
   },
   {
     slug: "young-adulthood",
-    cardTitle: "Young Adulthood",
-    ageBadge: "20–35 years",
+    cardTitle: "Adulthood",
+    ageBadge: "18–59 years",
     shortDescription:
       "Executive planning, sustained attention, stress balance & career learning.",
     pageTitle: "Fuel Your Mind Through Young Adulthood",
@@ -431,8 +639,8 @@ export const LIFE_STAGES: readonly LifeStageDefinition[] = [
   },
   {
     slug: "pregnancy-postpartum",
-    cardTitle: "Pregnancy & Postpartum",
-    ageBadge: "Independent of age",
+    cardTitle: "Pregnancy",
+    ageBadge: "During pregnancy",
     shortDescription:
       "Maternal wellbeing, rest support, emotional shifts & gentle nutrition.",
     pageTitle: "Supporting Your Mind Through Motherhood",
@@ -582,6 +790,188 @@ export const LIFE_STAGES: readonly LifeStageDefinition[] = [
         ],
         correctIndex: 1,
         explanation: "Pregnancy nutrition and supplement choices require individualized professional guidance.",
+      },
+    ],
+  },
+  {
+    slug: "breastfeeding",
+    cardTitle: "Breastfeeding",
+    ageBadge: "Postpartum",
+    shortDescription:
+      "Feeding confidence, sleep recovery, nourishment, bonding & emotional care.",
+    pageTitle: "Nurturing Mind and Body While Breastfeeding",
+    subtitle:
+      "Explore a gentle breastfeeding journey, rest needs, brain-supportive nutrition, and the emotional changes that can accompany feeding.",
+    characterLabel: "Breastfeeding Mother",
+    characterTone: "#F2C4D8",
+    accentBg: "bg-[#FFF3F7]",
+    accentBorder: "border-[#ECCBD9]",
+    developmentSummary:
+      "Breastfeeding may bring strong bonding cues, but interrupted sleep and caregiving demands can also affect attention, memory, and emotional sensitivity. These changes are common and do not reflect a mother's capability.",
+    sleepHoursRecommended: "Sleep whenever possible in protected blocks",
+    sleepAndMemoryNote:
+      "Rest is often fragmented rather than continuous. Shared nighttime care, daytime naps, and a calm feeding environment can support attention and mood.",
+    focusAndMemoryTips: [
+      "Keep a written or digital checklist for feeding, medicines, and appointments.",
+      "Place water, a snack, phone, and support tools beside the feeding space.",
+      "Ask for help with household tasks so sleep and recovery can become priorities.",
+    ],
+    emotionalWellbeingNote:
+      "Bonding, worry, guilt, or overwhelm can coexist. Persistent low mood, panic, or thoughts of harm deserve prompt support from a healthcare professional.",
+    individualVariationNote:
+      "Feeding goals and experiences differ. A comfortable, safe plan may include breastfeeding, pumping, formula, or a combination.",
+    medicalGuidanceNote:
+      "Discuss medication, supplements, persistent pain, low milk supply concerns, or baby feeding problems with an obstetric or lactation professional.",
+    breastfeedingLifeCycle: [
+      {
+        title: "Establishing",
+        period: "First days to 2 weeks",
+        description:
+          "Learn comfortable positioning, seek early latch support when needed, and prioritize skin-to-skin time and frequent feeding cues.",
+      },
+      {
+        title: "Settling",
+        period: "About 2–6 weeks",
+        description:
+          "Feeding patterns may become more predictable. Use responsive feeding cues and ask a lactation professional for persistent pain or uncertainty.",
+      },
+      {
+        title: "Sustaining",
+        period: "1–6 months",
+        description:
+          "Protect nourishment and hydration, share care when possible, and notice that maternal memory or focus may fluctuate with sleep.",
+      },
+      {
+        title: "Transitioning",
+        period: "Around 6 months and beyond",
+        description:
+          "Complementary foods may be introduced according to guidance. Feeding, pumping, or weaning choices should remain gradual and parent-led.",
+      },
+    ],
+    regionRelevance: {
+      "prefrontal-cortex":
+        "Helps create simple routines and plans, though fragmented sleep can temporarily increase mental load.",
+      hippocampus:
+        "Keeps navigating appointments and routines despite short-term attention and memory shifts.",
+      amygdala:
+        "May stay highly responsive to baby cues, bonding signals, stress, or sleep loss.",
+      cerebellum:
+        "Supports comfortable posture and coordinated movement during feeding and carrying.",
+    },
+    foods: [
+      {
+        name: "Oats & Whole Grains",
+        emoji: "🌾",
+        importantNutrient: "Complex Carbohydrates & Fibre",
+        howItSupports:
+          "Provides steady energy for irregular feeding and caregiving schedules.",
+        simpleIdeas: "Overnight oats, whole-grain toast, or warm porridge.",
+        dietaryType: "vegetarian",
+        category: "minerals",
+      },
+      {
+        name: "Dairy or Fortified Alternatives",
+        emoji: "🥛",
+        importantNutrient: "Protein, Calcium & B12",
+        howItSupports:
+          "Supports normal bone, nervous system, and muscle health.",
+        simpleIdeas: "Curd, paneer, fortified milk, or calcium-set tofu.",
+        dietaryType: "vegetarian",
+        category: "minerals",
+      },
+      {
+        name: "Eggs & Lentils",
+        emoji: "🫘",
+        importantNutrient: "Protein, Iron & Choline",
+        howItSupports:
+          "Supplies nutrients used for tissue repair and normal cellular metabolism.",
+        simpleIdeas: "Dal, egg bowls, or lentil vegetable soup.",
+        dietaryType: "vegetarian",
+        category: "protein",
+      },
+      {
+        name: "Nuts & Seeds",
+        emoji: "🥜",
+        importantNutrient: "Healthy Fats & Magnesium",
+        howItSupports:
+          "Provides energy-dense healthy fats and micronutrients for everyday needs.",
+        simpleIdeas: "Nut butter on toast or a seed mixture with yogurt.",
+        dietaryType: "vegetarian",
+        category: "healthy-fats",
+      },
+      {
+        name: "Leafy Greens",
+        emoji: "🥬",
+        importantNutrient: "Folate & Iron",
+        howItSupports:
+          "Supports normal blood and energy metabolism after childbirth.",
+        simpleIdeas: "Spinach dal, greens with rice, or vegetable soup.",
+        dietaryType: "vegetarian",
+        category: "vitamins",
+      },
+      {
+        name: "Water-Rich Fruits",
+        emoji: "🍊",
+        importantNutrient: "Vitamin C & Hydration",
+        howItSupports:
+          "Supports hydration and immune health in an easy-to-eat format.",
+        simpleIdeas: "Orange, melon, berries, or fruit paired with yogurt.",
+        dietaryType: "vegetarian",
+        category: "fruits-vegetables",
+      },
+    ],
+    activities: [
+      {
+        title: "Comfortable Feeding Reset",
+        description: "Try a supported position and 2-minute shoulder release.",
+        href: "/mentalwellbeing/practices?tab=yoga",
+        tag: "Comfort & Posture",
+      },
+      {
+        title: "Rest and Mood Check-In",
+        description: "Record sleep, mood, stress, and support needs.",
+        href: "/mentalwellbeing/check-in",
+        tag: "Emotional Wellbeing",
+      },
+      {
+        title: "Professional Feeding Support",
+        description: "Find lactation, mental health, and urgent support resources.",
+        href: "/mentalwellbeing/resources",
+        tag: "Support Guidance",
+      },
+    ],
+    dailyHabits: [
+      { pillar: "Sleep", tip: "Protect at least one uninterrupted rest block and accept help with nighttime tasks." },
+      { pillar: "Movement", tip: "Use gentle shoulder, neck, and walking movements to ease feeding tension." },
+      { pillar: "Hydration", tip: "Keep a full water bottle at every feeding location." },
+      { pillar: "Learning", tip: "Use a simple one-page checklist for feeding, appointments, and rest." },
+      { pillar: "Stress Care", tip: "Name one support person you can contact when overwhelm rises." },
+    ],
+    didYouKnow: [
+      "Lactation and feeding patterns change across the postpartum journey.",
+      "Persistent pain, poor weight gain, or feeding difficulty needs skilled clinical support—not judgment.",
+      "Many temporary attention and memory changes improve as sleep becomes more consolidated.",
+    ],
+    quiz: [
+      {
+        question: "What can support a breastfeeding parent experiencing fragmented sleep?",
+        options: [
+          "Protected rest blocks and shared caregiving",
+          "Avoiding all daytime hydration",
+          "Completing every household task alone",
+        ],
+        correctIndex: 0,
+        explanation: "Shared care and protected rest can reduce sleep loss and support attention and mood.",
+      },
+      {
+        question: "When should persistent feeding pain or poor baby weight gain be addressed?",
+        options: [
+          "Only after several months",
+          "Promptly with a qualified lactation or healthcare professional",
+          "It should always be ignored",
+        ],
+        correctIndex: 1,
+        explanation: "Persistent feeding difficulty or baby growth concerns deserve timely professional support.",
       },
     ],
   },
@@ -737,8 +1127,8 @@ export const LIFE_STAGES: readonly LifeStageDefinition[] = [
   },
   {
     slug: "menopause-older",
-    cardTitle: "Menopause & Older Adulthood",
-    ageBadge: "45+ years",
+    cardTitle: "Older Adulthood",
+    ageBadge: "60+ years",
     shortDescription:
       "Healthy ageing, sleep routines, memory support & social connection.",
     pageTitle: "Supporting Your Brain Through Life's Changes",
@@ -886,6 +1276,9 @@ export const LIFE_STAGES: readonly LifeStageDefinition[] = [
     ],
   },
 ];
+
+export const LIFE_STAGES: readonly LifeStageDefinition[] =
+  ALL_LIFE_STAGES.filter((stage) => stage.slug !== "midlife-adulthood");
 
 export function getLifeStageBySlug(
   slug: string

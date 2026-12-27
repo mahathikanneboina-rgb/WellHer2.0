@@ -7,6 +7,8 @@ import gsap from "gsap";
 import * as THREE from "three";
 import {
   Brain,
+  BookOpen,
+  Apple,
   Moon,
   RotateCcw,
   Sparkles,
@@ -27,7 +29,8 @@ interface LifeStageBrainSceneProps {
   onSelectRegion: (key: BrainRegionKey) => void;
 }
 
-type SideTab = "brain" | "sleep" | "foods" | "focus";
+type SideTab = "brain" | "nutrition" | "sleep" | "development" | "focus";
+type ViewMode = "woman" | "transition" | "brain";
 
 function canUseWebGL(): boolean {
   if (typeof window === "undefined") return false;
@@ -49,73 +52,9 @@ function CharacterModel({
   stage: LifeStageDefinition;
   visible: boolean;
 }) {
-  const groupRef = useRef<THREE.Group>(null);
-
-  useFrame((state) => {
-    if (!groupRef.current || !visible) return;
-    groupRef.current.rotation.y =
-      Math.sin(state.clock.elapsedTime * 0.45) * 0.16;
-  });
-
-  if (!visible) return null;
-
-  const isPregnant = stage.slug === "pregnancy-postpartum";
-  const isMature =
-    stage.slug === "midlife-adulthood" || stage.slug === "menopause-older";
-  const hairColor =
-    stage.slug === "menopause-older" ? "#6D5B6E" : "#3E263D";
-  const outfitColor =
-    stage.slug === "adolescence"
-      ? "#9BBFD9"
-      : stage.slug === "pregnancy-postpartum"
-        ? "#DF84AB"
-        : "#A478BE";
-
-  return (
-    <group ref={groupRef} position={[0, -0.4, 0]}>
-      {/* Torso */}
-      <mesh position={[0, 0.35, 0]}>
-        <capsuleGeometry args={[0.36, 0.72, 16, 24]} />
-        <meshStandardMaterial color={outfitColor} roughness={0.55} />
-      </mesh>
-
-      {/* Respectful pregnancy silhouette */}
-      {isPregnant && (
-        <mesh position={[0, 0.18, 0.24]}>
-          <sphereGeometry args={[0.3, 24, 24]} />
-          <meshStandardMaterial color={outfitColor} roughness={0.55} />
-        </mesh>
-      )}
-
-      {/* Neck */}
-      <mesh position={[0, 0.92, 0]}>
-        <cylinderGeometry args={[0.11, 0.13, 0.22, 16]} />
-        <meshStandardMaterial color="#F2C8B6" roughness={0.6} />
-      </mesh>
-
-      {/* Head */}
-      <mesh position={[0, 1.24, 0]}>
-        <sphereGeometry args={[0.32, 32, 32]} />
-        <meshStandardMaterial color="#F2C8B6" roughness={0.58} />
-      </mesh>
-
-      {/* Hair */}
-      <mesh position={[0, 1.32, -0.05]}>
-        <sphereGeometry args={[0.335, 24, 24]} />
-        <meshStandardMaterial color={hairColor} roughness={0.7} />
-      </mesh>
-      <mesh position={[0, 1.48, -0.24]}>
-        <sphereGeometry args={[isMature ? 0.14 : 0.12, 16, 16]} />
-        <meshStandardMaterial color={hairColor} roughness={0.7} />
-      </mesh>
-
-      {/* Soft grounded base */}
-      <mesh position={[0, -0.38, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[0.95, 32]} />
-        <meshStandardMaterial color="#FCEAF2" roughness={0.9} />
-      </mesh>
-    </group>
-  );
+  void stage;
+  void visible;
+  return null;
 }
 
 function InteractiveBrainModel({
@@ -137,6 +76,7 @@ function InteractiveBrainModel({
     if (brainRef.current && autoRotate) {
       brainRef.current.rotation.y += 0.004;
     }
+
     if (pulseRef.current) {
       const s = 1 + Math.sin(state.clock.elapsedTime * 3) * 0.1;
       pulseRef.current.scale.set(s, s, s);
@@ -235,11 +175,50 @@ function InteractiveBrainModel({
   );
 }
 
+function AnatomicalHeadCutaway({ visible }: { visible: boolean }) {
+  if (!visible) return null;
+
+  return (
+    <group position={[0, 0, 0]}>
+      <mesh scale={[0.82, 1.08, 0.68]}>
+        <sphereGeometry args={[0.95, 48, 48]} />
+        <meshPhysicalMaterial
+          color="#F0C1A8"
+          transparent
+          opacity={0.28}
+          roughness={0.42}
+          transmission={0.15}
+          side={THREE.DoubleSide}
+          depthWrite={false}
+        />
+      </mesh>
+      <mesh position={[0, -0.5, 0.58]} scale={[0.38, 0.18, 0.18]}>
+        <sphereGeometry args={[0.55, 24, 24]} />
+        <meshStandardMaterial color="#F2C5AF" transparent opacity={0.72} />
+      </mesh>
+      <group position={[0, 0.12, -0.05]} scale={0.82}>
+        <mesh position={[-0.29, 0.08, 0]} scale={[0.78, 0.9, 1.05]}>
+          <sphereGeometry args={[0.62, 32, 32]} />
+          <meshStandardMaterial color="#E69FBE" transparent opacity={0.92} roughness={0.42} />
+        </mesh>
+        <mesh position={[0.29, 0.08, 0]} scale={[0.78, 0.9, 1.05]}>
+          <sphereGeometry args={[0.62, 32, 32]} />
+          <meshStandardMaterial color="#CFA7D8" transparent opacity={0.92} roughness={0.42} />
+        </mesh>
+        <mesh position={[0, -0.48, -0.35]} scale={[1.05, 0.62, 0.7]}>
+          <sphereGeometry args={[0.32, 24, 24]} />
+          <meshStandardMaterial color="#96B79F" />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
 function CameraRig({
   viewMode,
   onAutoZoomToBrain,
 }: {
-  viewMode: "woman" | "brain";
+  viewMode: ViewMode;
   onAutoZoomToBrain: () => void;
 }) {
   const { camera } = useThree();
@@ -248,13 +227,15 @@ function CameraRig({
     const target =
       viewMode === "woman"
         ? { x: 0, y: 0.45, z: 3.8 }
-        : { x: 0.3, y: 0.25, z: 2.55 };
+        : viewMode === "transition"
+          ? { x: 0, y: 0.25, z: 1.72 }
+          : { x: 0.3, y: 0.25, z: 2.55 };
 
     gsap.to(camera.position, {
       x: target.x,
       y: target.y,
       z: target.z,
-      duration: 0.85,
+      duration: viewMode === "transition" ? 1.25 : 0.85,
       ease: "power2.inOut",
     });
   }, [viewMode, camera]);
@@ -273,8 +254,29 @@ export function LifeStageBrainScene({
   selectedRegion,
   onSelectRegion,
 }: LifeStageBrainSceneProps) {
-  const [viewMode, setViewMode] = useState<"woman" | "brain">("woman");
+  const [viewMode, setViewMode] = useState<ViewMode>("woman");
   const [sideTab, setSideTab] = useState<SideTab>("brain");
+  const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+    },
+    []
+  );
+
+  const enterBrain = () => {
+    if (viewMode !== "woman") {
+      setViewMode("woman");
+      return;
+    }
+    setViewMode("transition");
+    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+    transitionTimerRef.current = setTimeout(
+      () => setViewMode("brain"),
+      reduceMotion ? 50 : 1250
+    );
+  };
   const [autoRotate, setAutoRotate] = useState(true);
   const [webglReady] = useState<boolean>(() => canUseWebGL());
   const [reduceMotion] = useState<boolean>(() =>
@@ -285,6 +287,18 @@ export function LifeStageBrainScene({
 
   const activeRegion =
     BRAIN_REGIONS.find((r) => r.key === selectedRegion) ?? BRAIN_REGIONS[0];
+  const stageImage =
+    stage.slug === "childhood"
+      ? "/mentalwellbeing/lifestage-childhood.svg"
+      : stage.slug === "adolescence"
+        ? "/mentalwellbeing/lifestage-adolescence.svg"
+        : stage.slug === "young-adulthood"
+          ? "/mentalwellbeing/lifestage-adulthood.svg"
+          : stage.slug === "pregnancy-postpartum"
+            ? "/mentalwellbeing/lifestage-pregnancy.svg"
+            : stage.slug === "breastfeeding"
+              ? "/mentalwellbeing/lifestage-breastfeeding.svg"
+              : "/mentalwellbeing/lifestage-older-adulthood.svg";
 
   return (
     <section
@@ -300,23 +314,24 @@ export function LifeStageBrainScene({
           </p>
           <h2 className="font-display text-2xl font-semibold text-[#3E2245] mt-0.5">
             {viewMode === "woman"
-              ? `1. Meet ${stage.characterLabel} — Zoom Head for 3D Brain`
-              : "2. Interactive 360° 3D Brain"}
+              ? `1. Meet ${stage.characterLabel}`
+              : viewMode === "transition"
+                ? "Entering the 3D anatomical head..."
+                : "2. Interactive 360° 3D Brain"}
           </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() =>
-              setViewMode((prev) => (prev === "woman" ? "brain" : "woman"))
-            }
+            onClick={enterBrain}
+            disabled={viewMode === "transition"}
             className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#D57AA8] to-[#9E6BB8] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:opacity-95 cursor-pointer"
           >
             {viewMode === "woman" ? (
               <>
                 <ZoomIn className="h-3.5 w-3.5" />
-                Zoom Into Head (3D Brain)
+                Explore Inside the Brain
               </>
             ) : (
               <>
@@ -342,6 +357,21 @@ export function LifeStageBrainScene({
       {/* Main 3D Viewport + Side Information Panel */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         <div className="lg:col-span-7 relative min-h-[380px] sm:min-h-[440px] rounded-3xl border border-[#EFE0EA] bg-gradient-to-br from-[#FDF2F7] via-[#FFF9FC] to-[#F4ECF9] overflow-hidden">
+          {viewMode === "woman" && (
+            <div className="absolute inset-0 z-[5] flex items-end justify-center pb-2 sm:pb-4" aria-label={`${stage.cardTitle} character`}>
+              <div className="female-stage-portrait h-[330px] w-[300px] sm:h-[390px] sm:w-[340px]">
+                <span className="female-stage-aura" />
+                {/* The card and detail character use the same stage-specific optimized asset. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={stageImage}
+                  alt={`${stage.cardTitle} character illustration`}
+                  className="object-contain"
+                />
+                <span className="female-stage-shadow" />
+              </div>
+            </div>
+          )}
           {webglReady && !reduceMotion ? (
             <Canvas
               camera={{ position: [0, 0.45, 3.8], fov: 45 }}
@@ -358,7 +388,7 @@ export function LifeStageBrainScene({
                 viewMode={viewMode}
                 onAutoZoomToBrain={() => setViewMode("brain")}
               />
-              <CharacterModel stage={stage} visible={viewMode === "woman"} />
+              <AnatomicalHeadCutaway visible={viewMode === "transition"} />
               <InteractiveBrainModel
                 visible={viewMode === "brain"}
                 selectedRegion={selectedRegion}
@@ -397,12 +427,13 @@ export function LifeStageBrainScene({
         {/* Right Side Panel: Brain, Sleep Hours, Foods, Focus & Memory */}
         <div className="lg:col-span-5 flex flex-col rounded-3xl border border-[#EFE0EA] bg-[#FFFAFC] p-5 space-y-4">
           {/* Side Tabs */}
-          <div className="grid grid-cols-4 gap-1 rounded-2xl border border-[#EAD6E5] bg-white p-1">
+          <div className="grid grid-cols-5 gap-1 rounded-2xl border border-[#EAD6E5] bg-white p-1">
             {(
               [
                 { id: "brain", label: "Brain", icon: Brain },
+                { id: "nutrition", label: "Nutrition", icon: Apple },
                 { id: "sleep", label: "Sleep", icon: Moon },
-                { id: "foods", label: "Foods", icon: Utensils },
+                { id: "development", label: "Development", icon: BookOpen },
                 { id: "focus", label: "Focus", icon: Zap },
               ] as const
             ).map((tab) => {
@@ -464,8 +495,14 @@ export function LifeStageBrainScene({
                   {activeRegion.name}
                 </h3>
                 <p className="text-xs text-[#5E4564] leading-relaxed">
-                  {stage.regionRelevance[activeRegion.key]}
+                  {stage.regionRelevance[activeRegion.key] ??
+                    activeRegion.generalFunction}
                 </p>
+                <div className="pt-1 space-y-1 text-[11px] text-[#6E5673]">
+                  <p><strong>Location:</strong> {activeRegion.location}</p>
+                  <p><strong>Normal function:</strong> {activeRegion.generalFunction}</p>
+                  <p><strong>Sleep & nutrition:</strong> Consistent sleep and balanced, stage-appropriate meals support normal energy, repair, learning, and attention in this region.</p>
+                </div>
               </div>
             </div>
           )}
@@ -486,7 +523,7 @@ export function LifeStageBrainScene({
             </div>
           )}
 
-          {sideTab === "foods" && (
+          {sideTab === "nutrition" && (
             <div className="space-y-2.5 flex-1">
               <p className="text-xs font-semibold text-[#3E2245]">
                 Key Brain-Supportive Foods ({stage.cardTitle})
@@ -509,6 +546,22 @@ export function LifeStageBrainScene({
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+
+          {sideTab === "development" && (
+            <div className="space-y-3 flex-1">
+              <div className="rounded-2xl border border-[#E4D1EE] bg-[#F5EAF9] p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#6D4180]">
+                  Development · {stage.cardTitle}
+                </p>
+                <p className="mt-2 text-xs text-[#5E4564] leading-relaxed">
+                  {stage.developmentSummary}
+                </p>
+              </div>
+              <p className="rounded-2xl border border-[#EFE0EA] bg-white p-3 text-xs text-[#5E4564] leading-relaxed">
+                {stage.individualVariationNote}
+              </p>
             </div>
           )}
 

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-label="Distinct teenage girl with high ponytail and lavender hoodie">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="72%"><stop stop-color="#FFFDFD"/><stop offset=".72" stop-color="#EDF2FB"/><stop offset="1" stop-color="#CFE0F2"/></radialGradient>
+    <linearGradient id="skin" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#C98D70"/><stop offset="1" stop-color="#A96F55"/></linearGradient>
+    <linearGradient id="hair" x1=".1" y1=".1" x2=".9" y2=".9"><stop stop-color="#4A302A"/><stop offset=".55" stop-color="#281815"/><stop offset="1" stop-color="#130D0C"/></linearGradient>
+    <linearGradient id="hoodie" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#CFC0F2"/><stop offset=".55" stop-color="#A98BE0"/><stop offset="1" stop-color="#7A64B6"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="13" stdDeviation="11" flood-color="#667B9E" flood-opacity=".28"/></filter>
+  </defs>
+  <rect width="420" height="420" rx="48" fill="url(#bg)"/>
+  <circle cx="338" cy="88" r="44" fill="#F6E7FB" opacity=".7"/>
+  <g filter="url(#shadow)">
+    <ellipse cx="210" cy="378" rx="126" ry="18" fill="#7284A5" opacity=".22"/>
+    <!-- high ponytail -->
+    <ellipse cx="194" cy="66" rx="48" ry="38" fill="url(#hair)" transform="rotate(-18 194 66)"/>
+    <path d="M183 78c-18-48 14-68 53-55 34 11 43 43 19 74Z" fill="url(#hair)"/>
+    <path d="M215 79c41 35 63 86 54 143-30-32-57-71-64-119Z" fill="url(#hair)"/>
+    <!-- freckled, wider teenage face -->
+    <ellipse cx="188" cy="176" rx="82" ry="99" fill="url(#skin)" transform="rotate(-4 188 176)"/>
+    <path d="M108 159c2-69 35-103 79-103 50 0 80 34 79 96-24-24-47-35-79-36-32-1-55 10-79 43Z" fill="url(#hair)"/>
+    <path d="M116 137c22-45 62-62 101-58" fill="none" stroke="#705044" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+    <!-- expressive wide eyes and freckles -->
+    <ellipse cx="160" cy="176" rx="19" ry="22" fill="#FFF"/><ellipse cx="220" cy="174" rx="18" ry="21" fill="#FFF"/>
+    <ellipse cx="163" cy="178" rx="10" ry="13" fill="#3F2C42"/><ellipse cx="217" cy="176" rx="10" ry="13" fill="#3F2C42"/>
+    <circle cx="166" cy="174" r="3" fill="#FFF"/><circle cx="220" cy="172" r="3" fill="#FFF"/>
+    <circle cx="129" cy="207" r="2.2" fill="#8B5C49"/><circle cx="139" cy="211" r="2" fill="#8B5C49"/><circle cx="148" cy="207" r="2" fill="#8B5C49"/>
+    <circle cx="225" cy="207" r="2.2" fill="#8B5C49"/><circle cx="235" cy="203" r="2" fill="#8B5C49"/>
+    <path d="M188 188c-3 10-2 17 7 19M155 224c19 20 49 20 68 1" fill="none" stroke="#955B54" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="126" cy="211" rx="15" ry="8" fill="#E99AA1" opacity=".42"/><ellipse cx="250" cy="209" rx="15" ry="8" fill="#E99AA1" opacity=".42"/>
+    <rect x="159" y="248" width="60" height="58" rx="26" fill="url(#skin)"/>
+    <!-- hoodie and backpack -->
+    <path d="M112 302c20-32 47-46 78-46 31 0 59 14 78 46l39 68H73Z" fill="url(#hoodie)"/>
+    <path d="M160 266l30 36 31-36" fill="#D9CCE9"/>
+    <path d="M127 328c-31 8-52 24-69 42h75l27-78Z" fill="#8C78C3"/>
+    <rect x="88" y="306" width="79" height="62" rx="18" fill="#6F64A4" transform="rotate(-5 88 306)"/>
+    <rect x="99" y="318" width="56" height="28" rx="10" fill="#9A88C7"/>
+  </g>
+</svg>
