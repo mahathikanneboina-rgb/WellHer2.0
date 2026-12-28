@@ -1,62 +1,62 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Sample-inspired blush petal & rosy cream surfaces */
-  --color-cream: #fdf5f9;
-  --color-cream-soft: #f9ebf3;
+  /* Official WellHer Botanical Bloom Colour System */
+  --color-cream: #fff9f5;          /* Warm Ivory — main background */
+  --color-cream-soft: #fdf2f8;     /* Subtle Rose-Ivory tint */
   --color-surface: #ffffff;
-  --color-surface-muted: #fcf3f8;
-  --color-line: #f0dde8;
-  --color-line-strong: #e4c6d9;
+  --color-surface-muted: #fff4fa;
+  --color-line: #f9d8e9;           /* Soft pastel pink border */
+  --color-line-strong: #f9a8d4;    /* Blush Pink accent border */
 
-  /* Rich berry-plum ink (from reference "Nutrition" heading) */
-  --color-ink: #32123b;
-  --color-ink-muted: #6c526e;
-  --color-ink-soft: #977e98;
+  /* Deep Plum headings & readable body ink */
+  --color-ink: #56345f;            /* Deep Plum */
+  --color-ink-muted: #6f5678;
+  --color-ink-soft: #967e9e;
 
-  /* Primary Berry-Rose accent (active pill & primary buttons) */
-  --color-berry: #c45c92;
-  --color-berry-dark: #a24174;
-  --color-berry-soft: #fcebf4;
-  --color-berry-border: #f0c4da;
+  /* Botanical Green primary action accent (mapped to sage for existing components) */
+  --color-sage: #347d69;           /* Botanical Green */
+  --color-sage-dark: #266151;
+  --color-sage-soft: #d1fae5;      /* Soft Mint */
+  --color-sage-border: #a7f3d0;    /* Sage Green */
 
-  /* NutriTech — Fresh Botanical Mint-Emerald (from 78% goal ring) */
-  --color-sage: #45a379;
-  --color-sage-dark: #2f815d;
-  --color-sage-soft: #e7f7ef;
-  --color-sage-border: #bde6d2;
+  /* Highlight accents (Rose Mist / Blush Pink) */
+  --color-berry: #347d69;          /* Primary button accent -> Botanical Green */
+  --color-berry-dark: #266151;
+  --color-berry-soft: #fce7f3;     /* Rose Mist */
+  --color-berry-border: #f9a8d4;   /* Blush Pink */
 
   /* FemTech — Blush Orchid Rose */
-  --color-blush: #c45c92;
-  --color-blush-dark: #9f3e70;
-  --color-blush-soft: #fcecf4;
-  --color-blush-border: #f1c4da;
+  --color-blush: #d96ba4;
+  --color-blush-dark: #a84077;
+  --color-blush-soft: #fce7f3;     /* Rose Mist */
+  --color-blush-border: #f9a8d4;   /* Blush Pink */
 
-  /* Mental Wellbeing — Gentle Peach-Apricot */
-  --color-peach: #e08362;
-  --color-peach-dark: #b65f42;
-  --color-peach-soft: #fef1eb;
-  --color-peach-border: #f6d3c4;
+  /* Mental Wellbeing — Soft Peach */
+  --color-peach: #e58d67;
+  --color-peach-dark: #b65f3d;
+  --color-peach-soft: #ffd6c2;     /* Peach */
+  --color-peach-border: #f9bfa3;
 
-  /* Soft Lavender (from weekly bar chart) */
-  --color-lavender: #b794e0;
-  --color-lavender-dark: #8c64bd;
-  --color-lavender-soft: #f2ecfb;
-  --color-lavender-border: #dfd0f4;
+  /* Lavender highlight */
+  --color-lavender: #9b72cf;
+  --color-lavender-dark: #6d46a3;
+  --color-lavender-soft: #e9d5ff;  /* Lavender */
+  --color-lavender-border: #d8b4fe;
 
-  /* Hydration Sky Blue (from water intake glasses) */
-  --color-sky: #5692d9;
-  --color-sky-soft: #ebf4fd;
-  --color-sky-border: #c5dcf6;
+  /* Hydration Sky Blue */
+  --color-sky: #4a89d6;
+  --color-sky-soft: #e8f3fe;
+  --color-sky-border: #bedbf9;
 
   /* Typography */
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: var(--font-fraunces), Georgia, Cambria, serif;
 
-  /* Dreamy rose-tinted soft shadows */
-  --shadow-soft: 0 12px 34px -14px rgba(130, 48, 98, 0.16);
-  --shadow-card: 0 6px 24px -12px rgba(130, 48, 98, 0.12);
-  --shadow-hover: 0 20px 42px -16px rgba(130, 48, 98, 0.22);
+  /* Soft botanical pastel shadows */
+  --shadow-soft: 0 14px 36px -14px rgba(86, 52, 95, 0.16);
+  --shadow-card: 0 8px 26px -12px rgba(52, 125, 105, 0.14);
+  --shadow-hover: 0 22px 44px -16px rgba(86, 52, 95, 0.24);
 }
 
 html {
@@ -66,9 +66,10 @@ html {
 
 body {
   background:
-    radial-gradient(circle at 8% 4%, rgba(252, 224, 239, 0.72) 0%, transparent 38%),
-    radial-gradient(circle at 92% 12%, rgba(235, 221, 250, 0.6) 0%, transparent 36%),
-    radial-gradient(circle at 50% 96%, rgba(254, 234, 226, 0.55) 0%, transparent 40%),
+    radial-gradient(circle at 6% 4%, rgba(252, 231, 243, 0.92) 0%, transparent 38%),
+    radial-gradient(circle at 94% 10%, rgba(233, 213, 255, 0.72) 0%, transparent 36%),
+    radial-gradient(circle at 18% 64%, rgba(209, 250, 229, 0.55) 0%, transparent 40%),
+    radial-gradient(circle at 86% 88%, rgba(255, 214, 194, 0.62) 0%, transparent 42%),
     var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -80,29 +81,47 @@ body {
   font-family: var(--font-display);
 }
 
-/* Smooth animated micro-interactions */
+/* Smooth Botanical Bloom Animations (lightweight GPU-friendly transforms) */
 @keyframes floatSlow {
   0%, 100% {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-9px);
   }
 }
 
 @keyframes floatDelayed {
   0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+    transform: translateY(0px) rotate(-1deg);
   }
   50% {
-    transform: translateY(-10px) rotate(1deg);
+    transform: translateY(-11px) rotate(1.5deg);
+  }
+}
+
+@keyframes botanicalSway {
+  0%, 100% {
+    transform: rotate(-2.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(2.5deg) translateY(-4px);
+  }
+}
+
+@keyframes gentleBounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
   }
 }
 
 @keyframes fadeUp {
   0% {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px);
   }
   100% {
     opacity: 1;
@@ -135,71 +154,13 @@ body {
 
 @keyframes pulseRing {
   0%, 100% {
-    opacity: 0.6;
+    opacity: 0.55;
     transform: scale(1);
   }
   50% {
-    opacity: 1;
-    transform: scale(1.06);
+    opacity: 0.95;
+    transform: scale(1.07);
   }
-}
-
-.animate-float-slow {
-  animation: floatSlow 5.5s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: floatDelayed 6.5s ease-in-out 0.8s infinite;
-}
-
-.animate-fade-up {
-  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-fade-up-delay-1 {
-  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
-}
-
-.animate-fade-up-delay-2 {
-  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
-}
-
-.animate-gradient-flow {
-  background-size: 200% 200%;
-  animation: shimmerMove 8s ease infinite;
-}
-
-.animate-pulse-ring {
-  animation: pulseRing 3.6s ease-in-out infinite;
-}
-
-.animate-bar-rise {
-  transform-origin: bottom;
-  animation: growBar 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.card-lift {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.35s ease;
-}
-
-.card-lift:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-hover);
-}
-
-/* Smooth reveal helper */
-.reveal-hidden {
-  opacity: 0;
-  transform: translateY(22px);
-}
-
-.reveal-visible {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes kenBurns {
@@ -217,7 +178,7 @@ body {
 @keyframes popIn {
   0% {
     opacity: 0;
-    transform: scale(0.92) translateY(14px);
+    transform: scale(0.92) translateY(12px);
   }
   100% {
     opacity: 1;
@@ -225,17 +186,435 @@ body {
   }
 }
 
+@keyframes stageAvatarFloat {
+  0%, 100% {
+    transform: translateY(2px) rotateY(-3deg);
+  }
+  50% {
+    transform: translateY(-3px) rotateY(3deg);
+  }
+}
+
+@keyframes stageBabyRock {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.stage-avatar {
+  isolation: isolate;
+  transform-style: preserve-3d;
+  animation: stageAvatarFloat 4.8s ease-in-out infinite;
+}
+
+.stage-avatar-glow,
+.stage-avatar-base,
+.stage-avatar-head,
+.stage-avatar-hair,
+.stage-avatar-neck,
+.stage-avatar-body,
+.stage-avatar-bump,
+.stage-avatar-baby,
+.stage-avatar-baby-face {
+  position: absolute;
+  display: block;
+}
+
+.stage-avatar-glow {
+  width: 62%;
+  height: 62%;
+  left: 19%;
+  top: 9%;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255,255,255,.95) 0 38%, rgba(255,255,255,.1) 65%, transparent 66%);
+  filter: blur(.2px);
+}
+
+.stage-avatar-head {
+  z-index: 3;
+  width: 34%;
+  height: 34%;
+  left: 33%;
+  top: 14%;
+  border-radius: 48% 48% 44% 44%;
+  background: var(--stage-skin);
+  box-shadow: inset -4px -3px 7px rgba(121,79,84,.12), 2px 3px 7px rgba(71,49,76,.12);
+}
+
+.stage-avatar-head::before {
+  content: "";
+  position: absolute;
+  width: 13%;
+  height: 7%;
+  left: 23%;
+  top: 44%;
+  border-radius: 50%;
+  background: #342938;
+  box-shadow: 25px 0 0 #342938;
+}
+
+.stage-avatar-head::after {
+  content: "";
+  position: absolute;
+  width: 22%;
+  height: 10%;
+  left: 39%;
+  bottom: 18%;
+  border-bottom: 2px solid #A85D70;
+  border-radius: 50%;
+}
+
+.stage-avatar-hair {
+  z-index: 4;
+  width: 38%;
+  height: 17%;
+  left: 31%;
+  top: 10%;
+  border-radius: 55% 55% 38% 38%;
+  background: var(--stage-hair);
+  box-shadow: inset -3px 1px 5px rgba(255,255,255,.12);
+}
+
+.stage-avatar-neck {
+  z-index: 2;
+  width: 10%;
+  height: 10%;
+  left: 45%;
+  top: 43%;
+  border-radius: 30%;
+  background: var(--stage-skin);
+}
+
+.stage-avatar-body {
+  z-index: 2;
+  width: 50%;
+  height: 39%;
+  left: 25%;
+  top: 50%;
+  border-radius: 48% 48% 28% 28%;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--stage-outfit), white 18%), var(--stage-outfit));
+  box-shadow: inset -7px -5px 10px rgba(81,52,82,.12), 3px 6px 9px rgba(71,49,76,.12);
+}
+
+.stage-avatar-body::before,
+.stage-avatar-body::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 22%;
+  height: 70%;
+  top: 22%;
+  border-radius: 999px;
+  background: var(--stage-outfit);
+  box-shadow: inset -2px -2px 4px rgba(81,52,82,.10);
+}
+
+.stage-avatar-body::before {
+  left: -12%;
+  transform: rotate(12deg);
+}
+
+.stage-avatar-body::after {
+  right: -12%;
+  transform: rotate(-12deg);
+}
+
+.stage-avatar-bump {
+  z-index: 4;
+  width: 28%;
+  height: 18%;
+  left: 36%;
+  top: 68%;
+  border-radius: 50%;
+  background: var(--stage-outfit);
+  box-shadow: inset -4px -2px 6px rgba(81,52,82,.12);
+}
+
+.stage-avatar-baby {
+  z-index: 5;
+  width: 31%;
+  height: 29%;
+  right: 5%;
+  top: 51%;
+  border-radius: 55% 55% 48% 48%;
+  background: var(--stage-skin);
+  box-shadow: inset -4px -3px 6px rgba(121,79,84,.12), 2px 4px 7px rgba(71,49,76,.14);
+  transform-origin: 20% 20%;
+  animation: stageBabyRock 3.2s ease-in-out infinite;
+}
+
+.stage-avatar-baby-face {
+  z-index: 6;
+  width: 10%;
+  height: 5%;
+  right: 16%;
+  top: 58%;
+  border-bottom: 1.5px solid rgba(95,61,69,.38);
+  border-radius: 50%;
+  transform: rotate(8deg);
+}
+
+.stage-avatar-base {
+  z-index: 1;
+  width: 68%;
+  height: 10%;
+  left: 16%;
+  bottom: 5%;
+  border-radius: 50%;
+  background: rgba(139,103,145,.12);
+  filter: blur(1px);
+}
+
+.female-stage-portrait {
+  position: relative;
+  width: 230px;
+  height: 290px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transform-origin: 50% 82%;
+  animation: stageAvatarFloat 4.8s ease-in-out infinite;
+  filter: drop-shadow(0 18px 16px rgba(91, 55, 92, 0.16));
+  pointer-events: none;
+  user-select: none;
+}
+
+.female-stage-portrait img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  border-radius: 110px 110px 28px 28px;
+  background: linear-gradient(145deg, #fffafd, #f7edf9);
+  animation: femalePortraitBreath 3.8s ease-in-out infinite;
+  transform-origin: 50% 82%;
+}
+
+.female-stage-aura {
+  position: absolute;
+  z-index: 1;
+  inset: 12% 3% 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 193, 220, 0.58), rgba(226, 209, 238, 0.2) 58%, transparent 70%);
+  animation: pulseRing 3.6s ease-in-out infinite;
+}
+
+.female-stage-shadow {
+  position: absolute;
+  z-index: 0;
+  left: 18%;
+  right: 18%;
+  bottom: -8%;
+  height: 7%;
+  border-radius: 50%;
+  background: rgba(105, 76, 112, 0.18);
+  filter: blur(7px);
+  animation: femaleShadowPulse 4.8s ease-in-out infinite;
+}
+
+.cartoon-stage-avatar {
+  isolation: isolate;
+  transform: translateZ(0);
+  box-shadow:
+    0 10px 18px -12px rgba(95, 68, 112, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  animation: cartoonStageFloat 4.2s ease-in-out infinite;
+}
+
+.cartoon-stage-avatar img {
+  transform-origin: 50% 100%;
+  animation: cartoonStageBreath 3.6s ease-in-out infinite;
+}
+
+.life-stage-card {
+  transform-style: preserve-3d;
+  animation: lifeStageCardEnter 650ms cubic-bezier(.22, 1, .36, 1) both;
+  transition:
+    transform 420ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 420ms ease,
+    border-color 300ms ease,
+    background-color 300ms ease;
+}
+
+.life-stage-card:nth-child(2) { animation-delay: 70ms; }
+.life-stage-card:nth-child(3) { animation-delay: 140ms; }
+.life-stage-card:nth-child(4) { animation-delay: 210ms; }
+.life-stage-card:nth-child(5) { animation-delay: 280ms; }
+.life-stage-card:nth-child(6) { animation-delay: 350ms; }
+
+.life-stage-card:hover {
+  transform: perspective(900px) translateY(-5px) rotateX(1.5deg) rotateY(-2deg);
+  box-shadow:
+    0 22px 38px -22px rgba(121, 58, 105, 0.42),
+    0 0 24px rgba(222, 174, 204, 0.18);
+}
+
+.life-stage-card .cartoon-stage-avatar {
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1), box-shadow 420ms ease;
+}
+
+.life-stage-card:hover .cartoon-stage-avatar {
+  transform: perspective(500px) translateZ(10px) scale(1.045) rotateY(3deg);
+  box-shadow:
+    0 16px 24px -14px rgba(95, 68, 112, 0.48),
+    0 0 18px rgba(255, 255, 255, 0.72);
+}
+
+@keyframes lifeStageCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cartoonStageFloat {
+  0%, 100% {
+    transform: translateY(1px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1deg);
+  }
+}
+
+@keyframes cartoonStageBreath {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.025, 1.018) translateY(-1px);
+  }
+}
+
+@keyframes femalePortraitBreath {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.018, 1.012) translateY(-3px);
+  }
+}
+
+@keyframes femaleShadowPulse {
+  0%, 100% {
+    transform: scaleX(0.88);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 0.48;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatDelayed 7.2s ease-in-out 0.9s infinite;
+}
+
+.animate-botanical-sway {
+  transform-origin: bottom center;
+  animation: botanicalSway 8s ease-in-out infinite;
+}
+
+.animate-gentle-bounce {
+  animation: gentleBounce 4.4s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.animate-gradient-flow {
+  background-size: 200% 200%;
+  animation: shimmerMove 9s ease infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 4.2s ease-in-out infinite;
+}
+
+.animate-bar-rise {
+  transform-origin: bottom;
+  animation: growBar 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .animate-pop-in {
-  animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-ken-burns {
   animation: kenBurns 18s ease-in-out infinite alternate;
 }
 
+/* Reusable Botanical Bloom card lift & sheen */
+.card-lift {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.bloom-card-3d {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease;
+}
+
+.bloom-card-3d:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--shadow-hover);
+}
+
+.bloom-card-3d:hover .bloom-emblem {
+  transform: translateY(-4px) scale(1.08) rotate(-3deg);
+}
+
+.bloom-emblem {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smooth reveal helper */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
   .animate-float-delayed,
+  .animate-botanical-sway,
+  .animate-gentle-bounce,
   .animate-fade-up,
   .animate-fade-up-delay-1,
   .animate-fade-up-delay-2,
@@ -243,7 +622,16 @@ body {
   .animate-pulse-ring,
   .animate-bar-rise,
   .animate-pop-in,
-  .animate-ken-burns {
+  .animate-ken-burns,
+  .stage-avatar,
+  .stage-avatar-baby,
+  .female-stage-portrait,
+  .female-stage-portrait img,
+  .female-stage-aura,
+  .female-stage-shadow,
+  .cartoon-stage-avatar,
+  .cartoon-stage-avatar img,
+  .life-stage-card {
     animation: none !important;
   }
 
@@ -252,7 +640,9 @@ body {
     transform: none;
   }
 
-  .card-lift:hover {
+  .card-lift:hover,
+  .bloom-card-3d:hover,
+  .bloom-card-3d:hover .bloom-emblem {
     transform: none;
   }
 }

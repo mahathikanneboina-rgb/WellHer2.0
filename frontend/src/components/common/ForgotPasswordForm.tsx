@@ -58,7 +58,7 @@ export function ForgotPasswordForm() {
             Note: Outgoing email (SMTP) is not yet configured on this server.
             A single-use reset token hash was stored securely if the account
             exists, and an administrator can enable email delivery by adding{" "}
-            <code>EMAIL_SERVER_*</code> settings in <code>frontend/.env.local</code>.
+            Gmail OAuth or <code>EMAIL_SERVER_*</code> settings in <code>frontend/.env.local</code>.
           </p>
         )}
       </div>

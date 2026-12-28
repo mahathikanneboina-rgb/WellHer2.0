@@ -1,3 +1,4 @@
+import dns from "node:dns";
 import mongoose from "mongoose";
 
 /**
@@ -66,10 +67,35 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
   }
 
   if (!cached.promise) {
+    if (uri.startsWith("mongodb+srv://")) {
+      const currentDns = dns.getServers();
+      if (
+        currentDns.length === 0 ||
+        currentDns.every(
+          (ip) =>
+            ip === "127.0.0.1" ||
+            ip === "::1" ||
+            ip.startsWith("fec0:")
+        )
+      ) {
+        dns.setServers(["8.8.8.8", "1.1.1.1"]);
+      }
+    }
+
+    const opts = {
+      bufferCommands: false,
+      serverSelectionTimeoutMS: 5000,
+    };
+
     cached.promise = mongoose
-      .connect(uri, {
-        bufferCommands: false,
-        serverSelectionTimeoutMS: 5000,
+      .connect(uri, opts)
+      .catch(async (error: unknown) => {
+        const msg = error instanceof Error ? error.message : "";
+        if (uri.startsWith("mongodb+srv://") && msg.includes("querySrv")) {
+          dns.setServers(["8.8.8.8", "1.1.1.1"]);
+          return mongoose.connect(uri, opts);
+        }
+        throw error;
       })
       .catch((error: unknown) => {
         cached.promise = null;

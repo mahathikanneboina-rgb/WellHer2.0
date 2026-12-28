@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-label="Pregnant woman with shoulder-length wavy hair and hand on belly">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="74%"><stop stop-color="#FFFDFC"/><stop offset=".72" stop-color="#FCEAF2"/><stop offset="1" stop-color="#E9CADB"/></radialGradient>
+    <linearGradient id="skin" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#EFB99C"/><stop offset=".55" stop-color="#CD9478"/><stop offset="1" stop-color="#A96F58"/></linearGradient>
+    <linearGradient id="hair" x1=".1" y1=".1" x2=".9" y2=".9"><stop stop-color="#5F402F"/><stop offset=".48" stop-color="#38241E"/><stop offset="1" stop-color="#18100F"/></linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F4C8D9"/><stop offset=".55" stop-color="#E69CBC"/><stop offset="1" stop-color="#BB7398"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#98718A" flood-opacity=".26"/></filter>
+  </defs>
+  <rect width="420" height="420" rx="48" fill="url(#bg)"/>
+  <path d="M68 92c14-24 42-24 56 0-14-8-42-8-56 0Z" fill="#F2AFC5" opacity=".5"/>
+  <g filter="url(#shadow)">
+    <ellipse cx="210" cy="379" rx="136" ry="18" fill="#A2798E" opacity=".22"/>
+    <!-- shoulder-length wavy bob, unlike other silhouettes -->
+    <path d="M103 166c-10-87 35-129 107-129 68 0 109 43 107 129l-15 97H118Z" fill="url(#hair)"/>
+    <path d="M103 160c7-45 27-74 63-91-25 30-31 71-25 120 5 42-6 77-33 91-20-53-16-88-5-120Z" fill="#4A3027"/>
+    <path d="M317 160c-7-45-27-74-63-91 25 30 31 71 25 120-5 42 6 77 33 91 20-53 16-88 5-120Z" fill="#2A1A17"/>
+    <!-- broad, distinct jaw -->
+    <ellipse cx="210" cy="167" rx="84" ry="104" fill="url(#skin)"/>
+    <path d="M126 146c10-61 46-88 88-88 44 0 79 28 91 84-31-24-60-34-91-34-34 0-60 11-88 38Z" fill="url(#hair)"/>
+    <!-- gentle downturned eyes -->
+    <path d="M148 174c14-9 31-8 43 2M229 176c13-10 29-9 43 1" fill="none" stroke="#67483C" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="169" cy="192" rx="14" ry="17" fill="#FFF"/><ellipse cx="250" cy="192" rx="14" ry="17" fill="#FFF"/>
+    <ellipse cx="171" cy="194" rx="8" ry="11" fill="#5A4652"/><ellipse cx="248" cy="194" rx="8" ry="11" fill="#5A4652"/>
+    <circle cx="174" cy="190" r="2.5" fill="#FFF"/><circle cx="251" cy="190" r="2.5" fill="#FFF"/>
+    <path d="M210 195c-4 11-2 19 8 22M177 235c19 12 47 12 66 0" fill="none" stroke="#A76067" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="144" cy="218" rx="17" ry="8" fill="#E89CA0" opacity=".4"/><ellipse cx="276" cy="218" rx="17" ry="8" fill="#E89CA0" opacity=".4"/>
+    <rect x="181" y="248" width="58" height="56" rx="25" fill="url(#skin)"/>
+    <!-- standing side-profile maternity pose -->
+    <path d="M124 298c18-28 43-40 76-40 31 0 54 12 71 38l18 84H112Z" fill="url(#dress)" stroke="#BB7898" stroke-width="3"/>
+    <!-- large belly projects to the right, creating an unmistakable side-profile silhouette -->
+    <path d="M205 278c55-15 116 13 119 70 2 44-39 67-91 58-38-7-67-38-66-72 1-26 14-48 38-56Z" fill="#F3C1D4" stroke="#C985A4" stroke-width="5"/>
+    <ellipse cx="241" cy="329" rx="55" ry="43" fill="#F8CFE0" opacity=".64"/>
+    <path d="M124 298c-22 18-36 43-43 82h49l31-96ZM271 297c23 18 36 43 43 82h-48l-28-96Z" fill="#D48CAB"/>
+    <path d="M209 289c-5 32-3 62 5 94" fill="none" stroke="#D18CA8" stroke-width="3" stroke-linecap="round" opacity=".66"/>
+    <!-- hand rests directly across the side of the pregnant belly -->
+    <path d="M303 306c-24 12-48 24-67 39" fill="none" stroke="#CD9478" stroke-width="20" stroke-linecap="round"/>
+    <ellipse cx="236" cy="346" rx="20" ry="14" fill="#EFB99C" stroke="#B97F65" stroke-width="2"/>
+    <!-- other arm hangs naturally and both feet remain clearly visible -->
+    <path d="M112 306c-18 22-27 47-28 74" fill="none" stroke="#CD9478" stroke-width="18" stroke-linecap="round"/>
+    <ellipse cx="84" cy="382" rx="13" ry="9" fill="#EFB99C"/>
+    <path d="M137 380l-26 5M257 380l26 5" fill="none" stroke="#B66F96" stroke-width="18" stroke-linecap="round"/>
+  </g>
+</svg>

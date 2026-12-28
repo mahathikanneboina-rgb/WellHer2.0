@@ -2,11 +2,8 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 const PROTECTED_PREFIXES = [
-  "/dashboard",
   "/complete-profile",
-  "/nutritech",
   "/femtech",
-  "/mentalwellbeing",
 ];
 
 /**
@@ -41,10 +38,7 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/dashboard/:path*",
     "/complete-profile/:path*",
-    "/nutritech/:path*",
     "/femtech/:path*",
-    "/mentalwellbeing/:path*",
   ],
 };

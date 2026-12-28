@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-label="Playful cartoon girl representing childhood">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#FFF9FC"/>
+      <stop offset="72%" stop-color="#FCE8F2"/>
+      <stop offset="100%" stop-color="#F3DCEF"/>
+    </radialGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7FD8CF"/>
+      <stop offset="100%" stop-color="#53AFAF"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0%" stop-color="#5A372B"/>
+      <stop offset="100%" stop-color="#2D1B18"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#9A6A94" flood-opacity=".24"/>
+    </filter>
+  </defs>
+
+  <rect width="420" height="420" rx="48" fill="url(#bg)"/>
+  <circle cx="334" cy="85" r="38" fill="#FFD2A8" opacity=".45"/>
+  <circle cx="70" cy="330" r="24" fill="#D7BEF0" opacity=".50"/>
+  <path d="M55 112c12-20 31-20 43 0-12-7-31-7-43 0Z" fill="#F6A8C1" opacity=".7"/>
+  <path d="M336 290c13-22 34-22 47 0-14-8-33-8-47 0Z" fill="#BBD8A7" opacity=".75"/>
+
+  <g filter="url(#shadow)">
+    <ellipse cx="210" cy="374" rx="122" ry="20" fill="#C59CBA" opacity=".28"/>
+
+    <!-- curled pigtails -->
+    <ellipse cx="111" cy="178" rx="52" ry="82" fill="url(#hair)"/>
+    <ellipse cx="309" cy="178" rx="52" ry="82" fill="url(#hair)"/>
+    <circle cx="104" cy="119" r="28" fill="url(#hair)"/>
+    <circle cx="316" cy="119" r="28" fill="url(#hair)"/>
+
+    <!-- neck -->
+    <rect x="181" y="246" width="58" height="62" rx="26" fill="#EFC0A4"/>
+
+    <!-- face -->
+    <ellipse cx="210" cy="176" rx="104" ry="116" fill="#F2C4A7"/>
+    <ellipse cx="210" cy="169" rx="96" ry="108" fill="#F7CDB1"/>
+
+    <!-- hair cap and fringe -->
+    <path d="M112 173C108 92 151 49 211 49c64 0 104 45 99 124-30-32-57-49-100-49-43 0-68 18-98 49Z" fill="url(#hair)"/>
+    <path d="M122 139c24-42 57-66 90-66-27 19-38 43-42 73-14-8-31-11-48-7Z" fill="#5A372B"/>
+    <path d="M211 74c34 12 62 37 75 79-23-26-47-38-82-42Z" fill="#3D261F"/>
+
+    <!-- eyebrows -->
+    <path d="M150 165c15-10 34-10 48 0" fill="none" stroke="#55352D" stroke-width="7" stroke-linecap="round"/>
+    <path d="M222 165c14-10 33-10 47 0" fill="none" stroke="#55352D" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- eyes -->
+    <ellipse cx="174" cy="183" rx="17" ry="21" fill="#FFF"/>
+    <ellipse cx="246" cy="183" rx="17" ry="21" fill="#FFF"/>
+    <ellipse cx="178" cy="185" rx="9" ry="13" fill="#5B3C6F"/>
+    <ellipse cx="242" cy="185" rx="9" ry="13" fill="#5B3C6F"/>
+    <circle cx="181" cy="181" r="3" fill="#FFF"/>
+    <circle cx="245" cy="181" r="3" fill="#FFF"/>
+
+    <!-- nose and cheeks -->
+    <path d="M210 188c-3 10-3 19 8 22" fill="none" stroke="#C98D70" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="139" cy="220" rx="20" ry="10" fill="#F29FA8" opacity=".55"/>
+    <ellipse cx="281" cy="220" rx="20" ry="10" fill="#F29FA8" opacity=".55"/>
+
+    <!-- smile -->
+    <path d="M174 232c19 21 53 21 72 0-13 38-59 38-72 0Z" fill="#FFF"/>
+    <path d="M174 232c19 21 53 21 72 0" fill="none" stroke="#A85D64" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- hair ribbons -->
+    <path d="M126 107c-29-13-43 16-24 30 16 12 39-3 24-30Z" fill="#F06FA3"/>
+    <circle cx="119" cy="124" r="8" fill="#FFD4E4"/>
+    <path d="M295 107c29-13 43 16 24 30-16 12-39-3-24-30Z" fill="#F06FA3"/>
+    <circle cx="302" cy="124" r="8" fill="#FFD4E4"/>
+
+    <!-- dress and sleeves -->
+    <path d="M158 286c-42 10-69 35-82 82h268c-13-47-40-72-82-82l-104 0Z" fill="url(#dress)"/>
+    <path d="M158 286c12 25 30 40 52 40 22 0 40-15 52-40" fill="#73C8C2"/>
+    <circle cx="210" cy="326" r="12" fill="#FFE5B8"/>
+    <circle cx="210" cy="326" r="5" fill="#F2A4BB"/>
+
+    <!-- arms -->
+    <path d="M111 320c28 22 55 34 83 46" fill="none" stroke="#F2C4A7" stroke-width="28" stroke-linecap="round"/>
+    <path d="M309 320c-28 22-55 34-83 46" fill="none" stroke="#F2C4A7" stroke-width="28" stroke-linecap="round"/>
+    <circle cx="194" cy="366" r="16" fill="#F7CDB1"/>
+    <circle cx="226" cy="366" r="16" fill="#F7CDB1"/>
+  </g>
+
+  <!-- simple play props -->
+  <g opacity=".9">
+    <circle cx="72" cy="68" r="18" fill="#FFD8A8"/>
+    <path d="M72 50v36M54 68h36" stroke="#F0A8A0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M344 345l16-26 16 26h-32Z" fill="#B9A2DC"/>
+  </g>
+</svg>

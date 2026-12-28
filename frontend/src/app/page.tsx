@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { HeroCarousel } from "@/components/common/HeroCarousel";
 import { Reveal } from "@/components/common/Reveal";
+import { FeedbackSection } from "@/components/common/FeedbackSection";
+import { ClosingCtaActions } from "@/components/common/ClosingCtaActions";
 
 const MODULES = [
   {
@@ -21,9 +23,9 @@ const MODULES = [
     description:
       "Log daily meals, track macros and water intake, explore life-stage nutrition guidance, plan budget-friendly meals, and get AI-assisted ideas tailored to you.",
     href: "/nutritech",
-    image: "/images/module-nutritech.jpg",
+    image: "/images/module-nutritech-cover.jpg",
     imageAlt:
-      "Fresh homemade idlis with sambar, coconut chutney, berries, and mint water",
+      "Illustrated woman mindfully enjoying a healthy meal surrounded by fresh fruits, leafy greens, oats, almonds, and wellness ideas",
     highlights: [
       "Daily food diary & hydration tracker",
       "Life-stage & trimester-aware guidance",
@@ -271,24 +273,12 @@ export default function HomePage() {
               tracking, life-stage meal ideas, and holistic wellness tools at
               your own pace.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-              <Link
-                href="/signup"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] rounded-full bg-gradient-to-r from-berry to-berry-dark px-8 py-3.5 text-sm font-semibold text-white shadow-soft transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                Sign up free
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/login"
-                className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] rounded-full border border-line-strong bg-surface px-8 py-3.5 text-sm font-semibold text-ink hover:bg-berry-soft transition-colors"
-              >
-                Log in
-              </Link>
-            </div>
+            <ClosingCtaActions />
           </div>
         </Reveal>
       </section>
+
+      <FeedbackSection />
     </div>
   );
 }
