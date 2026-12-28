@@ -1,5 +1,7 @@
 import { z } from "zod";
 import {
+  EXPLORE_LANGUAGE_CODES,
+  EXPLORE_TOPIC_IDS,
   MAX_SYMPTOM_NOTES_LENGTH,
   SYMPTOM_CATEGORIES,
   SYMPTOM_SEVERITIES,
@@ -106,5 +108,34 @@ export const symptomEntryInputSchema = z.object({
     .default(""),
 });
 
+export const exploreLanguageSchema = z.enum(EXPLORE_LANGUAGE_CODES, {
+  message: "Unsupported language selection.",
+});
+
+export const exploreTopicIdSchema = z.enum(EXPLORE_TOPIC_IDS, {
+  message: "Invalid educational topic identifier.",
+});
+
+export const exploreProgressUpdateSchema = z
+  .object({
+    preferredLanguage: exploreLanguageSchema.optional(),
+    recordTopicId: exploreTopicIdSchema.optional(),
+    toggleSaveTopicId: exploreTopicIdSchema.optional(),
+    clearRecent: z.boolean().optional(),
+  })
+  .refine(
+    (data) =>
+      data.preferredLanguage !== undefined ||
+      data.recordTopicId !== undefined ||
+      data.toggleSaveTopicId !== undefined ||
+      data.clearRecent === true,
+    {
+      message: "Please provide at least one learning space update field.",
+    }
+  );
+
 export type CycleRecordInput = z.infer<typeof cycleRecordInputSchema>;
 export type SymptomEntryInput = z.infer<typeof symptomEntryInputSchema>;
+export type ExploreProgressUpdateInput = z.infer<
+  typeof exploreProgressUpdateSchema
+>;
