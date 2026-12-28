@@ -153,3 +153,86 @@ export interface MonthlyInsightsData {
     monthComparison: InsightsMonthComparison;
   };
 }
+
+export const EXPLORE_LANGUAGE_CODES = [
+  "en",
+  "te",
+  "hi",
+  "ta",
+  "kn",
+  "ml",
+  "mr",
+] as const;
+
+export type ExploreLanguageCode = (typeof EXPLORE_LANGUAGE_CODES)[number];
+
+export const EXPLORE_LANGUAGES: Array<{
+  code: ExploreLanguageCode;
+  nativeName: string;
+  englishName: string;
+}> = [
+  { code: "en", nativeName: "English", englishName: "English" },
+  { code: "te", nativeName: "తెలుగు", englishName: "Telugu" },
+  { code: "hi", nativeName: "हिन्दी", englishName: "Hindi" },
+  { code: "ta", nativeName: "தமிழ்", englishName: "Tamil" },
+  { code: "kn", nativeName: "ಕನ್ನಡ", englishName: "Kannada" },
+  { code: "ml", nativeName: "മലയാളം", englishName: "Malayalam" },
+  { code: "mr", nativeName: "मराठी", englishName: "Marathi" },
+];
+
+export const EXPLORE_PHASE_IDS = [
+  "phase:menstrual",
+  "phase:follicular",
+  "phase:ovulation",
+  "phase:luteal",
+] as const;
+
+export const EXPLORE_HORMONE_IDS = [
+  "hormone:estrogen",
+  "hormone:progesterone",
+  "hormone:fsh",
+  "hormone:lh",
+] as const;
+
+export const EXPLORE_MYTH_IDS = [
+  "myth:irregular-cycles",
+  "myth:day-14-ovulation",
+  "myth:severe-pain-normal",
+  "myth:static-hormones",
+  "myth:period-pregnancy",
+  "myth:app-measures-hormones",
+] as const;
+
+export const EXPLORE_FACT_IDS = [
+  "fact:day-one-count",
+  "fact:brain-ovary-signals",
+  "fact:progesterone-temp",
+  "fact:typical-volume",
+  "fact:stress-rhythm",
+  "fact:notes-help-care",
+] as const;
+
+export const EXPLORE_TOPIC_IDS = [
+  ...EXPLORE_PHASE_IDS,
+  ...EXPLORE_HORMONE_IDS,
+  ...EXPLORE_MYTH_IDS,
+  ...EXPLORE_FACT_IDS,
+] as const;
+
+export type ExplorePhaseTopicId = (typeof EXPLORE_PHASE_IDS)[number];
+export type ExploreHormoneTopicId = (typeof EXPLORE_HORMONE_IDS)[number];
+export type ExploreMythTopicId = (typeof EXPLORE_MYTH_IDS)[number];
+export type ExploreFactTopicId = (typeof EXPLORE_FACT_IDS)[number];
+export type ExploreTopicId = (typeof EXPLORE_TOPIC_IDS)[number];
+
+export interface ExploreLearningProgress {
+  preferredLanguage: ExploreLanguageCode;
+  savedTopicIds: ExploreTopicId[];
+  recentTopicIds: ExploreTopicId[];
+  continueTopicId: ExploreTopicId | null;
+  updatedAt?: string;
+}
+
+export interface ExploreProgressData {
+  progress: ExploreLearningProgress;
+}
