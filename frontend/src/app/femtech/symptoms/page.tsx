@@ -23,14 +23,12 @@ export default function FemtechSymptomsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-cream px-4 py-8 sm:px-6 lg:px-10">
-          <div className="mx-auto max-w-7xl space-y-6">
-            <div className="h-10 w-40 rounded-full bg-berry-soft animate-pulse" />
-            <div className="h-20 w-2/3 rounded-3xl bg-surface border border-line animate-pulse" />
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-7 h-[560px] rounded-[2rem] bg-surface border border-berry-border animate-pulse" />
-              <div className="lg:col-span-5 h-[560px] rounded-[2rem] bg-surface border border-berry-border animate-pulse" />
-            </div>
+        <div className="space-y-6 pb-8">
+          <div className="h-10 w-40 rounded-full bg-[#E9D9CC] animate-pulse" />
+          <div className="h-24 w-2/3 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="h-[560px] rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse lg:col-span-7" />
+            <div className="h-[560px] rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse lg:col-span-5" />
           </div>
         </div>
       }

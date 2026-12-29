@@ -23,16 +23,14 @@ export default function FemtechHormonesPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-cream px-4 py-8 sm:px-6 lg:px-10">
-          <div className="mx-auto max-w-7xl space-y-6">
-            <div className="h-10 w-44 rounded-full bg-berry-soft animate-pulse" />
-            <div className="h-28 w-2/3 rounded-3xl bg-surface border border-line animate-pulse" />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="h-40 rounded-3xl bg-surface border border-berry-border animate-pulse" />
-              <div className="h-40 rounded-3xl bg-surface border border-berry-border animate-pulse" />
-              <div className="h-40 rounded-3xl bg-surface border border-berry-border animate-pulse" />
-              <div className="h-40 rounded-3xl bg-surface border border-berry-border animate-pulse" />
-            </div>
+        <div className="space-y-6 pb-8">
+          <div className="h-10 w-44 rounded-full bg-[#E9D9CC] animate-pulse" />
+          <div className="h-28 w-2/3 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="h-40 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
+            <div className="h-40 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
+            <div className="h-40 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
+            <div className="h-40 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
           </div>
         </div>
       }
