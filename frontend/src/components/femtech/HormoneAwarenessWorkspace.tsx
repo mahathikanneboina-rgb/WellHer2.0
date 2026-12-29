@@ -17,6 +17,7 @@ import {
   Compass,
   Eye,
   EyeOff,
+  ExternalLink,
   Globe2,
   HeartHandshake,
   History,
@@ -51,6 +52,7 @@ import {
 
 const LANGUAGE_CHANGE_EVENT = "cyclher-explore-language-change";
 const MOUNT_SUBSCRIBE = () => () => {};
+let inMemoryLanguage: ExploreLanguageCode | null = null;
 
 function subscribeLanguagePreference(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -62,27 +64,31 @@ function subscribeLanguagePreference(callback: () => void) {
 }
 
 function readStoredLanguage(): ExploreLanguageCode {
+  if (inMemoryLanguage) return inMemoryLanguage;
+
   try {
     const raw = window.localStorage.getItem(EXPLORE_LANGUAGE_STORAGE_KEY);
     if (
       raw &&
       (EXPLORE_LANGUAGE_CODES as readonly string[]).includes(raw)
     ) {
-      return raw as ExploreLanguageCode;
+      inMemoryLanguage = raw as ExploreLanguageCode;
+      return inMemoryLanguage;
     }
-  } catch {
-    // Ignore storage read errors in restricted environments.
+  } catch (error) {
+    console.error("Unable to read the CyclHer Explore language.", error);
   }
   return "en";
 }
 
 function writeStoredLanguage(code: ExploreLanguageCode) {
+  inMemoryLanguage = code;
   try {
     window.localStorage.setItem(EXPLORE_LANGUAGE_STORAGE_KEY, code);
-    window.dispatchEvent(new Event(LANGUAGE_CHANGE_EVENT));
-  } catch {
-    // Ignore storage write errors in restricted environments.
+  } catch (error) {
+    console.error("Unable to save the CyclHer Explore language.", error);
   }
+  window.dispatchEvent(new Event(LANGUAGE_CHANGE_EVENT));
 }
 
 export function HormoneAwarenessWorkspace() {
@@ -428,7 +434,7 @@ export function HormoneAwarenessWorkspace() {
                       {lang.code !== "en" && (
                         <span
                           className={`text-[10px] font-medium ${
-                            active ? "text-white/80" : "text-ink-soft"
+                            active ? "text-ink-muted" : "text-ink-soft"
                           }`}
                         >
                           {lang.englishName}
@@ -817,57 +823,69 @@ export function HormoneAwarenessWorkspace() {
               return (
                 <article
                   key={hormone.id}
-                  onClick={() => handleSelectHormone(hormone.id)}
-                  className={`rounded-[2rem] border p-6 sm:p-7 transition-all duration-300 cursor-pointer space-y-4 ${
+                  className={`rounded-[2rem] border p-6 sm:p-7 transition-all duration-300 space-y-4 ${
                     isSelected
                       ? "border-berry bg-surface shadow-hover ring-2 ring-berry/15"
                       : "border-berry-border bg-surface/95 shadow-card hover:-translate-y-0.5 hover:shadow-hover"
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <span className="inline-block rounded-full border border-berry-border bg-berry-soft px-3 py-0.5 text-[11px] font-semibold text-berry-dark">
-                        {hormone.roleTag}
-                      </span>
-                      <h3 className="font-display text-2xl font-semibold text-ink mt-2">
-                        {hormone.name}
-                      </h3>
-                      <p className="text-xs text-ink-soft mt-0.5">
-                        {locale.hormoneSection.originLabel}:{" "}
-                        <span className="text-ink font-medium">
-                          {hormone.origin}
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => handleSelectHormone(hormone.id)}
+                    onKeyDown={(event) => {
+                      if (
+                        !event.repeat &&
+                        (event.key === "Enter" || event.key === " ")
+                      ) {
+                        event.preventDefault();
+                        handleSelectHormone(hormone.id);
+                      }
+                    }}
+                    aria-pressed={isSelected}
+                    className="block w-full space-y-4 rounded-2xl text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-berry focus-visible:ring-offset-4 focus-visible:ring-offset-surface"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <span className="inline-block rounded-full border border-berry-border bg-berry-soft px-3 py-0.5 text-[11px] font-semibold text-berry-dark">
+                          {hormone.roleTag}
                         </span>
+                        <h3 className="font-display text-2xl font-semibold text-ink mt-2">
+                          {hormone.name}
+                        </h3>
+                        <p className="text-xs text-ink-soft mt-0.5">
+                          {locale.hormoneSection.originLabel}:{" "}
+                          <span className="text-ink font-medium">
+                            {hormone.origin}
+                          </span>
+                        </p>
+                      </div>
+
+                      <span className="inline-flex h-11 min-w-[46px] items-center justify-center rounded-2xl border border-berry-border bg-cream-soft px-3 text-sm font-bold text-ink shrink-0">
+                        {hormone.symbol}
+                      </span>
+                    </div>
+
+                    <p className="text-sm font-semibold text-berry-dark">
+                      {hormone.storyHeadline}
+                    </p>
+
+                    <div className="rounded-2xl border border-line bg-cream/65 p-3.5 space-y-1.5">
+                      <HormoneSparkline hormoneId={hormone.id} />
+                      <p className="text-[11px] font-medium text-ink-muted">
+                        {locale.hormoneSection.rhythmLabel}: {hormone.rhythmNote}
                       </p>
                     </div>
 
-                    <span className="inline-flex h-11 min-w-[46px] items-center justify-center rounded-2xl border border-berry-border bg-cream-soft px-3 text-sm font-bold text-ink shrink-0">
-                      {hormone.symbol}
-                    </span>
-                  </div>
-
-                  <p className="text-sm font-semibold text-berry-dark">
-                    {hormone.storyHeadline}
-                  </p>
-
-                  {/* Visual Story Sparkline */}
-                  <div className="rounded-2xl border border-line bg-cream/65 p-3.5 space-y-1.5">
-                    <HormoneSparkline hormoneId={hormone.id} />
-                    <p className="text-[11px] font-medium text-ink-muted">
-                      {locale.hormoneSection.rhythmLabel}: {hormone.rhythmNote}
+                    <p className="text-sm leading-relaxed text-ink-muted">
+                      {hormone.visualStory}
                     </p>
                   </div>
-
-                  <p className="text-sm leading-relaxed text-ink-muted">
-                    {hormone.visualStory}
-                  </p>
 
                   <div className="pt-2 flex justify-end">
                     <button
                       type="button"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        handleToggleSaveTopic(hormone.id);
-                      }}
+                      onClick={() => handleToggleSaveTopic(hormone.id)}
                       className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                         isSaved
                           ? "border-sage-border bg-sage-soft text-sage-dark"
@@ -1166,6 +1184,45 @@ export function HormoneAwarenessWorkspace() {
               </Link>
             </div>
           </div>
+        </section>
+
+        <section className="rounded-[2rem] border border-line bg-surface p-6 sm:p-7 shadow-card space-y-4">
+          <div className="space-y-1">
+            <h2 className="font-display text-xl font-semibold text-ink">
+              {locale.references.title}
+            </h2>
+            <p className="text-sm leading-relaxed text-ink-muted">
+              {locale.references.description}
+            </p>
+          </div>
+          <ul className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            {[
+              {
+                label: locale.references.womensHealth,
+                href: "https://www.womenshealth.gov/menstrual-cycle/your-menstrual-cycle",
+              },
+              {
+                label: locale.references.nhs,
+                href: "https://www.nhs.uk/conditions/periods/",
+              },
+              {
+                label: locale.references.clevelandClinic,
+                href: "https://my.clevelandclinic.org/health/articles/10132-menstrual-cycle",
+              },
+            ].map((reference) => (
+              <li key={reference.href}>
+                <a
+                  href={reference.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-cream px-4 py-2.5 text-xs font-semibold text-berry-dark transition-colors hover:border-berry-border hover:bg-berry-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-berry"
+                >
+                  {reference.label}
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Medical Responsibility & Privacy Footer */}
