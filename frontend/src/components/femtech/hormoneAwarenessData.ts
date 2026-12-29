@@ -137,7 +137,7 @@ export const CYCLE_PHASES: CyclePhaseGuide[] = [
       "Review recurring patterns calmly in Monthly Insights over multiple months",
     ],
     toneClass: "border-line-strong bg-surface",
-    badgeClass: "border-berry-dark bg-berry-dark text-white",
+    badgeClass: "border-berry-border bg-berry-soft text-berry-dark",
   },
 ];
 

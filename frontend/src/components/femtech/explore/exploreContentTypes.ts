@@ -164,4 +164,11 @@ export interface ExploreLocaleContent {
     body: string;
     notePrivacy: string;
   };
+  references: {
+    title: string;
+    description: string;
+    womensHealth: string;
+    nhs: string;
+    clevelandClinic: string;
+  };
 }

@@ -301,7 +301,7 @@ export const EN_CONTENT: ExploreLocaleContent = {
       category: "Period Flow",
       headline: "Total menstrual fluid is often smaller than it looks.",
       detail:
-        "Across an entire period, typical total blood and tissue volume is often around 30 to 80 milliliters—roughly two to five tablespoons.",
+        "Many people lose about 20–90 milliliters of blood over an entire period, though the amount varies from person to person.",
     },
     {
       id: "fact:stress-rhythm",
@@ -346,5 +346,13 @@ export const EN_CONTENT: ExploreLocaleContent = {
     body: "CyclHer Explore provides general health education grounded in reproductive health guidance. It does not measure your hormone levels, predict ovulation or fertility, or diagnose conditions such as PCOS, endometriosis, or thyroid disorders. Always consult a qualified healthcare professional for personal medical advice.",
     notePrivacy:
       "Your personal Symptom Journal notes remain private and are never translated automatically.",
+  },
+  references: {
+    title: "Sources & further reading",
+    description:
+      "This guide is general education informed by established public-health and clinical resources.",
+    womensHealth: "U.S. Office on Women's Health · Menstrual Cycle",
+    nhs: "NHS · Periods",
+    clevelandClinic: "Cleveland Clinic · Menstrual Cycle",
   },
 };
