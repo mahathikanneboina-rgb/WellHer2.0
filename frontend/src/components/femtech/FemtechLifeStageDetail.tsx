@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -15,6 +15,11 @@ import {
 } from "./lifeStagesData";
 import { useLifeStagesLocale } from "./lifeStagesLanguage";
 import { FemtechLifeStageLearningStudio } from "./FemtechLifeStageLearningStudio";
+import {
+  useVoiceNarration,
+  type NarrationSegment,
+} from "./explore/narration";
+import { NarrationBar } from "./explore/NarrationBar";
 
 export function FemtechLifeStageDetail({
   stageId,
@@ -24,6 +29,24 @@ export function FemtechLifeStageDetail({
   const { language, locale, setLanguage } = useLifeStagesLocale();
   const stage = locale.stages[stageId];
   const [activeTrimester, setActiveTrimester] = useState(0);
+  const heroNarration = useVoiceNarration(language);
+  const { syncLanguageSilently, stop: stopHeroNarration } = heroNarration;
+
+  useEffect(() => {
+    syncLanguageSilently(language);
+    stopHeroNarration();
+  }, [language, syncLanguageSilently, stopHeroNarration]);
+
+  const heroSegments = useMemo<NarrationSegment[]>(
+    () => [
+      {
+        id: `stage-hero-${stage.id}`,
+        label: stage.title,
+        text: `${stage.title}. ${stage.chapter}. ${stage.introduction}`,
+      },
+    ],
+    [stage.chapter, stage.id, stage.introduction, stage.title]
+  );
   const stageIndex = LIFE_STAGE_ORDER.indexOf(stageId);
   const previousId = LIFE_STAGE_ORDER[stageIndex - 1];
   const nextId = LIFE_STAGE_ORDER[stageIndex + 1];
@@ -71,7 +94,13 @@ export function FemtechLifeStageDetail({
               <span aria-hidden="true" className="text-[#AD7561]">·</span>
               <span className="text-[#89776D]">{stage.chapter}</span>
             </p>
-            <div className="space-y-3">
+            <div
+              className={`space-y-3 rounded-2xl transition-colors ${
+                heroNarration.activeSegmentId === `stage-hero-${stage.id}`
+                  ? "bg-[#FFFCF9]/55 p-3 ring-1 ring-[#5C4352]/30"
+                  : ""
+              }`}
+            >
               <h1 className="font-display text-3xl font-semibold leading-tight tracking-tight text-[#49362F] sm:text-5xl">
                 {stage.title}
               </h1>
@@ -79,6 +108,24 @@ export function FemtechLifeStageDetail({
                 {stage.introduction}
               </p>
             </div>
+            <NarrationBar
+              segments={heroSegments}
+              language={heroNarration.selectedLanguage}
+              onLanguageChange={(nextLang) => {
+                heroNarration.setSelectedLanguage(nextLang);
+                setLanguage(nextLang);
+              }}
+              status={heroNarration.status}
+              availability={heroNarration.availability}
+              voiceName={heroNarration.voiceNames[heroNarration.selectedLanguage]}
+              activeSegmentLabel={heroNarration.activeSegmentLabel}
+              onPlay={heroNarration.play}
+              onPause={heroNarration.pause}
+              onResume={heroNarration.resume}
+              onStop={heroNarration.stop}
+              onReadAlong={heroNarration.startReadAlong}
+              compact
+            />
             <a
               href="#stage-learning"
               className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#AD7561] px-6 py-2.5 text-xs font-semibold text-[#FFFCF9] shadow-sm transition-colors hover:bg-[#49362F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AD7561] focus-visible:ring-offset-2 focus-visible:ring-offset-[#E9D9CC]"

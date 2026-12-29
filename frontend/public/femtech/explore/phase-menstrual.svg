@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="pmBg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F4F0" />
+      <stop offset="55%" stop-color="#E9D9CC" />
+      <stop offset="100%" stop-color="#EBD2BF" />
+    </linearGradient>
+    <radialGradient id="pmGlow" cx="50%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#FFFCF9" stop-opacity="0.95" />
+      <stop offset="65%" stop-color="#C89B96" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#E9D9CC" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="pmDrop" x1="290" y1="110" x2="350" y2="275" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C89B96" />
+      <stop offset="65%" stop-color="#AD7561" />
+      <stop offset="100%" stop-color="#5C4352" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#pmBg)" />
+  <circle cx="320" cy="196" r="176" fill="url(#pmGlow)" />
+  <path d="M0 326C165 292 430 356 640 310V400H0V326Z" fill="#EEE7DF" fill-opacity="0.85" />
+  <circle cx="320" cy="192" r="118" stroke="#AD7561" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="5 7" />
+  <circle cx="320" cy="192" r="96" fill="#FFFCF9" fill-opacity="0.72" stroke="#E5D9CF" stroke-width="1.5" />
+  <g stroke="#5C4352" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M174 334C182 268 202 214 232 164" />
+    <path d="M188 266C156 254 140 232 146 210C168 216 184 240 188 266Z" fill="#EEE7DF" />
+    <path d="M208 220C234 214 252 194 248 172C226 176 210 196 208 220Z" fill="#EBD2BF" fill-opacity="0.8" />
+    <path d="M468 334C460 272 440 220 410 172" />
+    <path d="M452 268C484 256 498 234 494 212C472 218 456 242 452 268Z" fill="#C89B96" fill-opacity="0.35" />
+  </g>
+  <path d="M320 118C284 166 266 200 266 228C266 260 290 282 320 282C350 282 374 260 374 228C374 200 356 166 320 118Z" fill="url(#pmDrop)" />
+  <path d="M292 230C292 248 304 260 320 260" stroke="#FFFCF9" stroke-width="3.2" stroke-linecap="round" stroke-opacity="0.82" />
+  <path d="M262 296C296 312 344 312 378 296" stroke="#5C4352" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+  <circle cx="320" cy="206" r="6" fill="#FFFCF9" fill-opacity="0.75" />
+  <ellipse cx="320" cy="342" rx="82" ry="12" fill="#49362F" fill-opacity="0.1" />
+</svg>

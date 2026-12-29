@@ -159,9 +159,11 @@ const FEATURE_SPACES = [
       "Learn how cycle phases and hormone signals are generally connected.",
     label: "Learn More",
     icon: Activity,
-    image: "/femtech/spaces/hormone-awareness.svg",
+    image: "/femtech/medical/uterus-ovaries-3d.jpg",
     imageAlt:
-      "Soft terracotta and apricot botanical harmony rings illustration",
+      "3D medical illustration of the uterus, fallopian tubes, and ovaries styled in warm Pearl and Terracotta tones",
+    imageClass:
+      "[filter:sepia(0.28)_saturate(0.76)_contrast(0.99)_brightness(1.05)]",
     unoptimized: true,
   },
   {
@@ -171,9 +173,10 @@ const FEATURE_SPACES = [
       "Review simple summaries of information you have chosen to record.",
     label: "View Insights",
     icon: LineChart,
-    image: "/femtech/spaces/monthly-insights.svg",
+    image: "/femtech/spaces/monthly-insights-editorial.jpg",
     imageAlt:
-      "Minimalist cream analytics tablet showing menstrual cycle waves, symptom bars, and a severity chart in Pearl and Terracotta",
+      "Serene woman seated peacefully in a sunlit cream-linen room representing calm personal cycle reflection",
+    imageClass: "",
     unoptimized: true,
   },
 ] as const;
@@ -354,7 +357,9 @@ export function FemtechOverview() {
                     fill
                     unoptimized={feature.unoptimized}
                     sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    className={`object-cover transition-transform duration-700 group-hover:scale-[1.03] ${
+                      "imageClass" in feature ? feature.imageClass : ""
+                    }`}
                   />
                 </div>
 
@@ -385,6 +390,18 @@ export function FemtechOverview() {
             );
           })}
         </div>
+
+        <p className="text-right text-[11px] text-[#89776D]">
+          Hormone Awareness 3D anatomy:{" "}
+          <a
+            href="https://commons.wikimedia.org/wiki/File:3D_Medical_Animation_Uterus.jpg"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#5C4352] underline decoration-[#C89B96] underline-offset-2 hover:text-[#49362F]"
+          >
+            Scientific Animations (CC BY-SA 4.0)
+          </a>
+        </p>
       </section>
 
       {/* A Little Discovery — Quick Educational Entry Points */}

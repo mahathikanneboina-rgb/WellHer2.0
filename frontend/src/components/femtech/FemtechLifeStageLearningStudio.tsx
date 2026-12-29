@@ -14,6 +14,8 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Circle,
   CircleHelp,
   Compass,
@@ -25,6 +27,7 @@ import {
   Sparkles,
   Stethoscope,
   Video,
+  Volume2,
 } from "lucide-react";
 import {
   LIFE_STAGE_ORDER,
@@ -35,6 +38,12 @@ import {
   type LifeStagesLanguage,
   type LifeStagesLocale,
 } from "./lifeStagesData";
+import {
+  NARRATION_UI_COPY,
+  useVoiceNarration,
+  type NarrationSegment,
+} from "./explore/narration";
+import { NarrationBar } from "./explore/NarrationBar";
 
 type LearningTab = "learn" | "watch" | "explore";
 type SectionKey = keyof FemtechLifeStage["sections"];
@@ -508,7 +517,19 @@ export function FemtechLifeStageLearningStudio({
   const [factVisible, setFactVisible] = useState(false);
   const [selectedChapter, setSelectedChapter] = useState<LifeStageId>(stage.id);
   const [activeVideo, setActiveVideo] = useState<LearningVideo | null>(null);
+  const [expandedTopics, setExpandedTopics] = useState<Record<string, boolean>>({
+    whatHappens: true,
+    bodyChanges: true,
+  });
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const narration = useVoiceNarration(language);
+  const { syncLanguageSilently, stop: stopNarration } = narration;
+  const narrationCopy = NARRATION_UI_COPY[narration.selectedLanguage];
+
+  useEffect(() => {
+    syncLanguageSilently(language);
+    stopNarration();
+  }, [language, syncLanguageSilently, stopNarration]);
   const progressSnapshot = useSyncExternalStore(
     subscribeToProgress,
     getProgressSnapshot,
@@ -553,6 +574,41 @@ export function FemtechLifeStageLearningStudio({
   const factSource = FACT_SOURCE[stage.id];
   const fact = stage.sections[factSource.section].points[factSource.point];
   const chapterPreview = LIFE_STAGES_LOCALES[language].stages[selectedChapter];
+
+  const allLearnSegments = useMemo<NarrationSegment[]>(
+    () =>
+      sections.map(({ key, data }) => ({
+        id: `ls-topic-${key}`,
+        label: data.title,
+        text: `${data.title}. ${data.points.join(". ")}`,
+      })),
+    [sections]
+  );
+
+  const mythNarrationSegments = useMemo<NarrationSegment[]>(() => {
+    const items: NarrationSegment[] = [
+      {
+        id: `ls-myth-${stage.id}`,
+        label: copy.myth,
+        text: `${copy.myth}: ${MYTHS[language][stage.id]}`,
+      },
+    ];
+    if (factVisible) {
+      items.push({
+        id: `ls-fact-${stage.id}`,
+        label: copy.fact,
+        text: `${copy.fact}: ${fact}`,
+      });
+    }
+    return items;
+  }, [copy.fact, copy.myth, fact, factVisible, language, stage.id]);
+
+  const toggleTopicExpanded = (key: SectionKey) => {
+    setExpandedTopics((prev) => ({
+      ...prev,
+      [key]: !prev[key],
+    }));
+  };
 
   const toggleCompleted = (key: SectionKey) => {
     const stageTopics = new Set(completed[stage.id] ?? []);
@@ -764,62 +820,128 @@ export function FemtechLifeStageLearningStudio({
         className="min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AD7561]"
       >
         {activeTab === "learn" && (
-          <div className="grid gap-3 md:grid-cols-2">
-            {sections.map(({ key, data }, index) => {
-              const Icon = SECTION_ICONS[index];
-              const isComplete = currentCompleted.includes(key);
-              return (
-                <article
-                  key={key}
-                  id={`learning-topic-${stage.id}-${key}`}
-                  className={`flex h-full flex-col rounded-[1.5rem] border bg-[#FFFCF9] p-4 shadow-xs transition-colors sm:p-5 ${
-                    isComplete
-                      ? "border-[#AD7561]/60"
-                      : "border-[#E5D9CF] hover:border-[#AD7561]/45"
-                  }`}
-                >
-                  <div className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E5D9CF] bg-[#EEE7DF] text-[#AD7561]">
-                      <Icon className="h-4.5 w-4.5" aria-hidden="true" />
-                    </span>
-                    <h3 className="pt-1 font-display text-base font-semibold leading-snug text-[#49362F]">
-                      {data.title}
-                    </h3>
-                  </div>
-                  <ul className="mt-4 flex-1 space-y-3">
-                    {data.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#89776D]"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#AD7561]"
-                        />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <button
-                    type="button"
-                    aria-pressed={isComplete}
-                    onClick={() => toggleCompleted(key)}
-                    className={`mt-4 inline-flex min-h-10 w-fit items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AD7561] ${
-                      isComplete
-                        ? "border-[#AD7561]/40 bg-[#EBD2BF]/65 text-[#49362F] hover:bg-[#EEE7DF]"
-                        : "border-[#E5D9CF] bg-[#F7F4F0] text-[#49362F] hover:bg-[#EEE7DF]"
+          <div className="space-y-4">
+            <NarrationBar
+              segments={allLearnSegments}
+              language={narration.selectedLanguage}
+              onLanguageChange={(nextLang) => narration.setSelectedLanguage(nextLang)}
+              status={narration.status}
+              availability={narration.availability}
+              voiceName={narration.voiceNames[narration.selectedLanguage]}
+              activeSegmentLabel={narration.activeSegmentLabel}
+              onPlay={narration.play}
+              onPause={narration.pause}
+              onResume={narration.resume}
+              onStop={narration.stop}
+              onReadAlong={narration.startReadAlong}
+              compact
+            />
+
+            <div className="grid gap-3 md:grid-cols-2">
+              {sections.map(({ key, data }, index) => {
+                const Icon = SECTION_ICONS[index];
+                const isComplete = currentCompleted.includes(key);
+                const isNarrating = narration.activeSegmentId === `ls-topic-${key}`;
+                const isExpanded = Boolean(expandedTopics[key]) || isNarrating;
+                const topicSegments: NarrationSegment[] = [
+                  {
+                    id: `ls-topic-${key}`,
+                    label: data.title,
+                    text: `${data.title}. ${data.points.join(". ")}`,
+                  },
+                ];
+
+                return (
+                  <article
+                    key={key}
+                    id={`learning-topic-${stage.id}-${key}`}
+                    className={`flex h-full flex-col rounded-[1.5rem] border p-4 shadow-xs transition-all duration-300 sm:p-5 ${
+                      isNarrating
+                        ? "border-[#5C4352] bg-[#EBD2BF]/35 shadow-[0_14px_30px_-16px_rgba(92,67,82,0.28)] ring-2 ring-[#5C4352]/25"
+                        : isComplete
+                          ? "border-[#AD7561]/60 bg-[#FFFCF9]"
+                          : "border-[#E5D9CF] bg-[#FFFCF9] hover:border-[#AD7561]/45"
                     }`}
                   >
-                    {isComplete ? (
-                      <CheckCircle2 className="h-4 w-4 text-[#AD7561]" aria-hidden="true" />
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => toggleTopicExpanded(key)}
+                      className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C4352]"
+                    >
+                      <span className="flex items-center gap-3 min-w-0">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E5D9CF] bg-[#EEE7DF] text-[#AD7561]">
+                          <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                        </span>
+                        <h3 className="font-display text-base font-semibold leading-snug text-[#49362F]">
+                          {data.title}
+                        </h3>
+                      </span>
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E5D9CF] bg-[#F7F4F0] text-[#5C4352]">
+                        {isExpanded ? (
+                          <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </span>
+                    </button>
+
+                    {isExpanded ? (
+                      <ul className="mt-4 flex-1 space-y-3 animate-pop-in">
+                        {data.points.map((point) => (
+                          <li
+                            key={point}
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-[#89776D]"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#AD7561]"
+                            />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
                     ) : (
-                      <Circle className="h-4 w-4 text-[#89776D]" aria-hidden="true" />
+                      <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#89776D]">
+                        {data.points[0]}
+                      </p>
                     )}
-                    {isComplete ? copy.markIncomplete : copy.markComplete}
-                  </button>
-                </article>
-              );
-            })}
+
+                    <div className="mt-4 flex flex-wrap items-center gap-2 pt-2">
+                      <button
+                        type="button"
+                        aria-pressed={isComplete}
+                        onClick={() => toggleCompleted(key)}
+                        className={`inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AD7561] ${
+                          isComplete
+                            ? "border-[#AD7561]/40 bg-[#EBD2BF]/65 text-[#49362F] hover:bg-[#EEE7DF]"
+                            : "border-[#E5D9CF] bg-[#F7F4F0] text-[#49362F] hover:bg-[#EEE7DF]"
+                        }`}
+                      >
+                        {isComplete ? (
+                          <CheckCircle2 className="h-3.5 w-3.5 text-[#AD7561]" aria-hidden="true" />
+                        ) : (
+                          <Circle className="h-3.5 w-3.5 text-[#89776D]" aria-hidden="true" />
+                        )}
+                        {isComplete ? copy.markIncomplete : copy.markComplete}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setExpandedTopics((prev) => ({ ...prev, [key]: true }));
+                          narration.play(topicSegments, narration.selectedLanguage);
+                        }}
+                        className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#C89B96]/60 bg-[#FFFCF9] px-3 py-1.5 text-xs font-semibold text-[#5C4352] transition-colors hover:bg-[#EBD2BF]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C4352]"
+                      >
+                        <Volume2 className="h-3.5 w-3.5 text-[#AD7561]" aria-hidden="true" />
+                        <span>{narrationCopy.listen}</span>
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         )}
 
@@ -966,20 +1088,32 @@ export function FemtechLifeStageLearningStudio({
                   <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#AD7561]">
                     {copy.myth}
                   </p>
-                  <p className="text-sm leading-relaxed text-[#89776D]">
+                  <p
+                    className={`rounded-xl p-2 text-sm leading-relaxed text-[#89776D] transition-colors ${
+                      narration.activeSegmentId === `ls-myth-${stage.id}`
+                        ? "bg-[#EBD2BF]/55 text-[#49362F]"
+                        : ""
+                    }`}
+                  >
                     {MYTHS[language][stage.id]}
                   </p>
                   <button
                     type="button"
                     aria-expanded={factVisible}
                     onClick={() => setFactVisible((visible) => !visible)}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#AD7561] px-4 py-2 text-xs font-semibold text-[#FFFCF9] transition-colors hover:bg-[#49362F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AD7561] focus-visible:ring-offset-2"
+                    className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full bg-[#AD7561] px-4 py-2 text-xs font-semibold text-[#FFFCF9] transition-colors hover:bg-[#49362F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AD7561] focus-visible:ring-offset-2"
                   >
                     {factVisible ? copy.hideFact : copy.revealFact}
                   </button>
                   {factVisible && (
-                    <div className="space-y-1 rounded-xl border border-[#E5D9CF] bg-[#EEE7DF]/80 p-4">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#AD7561]">
+                    <div
+                      className={`space-y-1 rounded-xl border p-4 transition-colors ${
+                        narration.activeSegmentId === `ls-fact-${stage.id}`
+                          ? "border-[#5C4352] bg-[#EBD2BF]/65"
+                          : "border-[#E5D9CF] bg-[#EEE7DF]/80"
+                      }`}
+                    >
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C4352]">
                         {copy.fact}
                       </p>
                       <p className="text-sm leading-relaxed text-[#49362F]">
@@ -987,6 +1121,21 @@ export function FemtechLifeStageLearningStudio({
                       </p>
                     </div>
                   )}
+                  <NarrationBar
+                    segments={mythNarrationSegments}
+                    language={narration.selectedLanguage}
+                    onLanguageChange={(nextLang) => narration.setSelectedLanguage(nextLang)}
+                    status={narration.status}
+                    availability={narration.availability}
+                    voiceName={narration.voiceNames[narration.selectedLanguage]}
+                    activeSegmentLabel={narration.activeSegmentLabel}
+                    onPlay={narration.play}
+                    onPause={narration.pause}
+                    onResume={narration.resume}
+                    onStop={narration.stop}
+                    onReadAlong={narration.startReadAlong}
+                    compact
+                  />
                 </div>
               </div>
             </section>
