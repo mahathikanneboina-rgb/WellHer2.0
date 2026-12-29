@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="hormBg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFCF9" />
+      <stop offset="55%" stop-color="#F7F4F0" />
+      <stop offset="100%" stop-color="#E9D9CC" />
+    </linearGradient>
+    <linearGradient id="terracottaSoft" x1="200" y1="90" x2="440" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBD2BF" />
+      <stop offset="100%" stop-color="#AD7561" />
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="400" fill="url(#hormBg)" />
+
+  <!-- Soft concentric watercolor circles -->
+  <circle cx="320" cy="200" r="148" fill="#EEE7DF" fill-opacity="0.75" />
+  <circle cx="320" cy="200" r="108" fill="#EBD2BF" fill-opacity="0.45" stroke="#E5D9CF" stroke-width="1.5" />
+  <circle cx="320" cy="200" r="68" fill="#FFFCF9" fill-opacity="0.85" stroke="#E5D9CF" stroke-width="1.5" />
+
+  <!-- Floating cycle hormone nodes -->
+  <circle cx="152" cy="148" r="24" fill="#EBD2BF" fill-opacity="0.85" />
+  <circle cx="152" cy="148" r="10" fill="#AD7561" fill-opacity="0.55" />
+  <circle cx="488" cy="136" r="28" fill="#E9D9CC" stroke="#E5D9CF" stroke-width="1.5" />
+  <circle cx="488" cy="136" r="11" fill="#AD7561" fill-opacity="0.7" />
+  <circle cx="476" cy="272" r="20" fill="#EBD2BF" fill-opacity="0.75" />
+  <circle cx="164" cy="268" r="16" fill="#EEE7DF" stroke="#AD7561" stroke-opacity="0.4" stroke-width="1.5" />
+
+  <!-- Delicate anatomical + botanical harmony emblem -->
+  <g stroke="#49362F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Central serene shape -->
+    <path d="M276 160C284 146 302 142 320 142C338 142 356 146 364 160C370 171 362 195 344 218C335 230 331 248 331 268C331 278 326 286 320 286C314 286 309 278 309 268C309 248 305 230 296 218C278 195 270 171 276 160Z" fill="url(#terracottaSoft)" fill-opacity="0.55" stroke="#AD7561" />
+
+    <!-- Soft curved arms -->
+    <path d="M276 160C244 144 206 144 190 162" stroke="#AD7561" />
+    <path d="M364 160C396 144 434 144 450 162" stroke="#AD7561" />
+
+    <!-- Bilateral harmony ovals -->
+    <ellipse cx="192" cy="176" rx="18" ry="12" fill="#EBD2BF" fill-opacity="0.9" stroke="#AD7561" />
+    <ellipse cx="448" cy="176" rx="18" ry="12" fill="#EBD2BF" fill-opacity="0.9" stroke="#AD7561" />
+  </g>
+
+  <!-- Fine botanical leaves rising symmetrically -->
+  <g stroke="#49362F" stroke-width="1.6" stroke-linecap="round" opacity="0.65">
+    <path d="M320 142V96" />
+    <path d="M320 120C304 114 294 102 296 88C310 92 320 104 320 120Z" fill="#FFFCF9" />
+    <path d="M320 116C336 110 346 98 344 84C330 88 320 100 320 116Z" fill="#EBD2BF" />
+  </g>
+</svg>

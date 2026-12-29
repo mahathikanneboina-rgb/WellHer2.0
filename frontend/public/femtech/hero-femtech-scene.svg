@@ -1,0 +1,325 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" fill="none">
+  <defs>
+    <!-- Seamless ambient studio sky fading left and edges smoothly into the hero card gradient -->
+    <radialGradient id="stageBackdrop" cx="54%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#FFFCF9" stop-opacity="0.98" />
+      <stop offset="52%" stop-color="#F7F4F0" stop-opacity="0.88" />
+      <stop offset="84%" stop-color="#E9D9CC" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#E9D9CC" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="pearlAura" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#FFFCF9" stop-opacity="0.96" />
+      <stop offset="48%" stop-color="#EBD2BF" stop-opacity="0.56" />
+      <stop offset="82%" stop-color="#E9D9CC" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#E9D9CC" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="sunBeam" x1="200" y1="0" x2="620" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFCF9" stop-opacity="0.52" />
+      <stop offset="60%" stop-color="#EBD2BF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#E9D9CC" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="floorGloss" x1="420" y1="436" x2="420" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEE7DF" stop-opacity="0.88" />
+      <stop offset="50%" stop-color="#E9D9CC" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#E9D9CC" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="archGlow" x1="120" y1="380" x2="720" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5D9CF" stop-opacity="0" />
+      <stop offset="22%" stop-color="#AD7561" stop-opacity="0.62" />
+      <stop offset="50%" stop-color="#FFFCF9" stop-opacity="0.98" />
+      <stop offset="78%" stop-color="#AD7561" stop-opacity="0.62" />
+      <stop offset="100%" stop-color="#E5D9CF" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="energyRibbon" x1="150" y1="360" x2="700" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFCF9" stop-opacity="0" />
+      <stop offset="25%" stop-color="#FFFCF9" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#EBD2BF" stop-opacity="0.92" />
+      <stop offset="82%" stop-color="#AD7561" stop-opacity="0.68" />
+      <stop offset="100%" stop-color="#FFFCF9" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="skinLight" x1="310" y1="152" x2="388" y2="318" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFCF9" />
+      <stop offset="50%" stop-color="#EBD2BF" />
+      <stop offset="100%" stop-color="#E9D9CC" />
+    </linearGradient>
+    <linearGradient id="skinShade" x1="318" y1="224" x2="398" y2="335" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBD2BF" />
+      <stop offset="60%" stop-color="#AD7561" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#89776D" stop-opacity="0.32" />
+    </linearGradient>
+    <linearGradient id="hairTone" x1="275" y1="138" x2="412" y2="355" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#49362F" />
+      <stop offset="70%" stop-color="#49362F" />
+      <stop offset="100%" stop-color="#89776D" />
+    </linearGradient>
+    <linearGradient id="topWrap" x1="272" y1="296" x2="430" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBD2BF" />
+      <stop offset="48%" stop-color="#AD7561" />
+      <stop offset="100%" stop-color="#49362F" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="skirtFlow" x1="265" y1="414" x2="435" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFCF9" />
+      <stop offset="60%" stop-color="#EEE7DF" />
+      <stop offset="100%" stop-color="#E9D9CC" />
+    </linearGradient>
+
+    <linearGradient id="glassSurface" x1="462" y1="178" x2="658" y2="444" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFCF9" stop-opacity="0.96" />
+      <stop offset="60%" stop-color="#F7F4F0" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#EEE7DF" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="uterusTone" x1="532" y1="256" x2="588" y2="335" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBD2BF" />
+      <stop offset="100%" stop-color="#AD7561" />
+    </linearGradient>
+
+    <filter id="cocoaDepth" x="-18%" y="-18%" width="136%" height="136%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#49362F" flood-opacity="0.14" />
+    </filter>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Studio backdrop & radiant halo -->
+  <rect width="840" height="540" fill="url(#stageBackdrop)" />
+  <polygon points="180,0 440,0 660,540 250,540" fill="url(#sunBeam)" />
+  <circle cx="445" cy="272" r="245" fill="url(#pearlAura)" />
+
+  <!-- Horizon plane & soft mirror sheen -->
+  <path d="M40 436C220 422 620 422 800 436V536H40V436Z" fill="url(#floorGloss)" />
+  <ellipse cx="445" cy="462" rx="250" ry="22" fill="#FFFCF9" fill-opacity="0.6" />
+
+  <!-- Grand orbital halo arch framing the wellness centerpiece -->
+  <path
+    d="M 118 426 A 326 305 0 0 1 722 426"
+    stroke="url(#archGlow)"
+    stroke-width="3.6"
+    fill="none"
+    filter="url(#softGlow)"
+  />
+  <path
+    d="M 148 426 A 296 274 0 0 1 692 426"
+    stroke="#AD7561"
+    stroke-opacity="0.28"
+    stroke-width="1.3"
+    stroke-dasharray="5 7"
+    fill="none"
+  />
+
+  <!-- Soft atmospheric botanical silhouette layers -->
+  <g fill="#EBD2BF" fill-opacity="0.48" stroke="#AD7561" stroke-opacity="0.32" stroke-width="1.2">
+    <path d="M398 418C372 355 370 282 394 222C416 280 416 352 398 418Z" />
+    <path d="M430 418C456 364 472 308 462 248C436 296 424 358 430 418Z" />
+    <path d="M276 428C242 384 222 330 230 272C258 314 274 372 276 428Z" />
+    <path d="M620 426C652 386 672 334 662 280C636 318 622 374 620 426Z" />
+  </g>
+
+  <!-- Floating Frosted Glass FemTech Display Card -->
+  <g transform="rotate(4.5 562 318)" filter="url(#cocoaDepth)">
+    <rect x="462" y="176" width="204" height="278" rx="30" fill="#E9D9CC" stroke="#FFFCF9" stroke-width="2" />
+    <rect x="468" y="182" width="192" height="266" rx="26" fill="url(#glassSurface)" stroke="#E5D9CF" stroke-width="1.5" />
+
+    <circle cx="496" cy="208" r="5" fill="#AD7561" />
+    <rect x="508" y="204" width="66" height="8" rx="4" fill="#49362F" fill-opacity="0.72" />
+    <circle cx="634" cy="208" r="8" fill="#EEE7DF" stroke="#E5D9CF" stroke-width="1.2" />
+    <circle cx="634" cy="208" r="3" fill="#AD7561" />
+    <line x1="488" y1="224" x2="640" y2="224" stroke="#E5D9CF" stroke-width="1.2" />
+
+    <circle cx="564" cy="296" r="56" stroke="#EEE7DF" stroke-width="8" />
+    <circle cx="564" cy="296" r="56" stroke="#AD7561" stroke-width="8" stroke-linecap="round" stroke-dasharray="62 352" stroke-dashoffset="0" transform="rotate(-90 564 296)" />
+    <circle cx="564" cy="296" r="56" stroke="#EBD2BF" stroke-width="8" stroke-linecap="round" stroke-dasharray="86 352" stroke-dashoffset="-70" transform="rotate(-90 564 296)" />
+    <circle cx="564" cy="296" r="56" stroke="#49362F" stroke-width="8" stroke-linecap="round" stroke-dasharray="46 352" stroke-dashoffset="-164" transform="rotate(-90 564 296)" />
+    <circle cx="564" cy="296" r="56" stroke="#E9D9CC" stroke-width="8" stroke-linecap="round" stroke-dasharray="122 352" stroke-dashoffset="-218" transform="rotate(-90 564 296)" />
+
+    <circle cx="564" cy="296" r="41" fill="#FFFCF9" stroke="#E5D9CF" stroke-width="1.2" />
+
+    <!-- Stylized reproductive health emblem -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M546 286C551 278 558 276 564 276C570 276 577 278 582 286C585 292 580 302 572 311C569 315 568 322 568 328C568 332 566 335 564 335C562 335 560 332 560 328C560 322 559 315 556 311C548 302 543 292 546 286Z"
+        fill="url(#uterusTone)"
+        stroke="#49362F"
+        stroke-width="1.5"
+      />
+      <path d="M546 286C534 279 524 281 519 288" stroke="#AD7561" stroke-width="1.5" />
+      <path d="M582 286C594 279 604 281 609 288" stroke="#AD7561" stroke-width="1.5" />
+      <circle cx="519" cy="291" r="4.5" fill="#EBD2BF" stroke="#AD7561" stroke-width="1.2" />
+      <circle cx="609" cy="291" r="4.5" fill="#EBD2BF" stroke="#AD7561" stroke-width="1.2" />
+    </g>
+
+    <!-- Hormone waveform mini chart -->
+    <rect x="488" y="370" width="152" height="58" rx="14" fill="#F7F4F0" stroke="#E5D9CF" stroke-width="1.2" />
+    <path d="M498 412C518 410 532 396 548 384C558 377 568 386 580 398C594 408 610 392 630 400" stroke="#AD7561" stroke-width="2.5" stroke-linecap="round" fill="none" />
+    <path d="M498 416C530 416 556 414 578 408C596 402 608 384 630 392" stroke="#49362F" stroke-opacity="0.55" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round" fill="none" />
+    <circle cx="550" cy="383" r="3.5" fill="#AD7561" />
+  </g>
+
+  <!-- Illustrated Serene Woman in Pearl & Terracotta Wellness Aesthetic -->
+  <g>
+    <ellipse cx="348" cy="462" rx="108" ry="15" fill="#49362F" fill-opacity="0.14" />
+
+    <!-- Flowing espresso cocoa hair halo & rim highlights -->
+    <path
+      d="M322 152C282 158 264 198 272 246C278 282 266 318 286 350C310 374 365 370 392 332C412 302 414 252 406 206C398 164 362 146 322 152Z"
+      fill="url(#hairTone)"
+    />
+    <path d="M276 238C254 268 258 308 282 328C280 296 290 270 298 250Z" fill="#49362F" />
+    <path d="M402 222C420 250 416 288 394 314C396 282 390 252 384 234Z" fill="#49362F" />
+
+    <!-- Graceful neck & clavicle -->
+    <path
+      d="M332 246C334 268 330 286 318 298L382 304C368 288 364 268 366 248Z"
+      fill="url(#skinLight)"
+    />
+    <path
+      d="M334 252C340 272 346 284 366 286C364 270 364 256 365 246Z"
+      fill="url(#skinShade)"
+    />
+
+    <!-- Peaceful uplifted portrait face -->
+    <path
+      d="M312 184C308 212 316 248 342 256C368 264 388 240 390 208C392 178 372 156 346 156C322 156 314 168 312 184Z"
+      fill="url(#skinLight)"
+    />
+    <path
+      d="M316 226C322 246 338 256 356 254C370 252 380 240 384 226C374 236 358 242 340 238C328 236 320 230 316 226Z"
+      fill="#AD7561"
+      fill-opacity="0.22"
+    />
+    <path
+      d="M312 184C320 162 346 152 374 164C392 172 396 196 392 216C386 196 374 182 356 178C338 174 322 182 312 184Z"
+      fill="#49362F"
+    />
+    <path d="M340 163C358 163 374 173 384 190" stroke="#AD7561" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round" />
+    <path d="M294 214C284 246 286 276 296 296" stroke="#EBD2BF" stroke-opacity="0.3" stroke-width="1.6" stroke-linecap="round" />
+
+    <!-- Serene brows, closed eyes, gentle lip -->
+    <path d="M324 194C330 190 338 190 344 194" stroke="#49362F" stroke-width="1.6" stroke-linecap="round" />
+    <path d="M358 195C364 191 372 191 378 195" stroke="#49362F" stroke-width="1.6" stroke-linecap="round" />
+    <path d="M325 204C331 208 338 208 343 204" stroke="#49362F" stroke-width="1.7" stroke-linecap="round" />
+    <path d="M358 205C364 209 371 209 376 205" stroke="#49362F" stroke-width="1.7" stroke-linecap="round" />
+    <path d="M348 202C348 212 352 218 355 220C352 222 348 222 346 220" stroke="#AD7561" stroke-opacity="0.7" stroke-width="1.3" stroke-linecap="round" />
+    <path d="M340 232C346 236 355 236 361 232" stroke="#AD7561" stroke-width="2.1" stroke-linecap="round" />
+
+    <!-- Draped Pearl linen lower silhouette -->
+    <path
+      d="M276 346C282 314 304 294 334 292L376 294C406 298 426 322 430 356L442 456C404 468 296 468 258 452Z"
+      fill="url(#skirtFlow)"
+      stroke="#E5D9CF"
+      stroke-width="1.2"
+    />
+    <!-- Draped muted terracotta wellness wrap top -->
+    <path
+      d="M292 306C310 294 332 294 352 314C372 294 394 296 410 314C422 332 424 374 420 408C384 420 314 420 282 404C280 370 282 328 292 306Z"
+      fill="url(#topWrap)"
+    />
+    <path d="M312 324C328 352 346 376 370 406" stroke="#FFFCF9" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M396 324C376 352 356 376 332 406" stroke="#49362F" stroke-opacity="0.25" stroke-width="1.8" stroke-linecap="round" />
+
+    <!-- Delicate resting arms & hands framing a heart lotus glow -->
+    <path
+      d="M284 318C268 348 264 380 278 398C292 414 320 412 342 404C350 400 350 392 338 388C318 384 298 382 292 368C288 356 294 334 304 318Z"
+      fill="url(#skinLight)"
+      stroke="#AD7561"
+      stroke-opacity="0.32"
+      stroke-width="1.1"
+    />
+    <path
+      d="M410 322C426 350 428 380 416 398C402 414 374 412 354 402C346 398 348 390 360 386C378 382 396 380 402 366C406 354 400 336 390 322Z"
+      fill="url(#skinLight)"
+      stroke="#AD7561"
+      stroke-opacity="0.32"
+      stroke-width="1.1"
+    />
+    <!-- Subtle lotus glow above resting hands -->
+    <circle cx="350" cy="368" r="14" fill="#FFFCF9" fill-opacity="0.7" filter="url(#softGlow)" />
+    <path d="M350 378C344 370 344 360 350 354C356 360 356 370 350 378Z" fill="#EBD2BF" stroke="#AD7561" stroke-width="1.1" />
+  </g>
+
+  <!-- Sweeping Luminous Pearl Ribbon -->
+  <path
+    d="M 152 392 C 250 450, 520 454, 686 338 C 728 308, 722 242, 672 228"
+    stroke="url(#energyRibbon)"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    fill="none"
+    filter="url(#softGlow)"
+  />
+  <path
+    d="M 168 366 C 282 320, 420 434, 646 388"
+    stroke="#AD7561"
+    stroke-opacity="0.4"
+    stroke-width="1.8"
+    stroke-dasharray="5 6"
+    stroke-linecap="round"
+    fill="none"
+  />
+
+  <!-- Left Horizon Accents (kept comfortably inside safe frame x >= 76) -->
+  <g>
+    <g stroke="#49362F" stroke-opacity="0.48" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M100 436C102 384 114 338 136 298" />
+      <path d="M110 380C86 370 74 354 78 338C96 342 106 358 110 380Z" fill="#EEE7DF" />
+      <path d="M122 338C142 332 154 316 152 300C134 302 124 318 122 338Z" fill="#EBD2BF" fill-opacity="0.8" />
+    </g>
+
+    <ellipse cx="148" cy="480" rx="82" ry="9" fill="#49362F" fill-opacity="0.11" />
+    <rect x="74" y="452" width="148" height="22" rx="7" fill="#49362F" />
+    <line x1="88" y1="463" x2="178" y2="463" stroke="#FFFCF9" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round" />
+
+    <rect x="80" y="430" width="136" height="22" rx="7" fill="#AD7561" />
+    <line x1="94" y1="441" x2="164" y2="441" stroke="#FFFCF9" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round" />
+
+    <rect x="88" y="410" width="120" height="20" rx="6" fill="#EBD2BF" stroke="#E5D9CF" stroke-width="1.2" />
+    <line x1="100" y1="420" x2="168" y2="420" stroke="#49362F" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round" />
+
+    <g transform="translate(128, 444)">
+      <path d="M0 0C-15 -11 -18 -26 -9 -32C-1 -24 2 -11 0 0Z" fill="#FFFCF9" stroke="#E5D9CF" stroke-width="1" />
+      <path d="M0 0C15 -11 18 -26 9 -32C1 -24 -2 -11 0 0Z" fill="#FFFCF9" stroke="#E5D9CF" stroke-width="1" />
+      <path d="M0 0C-20 2 -28 -11 -16 -20C-7 -16 -2 -7 0 0Z" fill="#EBD2BF" stroke="#AD7561" stroke-width="1" />
+      <path d="M0 0C20 2 28 -11 16 -20C7 -16 2 -7 0 0Z" fill="#EBD2BF" stroke="#AD7561" stroke-width="1" />
+      <circle cx="0" cy="-10" r="3" fill="#AD7561" />
+    </g>
+  </g>
+
+  <!-- Right Horizon Accents (kept comfortably inside safe frame x <= 768) -->
+  <g>
+    <g stroke="#AD7561" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M748 436C744 378 730 330 706 288" />
+      <path d="M738 372C760 362 772 346 768 330C750 334 740 352 738 372Z" fill="#EEE7DF" />
+      <path d="M724 328C704 320 692 304 694 288C712 290 722 306 724 328Z" fill="#EBD2BF" fill-opacity="0.78" />
+    </g>
+
+    <ellipse cx="702" cy="478" rx="46" ry="9" fill="#49362F" fill-opacity="0.11" />
+    <path d="M702 406C696 390 708 374 702 356" stroke="#FFFCF9" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.85" />
+    <path d="M712 408C706 394 716 380 712 366" stroke="#EBD2BF" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.75" />
+
+    <path
+      d="M668 458C668 430 682 408 702 408C722 408 736 430 736 458C736 470 722 476 702 476C682 476 668 470 668 458Z"
+      fill="#FFFCF9"
+      stroke="#E5D9CF"
+      stroke-width="1.5"
+    />
+    <path d="M670 456C688 462 716 462 734 456" stroke="#AD7561" stroke-width="2" stroke-opacity="0.65" fill="none" />
+    <path d="M702 444C698 438 698 430 702 426C706 430 706 438 702 444Z" fill="#AD7561" fill-opacity="0.78" />
+  </g>
+
+  <!-- Pearl Sparkle Beads -->
+  <g fill="#FFFCF9">
+    <circle cx="204" cy="240" r="4.5" fill-opacity="0.95" />
+    <circle cx="316" cy="146" r="5" fill-opacity="0.95" />
+    <circle cx="524" cy="146" r="5" fill-opacity="0.95" />
+    <circle cx="640" cy="236" r="4.5" fill-opacity="0.95" />
+  </g>
+</svg>

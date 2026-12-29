@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="jourBg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEE7DF" />
+      <stop offset="55%" stop-color="#E9D9CC" />
+      <stop offset="100%" stop-color="#F7F4F0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="400" fill="url(#jourBg)" />
+
+  <!-- Warm tabletop curve -->
+  <path d="M0 325C190 295 410 345 640 302V400H0V325Z" fill="#EBD2BF" fill-opacity="0.4" />
+
+  <!-- Open notebook shadow -->
+  <rect x="116" y="84" width="408" height="248" rx="22" fill="#49362F" fill-opacity="0.08" />
+
+  <!-- Notebook cover -->
+  <rect x="110" y="72" width="414" height="248" rx="20" fill="#AD7561" fill-opacity="0.22" stroke="#E5D9CF" stroke-width="2" />
+
+  <!-- Left & Right cream pages -->
+  <rect x="124" y="84" width="193" height="224" rx="12" fill="#FFFCF9" stroke="#E5D9CF" stroke-width="1.5" />
+  <rect x="317" y="84" width="193" height="224" rx="12" fill="#F7F4F0" stroke="#E5D9CF" stroke-width="1.5" />
+  <line x1="317" y1="88" x2="317" y2="304" stroke="#E5D9CF" stroke-width="2" />
+
+  <!-- Subtle ruled lines on left page -->
+  <g stroke="#E5D9CF" stroke-width="1.5" stroke-linecap="round">
+    <line x1="148" y1="126" x2="292" y2="126" />
+    <line x1="148" y1="154" x2="292" y2="154" />
+    <line x1="148" y1="182" x2="275" y2="182" />
+    <line x1="148" y1="210" x2="288" y2="210" />
+    <line x1="148" y1="238" x2="262" y2="238" />
+    <line x1="148" y1="266" x2="280" y2="266" />
+  </g>
+
+  <!-- Symptom pill highlights on left page -->
+  <rect x="148" y="102" width="64" height="10" rx="5" fill="#49362F" fill-opacity="0.75" />
+  <circle cx="155" cy="140" r="5" fill="#AD7561" />
+  <circle cx="155" cy="196" r="5" fill="#EBD2BF" stroke="#AD7561" stroke-width="1.5" />
+
+  <!-- Right page lines and calm circle note -->
+  <g stroke="#E5D9CF" stroke-width="1.5" stroke-linecap="round">
+    <line x1="340" y1="154" x2="486" y2="154" />
+    <line x1="340" y1="182" x2="472" y2="182" />
+    <line x1="340" y1="210" x2="482" y2="210" />
+    <line x1="340" y1="238" x2="452" y2="238" />
+  </g>
+  <rect x="340" y="102" width="84" height="10" rx="5" fill="#89776D" fill-opacity="0.55" />
+  <rect x="340" y="122" width="52" height="18" rx="9" fill="#EBD2BF" />
+  <rect x="400" y="122" width="62" height="18" rx="9" fill="#EEE7DF" stroke="#E5D9CF" />
+
+  <!-- Terracotta bookmark ribbon -->
+  <path d="M294 294V346L305 336L316 346V294H294Z" fill="#AD7561" />
+
+  <!-- Minimalist fine pen resting diagonally -->
+  <g transform="rotate(-24 445 235)">
+    <rect x="366" y="226" width="168" height="13" rx="6.5" fill="#49362F" />
+    <rect x="382" y="226" width="22" height="13" fill="#AD7561" />
+    <path d="M366 229L347 232.5L366 236V229Z" fill="#EBD2BF" />
+  </g>
+
+  <!-- Subtle botanical leaf corner -->
+  <g stroke="#AD7561" stroke-width="1.8" stroke-linecap="round">
+    <path d="M84 352C86 305 104 268 128 238" />
+    <path d="M92 308C70 302 58 286 64 268C80 274 90 290 92 308Z" fill="#EBD2BF" fill-opacity="0.7" />
+    <path d="M104 275C124 272 136 258 134 242C118 244 106 258 104 275Z" fill="#FFFCF9" />
+  </g>
+</svg>
