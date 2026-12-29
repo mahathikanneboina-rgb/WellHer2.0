@@ -26,6 +26,7 @@ const SPACE_CARDS = [
     imageAlt: "Minimalist desk calendar highlighting cycle tracking dates",
     imageClass:
       "[filter:hue-rotate(-26deg)_saturate(0.95)_brightness(1.03)]",
+    unoptimized: true,
   },
   {
     number: "02",
@@ -39,6 +40,7 @@ const SPACE_CARDS = [
     imageAlt: "Open wellness journal for recording daily experiences",
     imageClass:
       "[filter:hue-rotate(-24deg)_saturate(0.92)_brightness(1.03)]",
+    unoptimized: true,
   },
   {
     number: "03",
@@ -53,6 +55,7 @@ const SPACE_CARDS = [
       "3D medical illustration of the uterus, fallopian tubes, and ovaries styled in soft plum and lilac tones",
     imageClass:
       "[filter:sepia(0.18)_hue-rotate(280deg)_saturate(0.75)_brightness(1.04)]",
+    unoptimized: true,
   },
   {
     number: "04",
@@ -67,6 +70,7 @@ const SPACE_CARDS = [
       "Calm woman reflecting peacefully representing personal monthly wellness insights",
     imageClass:
       "[filter:sepia(0.08)_hue-rotate(285deg)_saturate(0.85)_brightness(1.02)]",
+    unoptimized: true,
   },
   {
     number: "05",
@@ -80,6 +84,7 @@ const SPACE_CARDS = [
     imageAlt:
       "Scientific illustration of endometrial lining changes across menstrual cycle phases",
     imageClass: "bg-[#FFFDFE] object-contain p-1",
+    unoptimized: true,
   },
   {
     number: "06",
@@ -93,6 +98,7 @@ const SPACE_CARDS = [
     imageAlt: "Portrait representing the WellHer seven life stages guide",
     imageClass:
       "object-top [filter:sepia(0.08)_hue-rotate(285deg)_saturate(0.85)_brightness(1.02)]",
+    unoptimized: true,
   },
 ] as const;
 
@@ -254,7 +260,7 @@ export function FemtechOverview() {
                     src={card.image}
                     alt={card.imageAlt}
                     fill
-                    unoptimized
+                    unoptimized={card.unoptimized}
                     sizes="(max-width: 768px) 45vw, (max-width: 1280px) 25vw, 18vw"
                     className={`object-cover transition-transform duration-700 group-hover:scale-105 ${card.imageClass}`}
                   />

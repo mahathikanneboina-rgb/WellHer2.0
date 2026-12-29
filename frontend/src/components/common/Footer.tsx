@@ -69,7 +69,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-line-strong/60 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-center sm:text-left text-xs text-ink-soft">
-          <p>&copy; 2026 WellHer &middot; Healthy You, Happier You ♡</p>
+          <p>&copy; 2027 WellHer &middot; Healthy You, Happier You ♡</p>
           <p>Privacy-first &middot; Modular architecture</p>
         </div>
       </div>

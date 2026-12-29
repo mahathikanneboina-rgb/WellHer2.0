@@ -35,9 +35,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${jakarta.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${fraunces.variable} min-h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-cream text-ink">
+      <body className="min-h-screen flex flex-col bg-cream text-ink">
         <AuthSessionProvider>
           <Navbar />
           <main className="flex-1 flex flex-col">{children}</main>
