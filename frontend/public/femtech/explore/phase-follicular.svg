@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="pfBg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFCF9" />
+      <stop offset="55%" stop-color="#F7F4F0" />
+      <stop offset="100%" stop-color="#EBD2BF" />
+    </linearGradient>
+    <radialGradient id="pfGlow" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#FFFCF9" stop-opacity="0.98" />
+      <stop offset="60%" stop-color="#EBD2BF" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#E9D9CC" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="pfBud" x1="300" y1="100" x2="340" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBD2BF" />
+      <stop offset="60%" stop-color="#C89B96" />
+      <stop offset="100%" stop-color="#AD7561" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#pfBg)" />
+  <circle cx="320" cy="192" r="184" fill="url(#pfGlow)" />
+  <path d="M0 322C210 282 430 348 640 296V400H0V322Z" fill="#E9D9CC" fill-opacity="0.65" />
+  <circle cx="320" cy="188" r="126" stroke="#E5D9CF" stroke-width="1.5" />
+  <path d="M192 252C238 228 282 172 320 120C358 172 402 228 448 252" stroke="#AD7561" stroke-opacity="0.35" stroke-width="1.8" stroke-dasharray="5 5" />
+  <path d="M320 330V154" stroke="#49362F" stroke-width="3" stroke-linecap="round" />
+  <path d="M320 264C254 260 218 220 226 176C274 182 312 214 320 264Z" fill="#EBD2BF" stroke="#AD7561" stroke-width="2" stroke-linejoin="round" />
+  <path d="M320 236C384 232 422 194 414 148C366 154 328 188 320 236Z" fill="#FFFCF9" stroke="#AD7561" stroke-width="2" stroke-linejoin="round" />
+  <path d="M320 294C272 292 246 270 250 242C282 246 310 264 320 294Z" fill="#EEE7DF" stroke="#5C4352" stroke-opacity="0.65" stroke-width="1.6" />
+  <path d="M320 286C368 284 394 262 390 234C358 238 330 256 320 286Z" fill="#C89B96" fill-opacity="0.38" stroke="#5C4352" stroke-opacity="0.65" stroke-width="1.6" />
+  <path d="M320 102C294 128 284 156 296 178C304 190 314 196 320 196C326 196 336 190 344 178C356 156 346 128 320 102Z" fill="url(#pfBud)" stroke="#49362F" stroke-width="1.6" />
+  <circle cx="320" cy="144" r="5" fill="#FFFCF9" />
+  <ellipse cx="320" cy="342" rx="74" ry="11" fill="#49362F" fill-opacity="0.1" />
+</svg>

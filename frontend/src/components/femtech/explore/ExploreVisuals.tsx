@@ -215,6 +215,182 @@ export function CycleRhythmWave({
   );
 }
 
+export const PHASE_VISUAL_MAP: Record<ExplorePhaseTopicId, string> = {
+  "phase:menstrual": "/femtech/explore/phase-menstrual.svg",
+  "phase:follicular": "/femtech/explore/phase-follicular.svg",
+  "phase:ovulation": "/femtech/explore/phase-ovulation.svg",
+  "phase:luteal": "/femtech/explore/phase-luteal.svg",
+};
+
+const HORMONE_SERIES_META: Record<
+  ExploreHormoneTopicId,
+  { color: string; shortLabel: string; path: string; peakX: number; peakY: number; dash?: string }
+> = {
+  "hormone:estrogen": {
+    color: "#AD7561",
+    shortLabel: "E2",
+    path: "M 14 134 C 66 134, 134 118, 186 58 C 210 30, 224 28, 244 74 C 272 108, 326 68, 366 86 C 398 100, 412 124, 426 134",
+    peakX: 212,
+    peakY: 36,
+  },
+  "hormone:progesterone": {
+    color: "#5C4352",
+    shortLabel: "P4",
+    path: "M 14 140 C 110 140, 198 140, 242 128 C 282 114, 314 38, 356 42 C 388 46, 408 108, 426 136",
+    peakX: 350,
+    peakY: 42,
+    dash: "7 4",
+  },
+  "hormone:fsh": {
+    color: "#C89B96",
+    shortLabel: "FSH",
+    path: "M 14 114 C 54 84, 88 82, 128 110 C 166 128, 194 122, 224 72 C 244 98, 290 128, 426 128",
+    peakX: 78,
+    peakY: 90,
+  },
+  "hormone:lh": {
+    color: "#49362F",
+    shortLabel: "LH",
+    path: "M 14 138 L 194 134 C 208 130, 218 28, 226 20 C 234 28, 244 130, 258 134 L 426 138",
+    peakX: 226,
+    peakY: 22,
+  },
+};
+
+export function HormoneComparisonDiagram({
+  activeHormoneId,
+  onSelectHormone,
+  hormoneLabels,
+  phaseNames,
+  caption,
+}: {
+  activeHormoneId: ExploreHormoneTopicId;
+  onSelectHormone: (id: ExploreHormoneTopicId) => void;
+  hormoneLabels: Record<ExploreHormoneTopicId, string>;
+  phaseNames: [string, string, string, string];
+  caption: string;
+}) {
+  const orderedIds: ExploreHormoneTopicId[] = [
+    "hormone:estrogen",
+    "hormone:progesterone",
+    "hormone:fsh",
+    "hormone:lh",
+  ];
+
+  return (
+    <div className="space-y-4 rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] p-5 shadow-[0_12px_30px_-18px_rgba(73,54,47,0.16)] sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Hormone curves">
+          {orderedIds.map((id) => {
+            const meta = HORMONE_SERIES_META[id];
+            const isActive = activeHormoneId === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => onSelectHormone(id)}
+                className={`inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C4352] ${
+                  isActive
+                    ? "border-[#49362F] bg-[#49362F] text-[#FFFCF9] shadow-xs"
+                    : "border-[#E5D9CF] bg-[#F7F4F0] text-[#49362F] hover:border-[#AD7561]/55 hover:bg-[#EEE7DF]"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-2.5 w-2.5 rounded-full border border-[#FFFCF9]/60"
+                  style={{ backgroundColor: meta.color }}
+                />
+                <span>{hormoneLabels[id]}</span>
+              </button>
+            );
+          })}
+        </div>
+        <span className="text-[11px] font-medium text-[#89776D]">
+          {HORMONE_SERIES_META[activeHormoneId].shortLabel} · illustrative wave
+        </span>
+      </div>
+
+      <div className="rounded-2xl border border-[#E5D9CF] bg-gradient-to-b from-[#F7F4F0] to-[#EEE7DF]/65 p-3 sm:p-4">
+        <svg
+          viewBox="0 0 440 170"
+          className="h-44 w-full overflow-visible sm:h-52"
+          aria-hidden="true"
+        >
+          {/* Soft phase column bands */}
+          <rect x="10" y="10" width="105" height="136" rx="10" fill="#E9D9CC" fillOpacity="0.45" />
+          <rect x="115" y="10" width="105" height="136" rx="10" fill="#FFFCF9" fillOpacity="0.65" />
+          <rect x="220" y="10" width="105" height="136" rx="10" fill="#EBD2BF" fillOpacity="0.55" />
+          <rect x="325" y="10" width="105" height="136" rx="10" fill="#E9D9CC" fillOpacity="0.35" />
+
+          {/* Vertical dividers */}
+          <line x1="115" y1="14" x2="115" y2="144" stroke="#E5D9CF" strokeDasharray="3 3" />
+          <line x1="220" y1="14" x2="220" y2="144" stroke="#E5D9CF" strokeDasharray="3 3" />
+          <line x1="325" y1="14" x2="325" y2="144" stroke="#E5D9CF" strokeDasharray="3 3" />
+
+          {/* Baseline */}
+          <line x1="10" y1="144" x2="430" y2="144" stroke="#E5D9CF" strokeWidth="1.5" />
+
+          {/* Curves */}
+          {orderedIds.map((id) => {
+            const meta = HORMONE_SERIES_META[id];
+            const isActive = activeHormoneId === id;
+            return (
+              <g key={id} className="transition-opacity duration-300" opacity={isActive ? 1 : 0.28}>
+                <path
+                  d={meta.path}
+                  fill="none"
+                  stroke={meta.color}
+                  strokeWidth={isActive ? 3.8 : 2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeDasharray={meta.dash}
+                />
+                {isActive && (
+                  <>
+                    <circle
+                      cx={meta.peakX}
+                      cy={meta.peakY}
+                      r="9"
+                      fill={meta.color}
+                      fillOpacity="0.2"
+                    />
+                    <circle
+                      cx={meta.peakX}
+                      cy={meta.peakY}
+                      r="4.5"
+                      fill={meta.color}
+                      stroke="#FFFCF9"
+                      strokeWidth="1.5"
+                    />
+                  </>
+                )}
+              </g>
+            );
+          })}
+
+          {/* Phase labels */}
+          {phaseNames.map((label, idx) => (
+            <text
+              key={label}
+              x={62.5 + idx * 105}
+              y="162"
+              textAnchor="middle"
+              fontSize="10.5"
+              fontWeight="600"
+              fill="#49362F"
+            >
+              {label.split(" ")[0]}
+            </text>
+          ))}
+        </svg>
+      </div>
+
+      <p className="text-xs leading-relaxed text-[#89776D]">{caption}</p>
+    </div>
+  );
+}
+
 export function HormoneSparkline({
   hormoneId,
 }: {
