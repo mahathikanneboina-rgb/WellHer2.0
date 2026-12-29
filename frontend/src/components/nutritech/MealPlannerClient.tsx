@@ -1,11 +1,14 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import {
-  ArrowLeftRight,
   BookmarkPlus,
+  Check,
   ChefHat,
   Info,
+  Plus,
   RefreshCw,
   Trash2,
   UtensilsCrossed,
@@ -14,14 +17,18 @@ import {
 import type { CuisineTag, NutritionProfileDTO } from "@/types/nutrition";
 import {
   BUDGET_GUIDANCE,
-  PANTRY_STAPLES,
-  SMART_SUBSTITUTIONS,
   generateTemplateMealPlan,
-  suggestPantryMeals,
   type BudgetTier,
   type GeneratedMealDay,
+  type GeneratedMealItem,
   type MealPlanSummaryDTO,
 } from "@/lib/nutritech/meal-planner";
+import {
+  getLifeStagePortion,
+  getMealImage,
+} from "@/lib/nutritech/meal-visuals";
+import { PantryMatcherSection } from "@/components/nutritech/PantryMatcherSection";
+import { SmartSubstitutionsEmbedded } from "@/components/nutritech/SmartSubstitutionsEmbedded";
 
 interface MealPlannerClientProps {
   profile: NutritionProfileDTO;
@@ -58,14 +65,60 @@ export function MealPlannerClient({
   const [draftDays, setDraftDays] = useState<GeneratedMealDay[]>(initialDraft.days);
 
   const [savedPlans, setSavedPlans] = useState<MealPlanSummaryDTO[]>(initialPlans);
-  const [selectedPantry, setSelectedPantry] = useState<string[]>([
-    "Dal / Lentils",
-    "Rice",
-    "Leafy greens",
-  ]);
   const [saving, setSaving] = useState(false);
+  const [loggingKey, setLoggingKey] = useState<string | null>(null);
+  const [loggedKeys, setLoggedKeys] = useState<Record<string, boolean>>({});
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const handleAddMealToDiary = async (
+    cardKey: string,
+    meal: GeneratedMealItem
+  ) => {
+    if (isPreview) {
+      setError("Log in to add suggested meals straight to your Food Diary.");
+      return;
+    }
+
+    const portion = getLifeStagePortion(
+      meal.mealType,
+      meal.title,
+      profile.lifeStage
+    );
+    const estimatedCalories = Math.round(
+      (meal.estimatedCalories ?? 250) * portion.scaleFactor
+    );
+
+    setLoggingKey(cardKey);
+    setError(null);
+    setMessage(null);
+    try {
+      const response = await fetch("/api/nutritech/diary/quick-log", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mealType: meal.mealType,
+          title: meal.title,
+          servingLabel: portion.servingLabel,
+          calories: estimatedCalories,
+          notes: `Added from Meal Planner (${profile.lifeStage}: ${portion.portionText})`,
+        }),
+      });
+      const json = await response.json();
+      if (!response.ok || !json.success) {
+        setError(json.message ?? "Could not add meal to your Food Diary.");
+        return;
+      }
+      setLoggedKeys((prev) => ({ ...prev, [cardKey]: true }));
+      setMessage(
+        `Added "${meal.title}" (${portion.portionText}) to your Food Diary for ${json.data.date}!`
+      );
+    } catch {
+      setError("Network error while adding meal to your Food Diary.");
+    } finally {
+      setLoggingKey(null);
+    }
+  };
 
   const handleGenerate = (nextOffset = seedOffset + 1, nextType = planType, nextBudget = budgetTier, nextCuisine = cuisine) => {
     setSeedOffset(nextOffset);
@@ -140,8 +193,6 @@ export function MealPlannerClient({
       setError("Network error while deleting meal plan.");
     }
   };
-
-  const pantryIdeas = suggestPantryMeals(selectedPantry);
 
   return (
     <div className="space-y-6">
@@ -303,40 +354,123 @@ export function MealPlannerClient({
                 <h2 className="font-display text-xl font-semibold text-ink">
                   {day.dayLabel}
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                  {day.meals.map((meal) => (
-                    <div
-                      key={`${day.dayLabel}-${meal.mealType}`}
-                      className="rounded-2xl border border-line bg-cream/60 p-4 space-y-1.5"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-sage-dark">
-                          {meal.mealType}
-                        </span>
-                        {meal.estimatedCalories !== null && (
-                          <span className="text-xs font-medium text-ink-soft">
-                            ~{meal.estimatedCalories} kcal est.
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-sm font-semibold text-ink">
-                        {meal.title}
-                      </p>
-                      <p className="text-xs text-ink-muted leading-relaxed">
-                        {meal.description}
-                      </p>
-                      <div className="flex flex-wrap gap-1 pt-1">
-                        {meal.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-full bg-surface border border-line px-2 py-0.5 text-[10px] font-medium text-ink-muted"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {day.meals.map((meal) => {
+                    const cardKey = `${day.dayLabel}-${meal.mealType}-${meal.title}`;
+                    const portion = getLifeStagePortion(
+                      meal.mealType,
+                      meal.title,
+                      profile.lifeStage
+                    );
+                    const adjustedCalories =
+                      meal.estimatedCalories !== null
+                        ? Math.round(meal.estimatedCalories * portion.scaleFactor)
+                        : null;
+                    const imageSrc = getMealImage(meal.title);
+                    const isLogging = loggingKey === cardKey;
+                    const isLogged = Boolean(loggedKeys[cardKey]);
+
+                    return (
+                      <article
+                        key={cardKey}
+                        className="rounded-3xl border border-line bg-cream/60 p-4 flex flex-col justify-between gap-3.5 transition-shadow hover:shadow-card"
+                      >
+                        <div className="flex gap-3.5 items-start">
+                          <div className="relative h-24 w-24 sm:h-28 sm:w-28 rounded-2xl overflow-hidden border border-white shadow-xs shrink-0 bg-[#faf1f6]">
+                            <Image
+                              src={imageSrc}
+                              alt={meal.title}
+                              fill
+                              sizes="112px"
+                              className="object-cover"
+                            />
+                          </div>
+
+                          <div className="min-w-0 flex-1 space-y-1.5">
+                            <div className="flex flex-wrap items-center justify-between gap-1.5">
+                              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-sage-dark">
+                                {meal.mealType}
+                              </span>
+                              {adjustedCalories !== null && (
+                                <span className="text-xs font-medium text-ink-soft">
+                                  ~{adjustedCalories} kcal est.
+                                </span>
+                              )}
+                            </div>
+
+                            <p className="text-sm font-semibold text-ink leading-snug">
+                              {meal.title}
+                            </p>
+
+                            <p className="text-xs text-ink-muted leading-relaxed">
+                              {meal.description}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Life-stage recommended quantity */}
+                        <div className="rounded-2xl border border-sage-border/80 bg-sage-soft/55 px-3.5 py-2 space-y-0.5">
+                          <p className="text-[11px] font-semibold text-sage-dark">
+                            Recommended for {profile.lifeStage}:{" "}
+                            <span className="text-ink">{portion.portionText}</span>
+                          </p>
+                          <p className="text-[10px] text-ink-muted">
+                            {portion.stageNote} · approximate educational estimate
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                          <div className="flex flex-wrap gap-1">
+                            {meal.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="rounded-full bg-surface border border-line px-2 py-0.5 text-[10px] font-medium text-ink-muted"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            {isLogged && (
+                              <Link
+                                href="/nutritech/diary"
+                                className="text-[11px] font-semibold text-sage-dark hover:underline whitespace-nowrap"
+                              >
+                                View Diary →
+                              </Link>
+                            )}
+                            <button
+                              type="button"
+                              disabled={isLogging}
+                              onClick={() =>
+                                void handleAddMealToDiary(cardKey, meal)
+                              }
+                              className={`inline-flex items-center gap-1.5 min-h-[36px] rounded-full px-3.5 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap ${
+                                isLogged
+                                  ? "bg-sage-soft text-sage-dark border border-sage-border"
+                                  : "bg-sage text-white hover:bg-sage-dark"
+                              }`}
+                            >
+                              {isLogged ? (
+                                <>
+                                  <Check className="h-3.5 w-3.5" />
+                                  Added to Diary
+                                </>
+                              ) : isLogging ? (
+                                "Adding..."
+                              ) : (
+                                <>
+                                  <Plus className="h-3.5 w-3.5" />
+                                  Add to Food Diary
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
                 </div>
               </section>
             ))}
@@ -433,96 +567,19 @@ export function MealPlannerClient({
             </span>
           </p>
 
-          <section className="space-y-3">
-            <h2 className="font-display text-2xl font-semibold text-ink flex items-center gap-2">
-              <ArrowLeftRight className="h-5 w-5 text-berry" />
-              Smart ingredient substitutions
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {SMART_SUBSTITUTIONS.map((sub) => (
-                <div
-                  key={sub.ingredient}
-                  className="rounded-3xl border border-line bg-surface p-5 shadow-card space-y-2"
-                >
-                  <p className="font-semibold text-ink">{sub.ingredient}</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {sub.alternatives.map((alt) => (
-                      <span
-                        key={alt}
-                        className="rounded-full bg-sage-soft border border-sage-border px-2.5 py-1 text-xs font-medium text-sage-dark"
-                      >
-                        {alt}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="text-xs text-ink-muted">{sub.note}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+          <SmartSubstitutionsEmbedded />
         </div>
       )}
 
       {activeTab === "pantry" && (
-        <section className="rounded-[2rem] border border-line bg-surface p-6 sm:p-8 shadow-card space-y-5">
-          <div className="space-y-1">
-            <h2 className="font-display text-2xl font-semibold text-ink">
-              What&apos;s in your kitchen today?
-            </h2>
-            <p className="text-sm text-ink-muted">
-              Select the staples you already have to get quick meal ideas with
-              less food waste.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {PANTRY_STAPLES.map((staple) => {
-              const active = selectedPantry.includes(staple);
-              return (
-                <button
-                  key={staple}
-                  type="button"
-                  onClick={() =>
-                    setSelectedPantry((prev) =>
-                      prev.includes(staple)
-                        ? prev.filter((item) => item !== staple)
-                        : [...prev, staple]
-                    )
-                  }
-                  className={`min-h-[40px] rounded-full border px-4 text-xs sm:text-sm font-medium cursor-pointer ${
-                    active
-                      ? "bg-berry text-white border-berry"
-                      : "bg-cream text-ink border-line-strong"
-                  }`}
-                >
-                  {staple}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="pt-3 border-t border-line space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-sage-dark">
-              Suggested meal ideas ({pantryIdeas.length})
-            </p>
-            {pantryIdeas.length === 0 ? (
-              <p className="text-sm text-ink-muted">
-                Pick 2 or more ingredients above to see simple meal pairings.
-              </p>
-            ) : (
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {pantryIdeas.map((idea) => (
-                  <li
-                    key={idea}
-                    className="rounded-2xl border border-sage-border bg-sage-soft/45 p-4 text-sm font-medium text-ink"
-                  >
-                    {idea}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </section>
+        <PantryMatcherSection
+          lifeStage={profile.lifeStage}
+          isPreview={isPreview}
+          onStatusMessage={(msg, err) => {
+            setMessage(msg);
+            setError(err);
+          }}
+        />
       )}
     </div>
   );

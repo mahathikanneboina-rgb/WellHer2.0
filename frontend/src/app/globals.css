@@ -20,9 +20,9 @@
   --color-sage-soft: #d1fae5;      /* Soft Mint */
   --color-sage-border: #a7f3d0;    /* Sage Green */
 
-  /* Highlight accents (Rose Mist / Blush Pink) */
-  --color-berry: #347d69;          /* Primary button accent -> Botanical Green */
-  --color-berry-dark: #266151;
+  /* Primary Berry-Rose Pink accent (WellHer brand, Navbar active pill & primary buttons) */
+  --color-berry: #c45c92;          /* Signature Berry-Rose Pink */
+  --color-berry-dark: #a24174;     /* Deep Berry-Rose */
   --color-berry-soft: #fce7f3;     /* Rose Mist */
   --color-berry-border: #f9a8d4;   /* Blush Pink */
 
@@ -71,6 +71,8 @@ body {
     radial-gradient(circle at 18% 64%, rgba(209, 250, 229, 0.55) 0%, transparent 40%),
     radial-gradient(circle at 86% 88%, rgba(255, 214, 194, 0.62) 0%, transparent 42%),
     var(--color-cream);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   color: var(--color-ink);
   font-family: var(--font-sans);
   overflow-x: clip;

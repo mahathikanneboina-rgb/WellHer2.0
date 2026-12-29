@@ -25,8 +25,8 @@ const SLIDES = [
     caption: "Gentle emotional support",
   },
   {
-    src: "/images/module-femtech.jpg",
-    alt: "Blush pink roses, rose-hibiscus herbal tea, and a cream wellness journal",
+    src: "/images/module-femtech-cover.jpg",
+    alt: "FemTech wellness illustration with a serene woman, smartphone app, cycle tracker, reproductive health, hormone insights, and pregnancy care",
     tag: "FemTech · Know Your Body",
     caption: "Reproductive health insights",
   },
@@ -167,33 +167,6 @@ export function HeroCarousel() {
               <Leaf className="h-3.5 w-3.5 text-sage shrink-0" />
               Indian &amp; global foods
             </span>
-          </div>
-        </div>
-
-        {/* Floating pastel 3D wellness card on desktop */}
-        <div
-          aria-hidden="true"
-          className="hidden lg:flex items-center gap-3 absolute right-10 bottom-16 rounded-3xl bg-white/92 backdrop-blur-md border-2 border-white p-2.5 shadow-hover animate-float-delayed"
-        >
-          <div className="relative h-20 w-20 rounded-2xl overflow-hidden bg-[#e8f8f0] shrink-0">
-            <Image
-              src="/images/bloom-hero-bowl.jpg"
-              alt=""
-              fill
-              sizes="80px"
-              className="object-cover scale-[1.03]"
-            />
-          </div>
-          <div className="pr-3 space-y-0.5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#347d69]">
-              Botanical Bloom
-            </p>
-            <p className="font-display text-sm font-bold text-[#56345f]">
-              12 NutriHer tools
-            </p>
-            <p className="text-[11px] text-ink-muted">
-              Calm, guided &amp; colourful
-            </p>
           </div>
         </div>
       </div>

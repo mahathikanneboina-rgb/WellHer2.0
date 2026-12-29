@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import {
+  Baby,
   CheckCircle2,
   HeartHandshake,
   Info,
@@ -10,6 +11,10 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import {
+  MOTHERHOOD_PHASES,
+  type MotherhoodPhaseId,
+} from "@/lib/nutriher/motherhood-journey";
 import type {
   CuisineTag,
   LifeStage,
@@ -54,6 +59,15 @@ export function LifeStageClient({
   const [trimester, setTrimester] = useState<PregnancyTrimester>(
     initialProfile.trimester
   );
+  const [motherhoodPhase, setMotherhoodPhase] = useState<MotherhoodPhaseId>(
+    initialProfile.lifeStage === "Breastfeeding"
+      ? "breastfeeding"
+      : initialProfile.trimester === "second"
+        ? "trimester-2"
+        : initialProfile.trimester === "third"
+          ? "trimester-3"
+          : "trimester-1"
+  );
   const [parentNote, setParentNote] = useState(
     initialProfile.parentGuardianNote
   );
@@ -76,11 +90,26 @@ export function LifeStageClient({
 
   const handleStageSelect = (nextStage: LifeStage) => {
     setLifeStage(nextStage);
-    if (nextStage !== "Pregnancy") {
+    if (nextStage === "Pregnancy") {
+      setMotherhoodPhase(
+        trimester === "second"
+          ? "trimester-2"
+          : trimester === "third"
+            ? "trimester-3"
+            : "trimester-1"
+      );
+    } else if (nextStage === "Breastfeeding") {
+      setTrimester(null);
+      setMotherhoodPhase("breastfeeding");
+    } else {
       setTrimester(null);
     }
     setMessage(null);
   };
+
+  const activeMotherhoodGuide =
+    MOTHERHOOD_PHASES.find((phase) => phase.id === motherhoodPhase) ??
+    MOTHERHOOD_PHASES[0];
 
   const handleSave = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -272,7 +301,16 @@ export function LifeStageClient({
                 <button
                   key={value}
                   type="button"
-                  onClick={() => setTrimester(value)}
+                  onClick={() => {
+                    setTrimester(value);
+                    setMotherhoodPhase(
+                      value === "first"
+                        ? "trimester-1"
+                        : value === "second"
+                          ? "trimester-2"
+                          : "trimester-3"
+                    );
+                  }}
                   className={`min-h-[42px] rounded-full border px-4 text-xs sm:text-sm font-medium cursor-pointer ${
                     trimester === value
                       ? "bg-berry text-white border-berry"
@@ -287,6 +325,110 @@ export function LifeStageClient({
               Always follow personalized prenatal guidance and supplement advice
               from your OB-GYN or midwife.
             </p>
+          </section>
+        )}
+
+        {/* Conditional Motherhood Nutrition Journey (Pregnancy, Postpartum & Breastfeeding) */}
+        {(lifeStage === "Pregnancy" || lifeStage === "Breastfeeding") && (
+          <section className="rounded-[2rem] border border-berry-border bg-gradient-to-br from-berry-soft/65 via-surface to-peach-soft/35 p-6 sm:p-7 shadow-card space-y-5">
+            <div className="space-y-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-surface border border-berry-border px-3 py-1 text-xs font-semibold text-berry-dark">
+                <Baby className="h-3.5 w-3.5" />
+                Motherhood Nutrition Journey
+              </span>
+              <h2 className="font-display text-2xl font-semibold text-ink">
+                Trimester, postpartum &amp; breastfeeding guide
+              </h2>
+              <p className="text-sm text-ink-muted leading-relaxed">
+                Explore gentle educational nourishment ideas across every stage
+                of motherhood right here inside Life-Stage Care.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {MOTHERHOOD_PHASES.map((phase) => (
+                <button
+                  key={phase.id}
+                  type="button"
+                  onClick={() => {
+                    setMotherhoodPhase(phase.id);
+                    if (lifeStage === "Pregnancy") {
+                      if (phase.id === "trimester-1") setTrimester("first");
+                      if (phase.id === "trimester-2") setTrimester("second");
+                      if (phase.id === "trimester-3") setTrimester("third");
+                    }
+                  }}
+                  className={`min-h-[40px] rounded-full border px-4 text-xs sm:text-sm font-semibold cursor-pointer transition-colors ${
+                    motherhoodPhase === phase.id
+                      ? "bg-berry text-white border-berry"
+                      : "bg-surface text-ink-muted border-line-strong hover:text-ink"
+                  }`}
+                >
+                  {phase.title}
+                </button>
+              ))}
+            </div>
+
+            <div className="rounded-3xl border border-line bg-surface/95 p-5 sm:p-6 space-y-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-berry-dark">
+                  {activeMotherhoodGuide.subtitle}
+                </p>
+                <h3 className="font-display text-xl font-semibold text-ink mt-0.5">
+                  {activeMotherhoodGuide.title} nourishment guide
+                </h3>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {activeMotherhoodGuide.focusNutrients.map((n) => (
+                  <span
+                    key={n}
+                    className="rounded-full bg-lavender-soft border border-lavender-border px-3 py-1 text-xs font-semibold text-lavender-dark"
+                  >
+                    {n}
+                  </span>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="rounded-2xl border border-sage-border/80 bg-sage-soft/45 p-4 space-y-2">
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-sage-dark">
+                    Indian Meal Ideas
+                  </p>
+                  <ul className="space-y-1.5 text-sm text-ink">
+                    {activeMotherhoodGuide.indianMeals.map((m) => (
+                      <li key={m}>• {m}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="rounded-2xl border border-sky-border/80 bg-sky-soft/45 p-4 space-y-2">
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-sky">
+                    International Meal Ideas
+                  </p>
+                  <ul className="space-y-1.5 text-sm text-ink">
+                    {activeMotherhoodGuide.internationalMeals.map((m) => (
+                      <li key={m}>• {m}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft">
+                  Comfort &amp; everyday rhythm tips
+                </p>
+                <ul className="space-y-1 text-sm text-ink-muted">
+                  {activeMotherhoodGuide.comfortTips.map((t) => (
+                    <li key={t}>• {t}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="flex items-start gap-2 rounded-2xl border border-peach-border bg-peach-soft/55 p-3.5 text-xs text-ink leading-relaxed">
+                <ShieldCheck className="h-4 w-4 text-peach-dark shrink-0 mt-0.5" />
+                <span>{activeMotherhoodGuide.safetyNote}</span>
+              </p>
+            </div>
           </section>
         )}
 

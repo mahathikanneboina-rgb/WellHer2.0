@@ -37,7 +37,6 @@ interface DashboardViewProps {
 const DASHBOARD_NAV = [
   { label: "Overview", href: "/dashboard", active: true },
   { label: "Profile & Privacy", href: "/complete-profile", active: false },
-  { label: "NutriHer (12 Features)", href: "/nutriher", active: false },
   { label: "NutriTech", href: "/nutritech", active: false },
   { label: "FemTech", href: "/femtech", active: false },
   { label: "Mental Wellbeing", href: "/mentalwellbeing", active: false },
@@ -66,21 +65,21 @@ const MODULE_CARDS = [
   {
     name: "FemTech",
     badge: "Reproductive health",
-    statusLabel: "Independent module · Team 2",
+    statusLabel: "Live module · Team 2",
     description:
       "A dedicated space for women's reproductive and cycle-related health tools—kept cleanly isolated while sharing your WellHer login.",
     href: "/femtech",
-    image: "/images/module-femtech.jpg",
+    image: "/images/module-femtech-cover.jpg",
     imageAlt:
-      "Soft pink roses, hibiscus herbal tea, linen cloth, and a cream wellness journal",
-    tags: ["Shared auth", "Isolated data", "Consistent UI"],
+      "FemTech wellness illustration with a serene woman, smartphone app, cycle tracker, reproductive health, hormone insights, pregnancy care, mental wellness, and wellness badges",
+    tags: ["Cycle calendar", "Symptom journal", "7 languages"],
     icon: HeartPulse,
-    badgeTone: "bg-berry-soft text-berry-dark border-berry-border",
-    statusTone: "text-berry-dark",
-    cardBorder: "border-berry-border/80 hover:border-berry",
-    tagTone: "bg-berry-soft/75 text-berry-dark border-berry-border/70",
+    badgeTone: "bg-blush-soft text-blush-dark border-blush-border",
+    statusTone: "text-blush-dark",
+    cardBorder: "border-blush-border/80 hover:border-blush",
+    tagTone: "bg-blush-soft/75 text-blush-dark border-blush-border/70",
     buttonTone:
-      "bg-berry-soft text-berry-dark border-berry-border hover:bg-berry hover:text-white",
+      "bg-blush-soft text-blush-dark border-blush-border hover:bg-blush hover:text-white",
   },
   {
     name: "Mental Wellbeing",
@@ -164,12 +163,12 @@ export function DashboardView({ user, isPreview = false }: DashboardViewProps) {
     {
       name: "FemTech",
       icon: HeartPulse,
-      iconTone: "bg-berry-soft text-berry-dark border-berry-border",
-      status: "Awaiting module link",
+      iconTone: "bg-blush-soft text-blush-dark border-blush-border",
+      status: "Live",
       message:
-        "Maintained independently by Developer 2. Summaries will appear here once the FemTech module connects its shared contract.",
+        "Merged from Developer 2 — explore cycle calendar, symptom journal, hormone awareness, monthly insights, and 7-language life stages.",
       href: "/femtech",
-      linkLabel: "View space",
+      linkLabel: "Open module",
     },
     {
       name: "Mental Wellbeing",
@@ -249,8 +248,7 @@ export function DashboardView({ user, isPreview = false }: DashboardViewProps) {
                 </h1>
                 <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
                   Welcome to your Botanical Bloom WellHer home. Everything below
-                  comes directly from your real account—or explore all 12
-                  features inside NutriHer!
+                  comes directly from your real account and saved modules.
                 </p>
               </div>
             </div>
@@ -258,10 +256,10 @@ export function DashboardView({ user, isPreview = false }: DashboardViewProps) {
 
           <div className="flex flex-col sm:flex-row flex-wrap gap-3 shrink-0">
             <Link
-              href="/nutriher"
+              href="/nutritech"
               className="inline-flex items-center justify-center gap-2 min-h-[46px] rounded-full bg-[#347d69] hover:bg-[#266151] px-6 py-2.5 text-sm font-semibold text-white shadow-card transition-all duration-200 hover:-translate-y-0.5"
             >
-              Explore NutriHer (12)
+              Explore NutriTech
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
@@ -292,11 +290,10 @@ export function DashboardView({ user, isPreview = false }: DashboardViewProps) {
             key={item.href}
             href={item.href}
             aria-current={item.active ? "page" : undefined}
-            className={`inline-flex items-center min-h-[40px] px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap border transition-colors ${
-              item.active
+            className={`inline-flex items-center min-h-[40px] px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap border transition-colors ${item.active
                 ? "bg-berry text-white border-berry shadow-xs"
                 : "bg-surface text-ink-muted border-line hover:text-ink hover:bg-berry-soft/70 hover:border-berry-border"
-            }`}
+              }`}
           >
             {item.label}
           </Link>
@@ -315,11 +312,10 @@ export function DashboardView({ user, isPreview = false }: DashboardViewProps) {
               <UserCheck className="h-5 w-5" />
             </span>
             <span
-              className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold border ${
-                user.profileCompleted
+              className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold border ${user.profileCompleted
                   ? "bg-sage-soft text-sage-dark border-sage-border"
                   : "bg-peach-soft text-peach-dark border-peach-border"
-              }`}
+                }`}
             >
               {user.profileCompleted ? "Completed" : "In progress"}
             </span>
@@ -354,11 +350,10 @@ export function DashboardView({ user, isPreview = false }: DashboardViewProps) {
         <article className="rounded-3xl border border-line bg-surface p-5 sm:p-6 shadow-card card-lift space-y-3.5">
           <div className="flex items-center justify-between gap-2">
             <span
-              className={`h-10 w-10 rounded-2xl border flex items-center justify-center ${
-                user.emailVerifiedAt
+              className={`h-10 w-10 rounded-2xl border flex items-center justify-center ${user.emailVerifiedAt
                   ? "bg-sage-soft border-sage-border text-sage-dark"
                   : "bg-peach-soft border-peach-border text-peach-dark"
-              }`}
+                }`}
             >
               {user.emailVerifiedAt ? (
                 <MailCheck className="h-5 w-5" />
@@ -435,20 +430,18 @@ export function DashboardView({ user, isPreview = false }: DashboardViewProps) {
           </div>
           <div className="flex flex-wrap gap-1.5">
             <span
-              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium border ${
-                user.healthDataConsent
+              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium border ${user.healthDataConsent
                   ? "bg-sage-soft text-sage-dark border-sage-border"
                   : "bg-cream-soft text-ink-muted border-line"
-              }`}
+                }`}
             >
               Health: {user.healthDataConsent ? "On" : "Off"}
             </span>
             <span
-              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium border ${
-                user.aiAssistantConsent
+              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium border ${user.aiAssistantConsent
                   ? "bg-lavender-soft text-lavender-dark border-lavender-border"
                   : "bg-cream-soft text-ink-muted border-line"
-              }`}
+                }`}
             >
               AI: {user.aiAssistantConsent ? "On" : "Off"}
             </span>
@@ -478,11 +471,10 @@ export function DashboardView({ user, isPreview = false }: DashboardViewProps) {
             return (
               <article
                 key={mod.name}
-                className={`group overflow-hidden rounded-[2rem] border bg-surface ${mod.cardBorder} shadow-card card-lift flex flex-col ${
-                  idx === MODULE_CARDS.length - 1
+                className={`group overflow-hidden rounded-[2rem] border bg-surface ${mod.cardBorder} shadow-card card-lift flex flex-col ${idx === MODULE_CARDS.length - 1
                     ? "md:col-span-2 lg:col-span-1"
                     : ""
-                }`}
+                  }`}
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-berry-soft/60">
                   <Image

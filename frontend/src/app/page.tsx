@@ -44,19 +44,19 @@ const MODULES = [
     description:
       "A dedicated, independent space for women's reproductive and related health resources—seamlessly connected to your shared WellHer account and privacy controls.",
     href: "/femtech",
-    image: "/images/module-femtech.jpg",
+    image: "/images/module-femtech-cover.jpg",
     imageAlt:
-      "Soft pink garden roses, rose-hibiscus herbal tea, linen cloth, and a cream wellness journal",
+      "FemTech wellness illustration with a serene woman, smartphone app, cycle tracker, reproductive health, hormone insights, pregnancy care, mental wellness, and wellness badges",
     highlights: [
-      "Dedicated independent module space",
-      "Shared WellHer login & user profile",
-      "Consistent soft-blush design system",
-      "Isolated APIs & data ownership",
+      "Cycle calendar & symptom journal",
+      "Hormone awareness & monthly insights",
+      "7-language life stages learning studio",
+      "Shared WellHer login & isolated data",
     ],
-    badgeBg: "bg-berry-soft text-berry-dark border-berry-border",
-    cardBorder: "border-berry-border/80 hover:border-berry",
-    dotColor: "bg-berry",
-    btnBg: "bg-berry-soft text-berry-dark hover:bg-berry hover:text-white border-berry-border",
+    badgeBg: "bg-blush-soft text-blush-dark border-blush-border",
+    cardBorder: "border-blush-border/80 hover:border-blush",
+    dotColor: "bg-blush",
+    btnBg: "bg-blush-soft text-blush-dark hover:bg-blush hover:text-white border-blush-border",
     icon: HeartPulse,
   },
   {
@@ -120,7 +120,7 @@ export default function HomePage() {
       <HeroCarousel />
 
       {/* Why WellHer — Supportive, clear, and trustworthy 4-card section */}
-      <section className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <section className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-12 sm:pb-20">
         <Reveal>
           <div className="max-w-2xl space-y-3 mb-10 sm:mb-12">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-berry-dark">
