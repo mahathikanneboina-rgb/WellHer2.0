@@ -86,9 +86,9 @@ function drawSoftStudioBackdrop(
   h: number
 ) {
   const bg = ctx.createLinearGradient(0, 0, w, h);
-  bg.addColorStop(0, "#FAF7F3");
-  bg.addColorStop(0.5, "#F4EEE7");
-  bg.addColorStop(1, "#E8DACD");
+  bg.addColorStop(0, "#FBF5F4");
+  bg.addColorStop(0.5, "#FAF1F0");
+  bg.addColorStop(1, "#F5E2E5");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
@@ -101,9 +101,9 @@ function drawSoftStudioBackdrop(
     h * 0.5,
     Math.max(w, h) * 0.65
   );
-  spot.addColorStop(0, "rgba(255, 252, 249, 0.78)");
-  spot.addColorStop(0.65, "rgba(255, 252, 249, 0.08)");
-  spot.addColorStop(1, "rgba(73, 54, 47, 0.09)");
+  spot.addColorStop(0, "rgba(255, 253, 254, 0.78)");
+  spot.addColorStop(0.65, "rgba(255, 253, 254, 0.08)");
+  spot.addColorStop(1, "rgba(76,30,68, 0.09)");
   ctx.fillStyle = spot;
   ctx.fillRect(0, 0, w, h);
 }
@@ -130,9 +130,9 @@ function drawOvaryCrossSection(
     cy + ry * 0.92,
     rx * 1.1
   );
-  shadowGrad.addColorStop(0, "rgba(73, 54, 47, 0.20)");
-  shadowGrad.addColorStop(0.6, "rgba(73, 54, 47, 0.06)");
-  shadowGrad.addColorStop(1, "rgba(73, 54, 47, 0)");
+  shadowGrad.addColorStop(0, "rgba(76,30,68, 0.20)");
+  shadowGrad.addColorStop(0.6, "rgba(76,30,68, 0.06)");
+  shadowGrad.addColorStop(1, "rgba(76,30,68, 0)");
   ctx.fillStyle = shadowGrad;
   ctx.beginPath();
   ctx.ellipse(cx + rx * 0.04, cy + ry * 0.92, rx * 0.96, ry * 0.22, 0, 0, Math.PI * 2);
@@ -149,11 +149,11 @@ function drawOvaryCrossSection(
     tubeEntryX + rx * 0.52,
     tubeEntryY + ry * 0.22
   );
-  tubeGrad.addColorStop(0, "#EBD2BF");
-  tubeGrad.addColorStop(0.55, "#C89B96");
-  tubeGrad.addColorStop(1, "#AD7561");
+  tubeGrad.addColorStop(0, "#F7DFE3");
+  tubeGrad.addColorStop(0.55, "#C996BC");
+  tubeGrad.addColorStop(1, "#8A4A7B");
   ctx.fillStyle = tubeGrad;
-  ctx.strokeStyle = "rgba(73, 54, 47, 0.35)";
+  ctx.strokeStyle = "rgba(76,30,68, 0.35)";
   ctx.lineWidth = Math.max(1, rx * 0.015);
   ctx.beginPath();
   ctx.moveTo(tubeEntryX + rx * 0.06, tubeEntryY - ry * 0.52);
@@ -186,7 +186,7 @@ function drawOvaryCrossSection(
   ctx.stroke();
 
   // Gentle fimbriae folds
-  ctx.strokeStyle = "rgba(255, 252, 249, 0.55)";
+  ctx.strokeStyle = "rgba(255, 253, 254, 0.55)";
   ctx.lineWidth = Math.max(0.8, rx * 0.013);
   for (let i = 0; i < 4; i++) {
     const offsetY = (i - 1.5) * ry * 0.13;
@@ -205,7 +205,7 @@ function drawOvaryCrossSection(
   // Main volumetric ovary body
   ctx.save();
   if (highlight) {
-    ctx.shadowColor = "rgba(92, 67, 82, 0.32)";
+    ctx.shadowColor = "rgba(92, 49, 86, 0.32)";
     ctx.shadowBlur = rx * 0.24;
   }
 
@@ -220,10 +220,10 @@ function drawOvaryCrossSection(
     cy,
     rx * 1.15
   );
-  outerGrad.addColorStop(0, "#FFF9F4");
-  outerGrad.addColorStop(0.32, "#EFE0D3");
-  outerGrad.addColorStop(0.7, "#D6B7A9");
-  outerGrad.addColorStop(1, "#A87B6C");
+  outerGrad.addColorStop(0, "#FFFDFC");
+  outerGrad.addColorStop(0.32, "#F7E6E7");
+  outerGrad.addColorStop(0.7, "#E3C8DE");
+  outerGrad.addColorStop(1, "#9B5486");
   ctx.fillStyle = outerGrad;
   ctx.fill();
   ctx.restore();
@@ -242,15 +242,15 @@ function drawOvaryCrossSection(
     cy + ry * 0.1,
     rx * 1.05
   );
-  stromaGrad.addColorStop(0, "#F5E2D7");
-  stromaGrad.addColorStop(0.45, "#DFB8AA");
-  stromaGrad.addColorStop(0.82, "#B98679");
-  stromaGrad.addColorStop(1, "#8D5E57");
+  stromaGrad.addColorStop(0, "#F2DCE1");
+  stromaGrad.addColorStop(0.45, "#E8C8E3");
+  stromaGrad.addColorStop(0.82, "#C996BC");
+  stromaGrad.addColorStop(1, "#8A4A7B");
   ctx.fillStyle = stromaGrad;
   ctx.fillRect(cx - rx * 1.2, cy - ry * 1.2, rx * 2.4, ry * 2.4);
 
   // Subtle vascular hilum filaments
-  ctx.strokeStyle = "rgba(92, 67, 82, 0.22)";
+  ctx.strokeStyle = "rgba(92, 49, 86, 0.22)";
   ctx.lineWidth = Math.max(0.9, rx * 0.015);
   for (let i = 0; i < 6; i++) {
     const spread = (i - 2.5) * 0.26;
@@ -288,18 +288,18 @@ function drawOvaryCrossSection(
       fy,
       fr
     );
-    fg.addColorStop(0, "#FFFCF9");
-    fg.addColorStop(0.55, "#EBD2BF");
-    fg.addColorStop(1, "#9E6E64");
+    fg.addColorStop(0, "#FFFDFC");
+    fg.addColorStop(0.55, "#F7DFE3");
+    fg.addColorStop(1, "#8D497C");
     ctx.fillStyle = fg;
     ctx.beginPath();
     ctx.arc(fx, fy, fr, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = "rgba(73, 54, 47, 0.25)";
+    ctx.strokeStyle = "rgba(76,30,68, 0.25)";
     ctx.lineWidth = Math.max(0.7, rx * 0.008);
     ctx.stroke();
 
-    ctx.fillStyle = "rgba(92, 67, 82, 0.45)";
+    ctx.fillStyle = "rgba(92, 49, 86, 0.45)";
     ctx.beginPath();
     ctx.arc(fx, fy, fr * 0.28, 0, Math.PI * 2);
     ctx.fill();
@@ -333,9 +333,9 @@ function drawOvaryCrossSection(
       fy,
       fr * 1.12
     );
-    thecaGrad.addColorStop(0, "rgba(173, 117, 97, 0.15)");
-    thecaGrad.addColorStop(0.78, "rgba(173, 117, 97, 0.58)");
-    thecaGrad.addColorStop(1, "rgba(92, 67, 82, 0.45)");
+    thecaGrad.addColorStop(0, "rgba(138, 74, 123, 0.15)");
+    thecaGrad.addColorStop(0.78, "rgba(138, 74, 123, 0.58)");
+    thecaGrad.addColorStop(1, "rgba(92, 49, 86, 0.45)");
     ctx.fillStyle = thecaGrad;
     ctx.beginPath();
     ctx.arc(fx, fy, fr * 1.09, 0, Math.PI * 2);
@@ -351,9 +351,9 @@ function drawOvaryCrossSection(
       fr
     );
     fluidGrad.addColorStop(0, "#FFFFFF");
-    fluidGrad.addColorStop(0.45, "#F9ECE3");
-    fluidGrad.addColorStop(0.85, "#E2BCAE");
-    fluidGrad.addColorStop(1, "#BA887A");
+    fluidGrad.addColorStop(0.45, "#F7E6E7");
+    fluidGrad.addColorStop(0.85, "#C996BC");
+    fluidGrad.addColorStop(1, "#C996BC");
     ctx.fillStyle = fluidGrad;
     ctx.beginPath();
     ctx.arc(fx, fy, fr * 0.94, 0, Math.PI * 2);
@@ -380,8 +380,8 @@ function drawOvaryCrossSection(
         oocyteY,
         oocyteR * 1.55
       );
-      cumulusGrad.addColorStop(0, "rgba(235, 210, 191, 0.95)");
-      cumulusGrad.addColorStop(1, "rgba(235, 210, 191, 0)");
+      cumulusGrad.addColorStop(0, "rgba(244, 217, 234, 0.95)");
+      cumulusGrad.addColorStop(1, "rgba(244, 217, 234, 0)");
       ctx.fillStyle = cumulusGrad;
       ctx.beginPath();
       ctx.arc(oocyteX, oocyteY, oocyteR * 1.55, 0, Math.PI * 2);
@@ -396,13 +396,13 @@ function drawOvaryCrossSection(
         oocyteR
       );
       eggGrad.addColorStop(0, "#FFFFFF");
-      eggGrad.addColorStop(0.55, "#F2DFC9");
-      eggGrad.addColorStop(1, "#C98D79");
+      eggGrad.addColorStop(0.55, "#F7DFE3");
+      eggGrad.addColorStop(1, "#B87AA4");
       ctx.fillStyle = eggGrad;
       ctx.beginPath();
       ctx.arc(oocyteX, oocyteY, oocyteR, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = "rgba(92, 67, 82, 0.5)";
+      ctx.strokeStyle = "rgba(92, 49, 86, 0.5)";
       ctx.lineWidth = Math.max(0.8, rx * 0.01);
       ctx.stroke();
     }
@@ -420,7 +420,7 @@ function drawOvaryCrossSection(
     ctx.save();
     ctx.globalAlpha = clamp(luteumBuild, 0, 1);
 
-    // Scalloped golden-apricot endocrine fold shape
+    // Scalloped rose-plum endocrine fold shape
     ctx.beginPath();
     const lobes = 11;
     for (let i = 0; i <= 72; i++) {
@@ -442,29 +442,29 @@ function drawOvaryCrossSection(
       clR * 1.15
     );
     if (luteumRegress < 0.7) {
-      clGrad.addColorStop(0, "#F9E2C4");
-      clGrad.addColorStop(0.45, "#E0B280");
-      clGrad.addColorStop(0.82, "#B97D56");
-      clGrad.addColorStop(1, "#7F4D3F");
+      clGrad.addColorStop(0, "#F7E6E7");
+      clGrad.addColorStop(0.45, "#C996BC");
+      clGrad.addColorStop(0.82, "#8D497C");
+      clGrad.addColorStop(1, "#6B2D5C");
     } else {
-      clGrad.addColorStop(0, "#F5EFEA");
-      clGrad.addColorStop(0.55, "#DDD1C8");
-      clGrad.addColorStop(1, "#B09D92");
+      clGrad.addColorStop(0, "#F8ECED");
+      clGrad.addColorStop(0.55, "#ECD2E6");
+      clGrad.addColorStop(1, "#B882A8");
     }
     ctx.fillStyle = clGrad;
     ctx.fill();
-    ctx.strokeStyle = "rgba(73, 54, 47, 0.32)";
+    ctx.strokeStyle = "rgba(76,30,68, 0.32)";
     ctx.lineWidth = Math.max(1, rx * 0.012);
     ctx.stroke();
 
     // Central fibrin core
-    ctx.fillStyle = luteumRegress < 0.65 ? "rgba(173, 117, 97, 0.55)" : "rgba(255, 252, 249, 0.72)";
+    ctx.fillStyle = luteumRegress < 0.65 ? "rgba(138, 74, 123, 0.55)" : "rgba(255, 253, 254, 0.72)";
     ctx.beginPath();
     ctx.arc(clX, clY, clR * 0.34, 0, Math.PI * 2);
     ctx.fill();
 
     // Radial luteal micro-capillaries
-    ctx.strokeStyle = "rgba(92, 67, 82, 0.28)";
+    ctx.strokeStyle = "rgba(92, 49, 86, 0.28)";
     ctx.lineWidth = Math.max(0.7, rx * 0.008);
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * Math.PI * 2 + 0.25;
@@ -483,11 +483,11 @@ function drawOvaryCrossSection(
   ctx.save();
   ctx.beginPath();
   ctx.ellipse(cx, cy, rx, ry, -0.06, 0, Math.PI * 2);
-  ctx.strokeStyle = highlight ? "#5C4352" : "rgba(73, 54, 47, 0.38)";
+  ctx.strokeStyle = highlight ? "#5C3156" : "rgba(76,30,68, 0.38)";
   ctx.lineWidth = highlight ? Math.max(2, rx * 0.024) : Math.max(1.2, rx * 0.015);
   ctx.stroke();
 
-  ctx.strokeStyle = "rgba(255, 252, 249, 0.6)";
+  ctx.strokeStyle = "rgba(255, 253, 254, 0.6)";
   ctx.lineWidth = Math.max(1.4, rx * 0.02);
   ctx.beginPath();
   ctx.ellipse(cx, cy, rx * 0.96, ry * 0.93, -0.06, -2.6, -1.05);
@@ -511,9 +511,9 @@ function drawOvaryCrossSection(
       cy - ry * 0.13,
       rx * 0.34
     );
-    puff.addColorStop(0, `rgba(255, 252, 249, ${0.72 * burstFade})`);
-    puff.addColorStop(0.5, `rgba(235, 210, 191, ${0.38 * burstFade})`);
-    puff.addColorStop(1, "rgba(235, 210, 191, 0)");
+    puff.addColorStop(0, `rgba(255, 253, 254, ${0.72 * burstFade})`);
+    puff.addColorStop(0.5, `rgba(244, 217, 234, ${0.38 * burstFade})`);
+    puff.addColorStop(1, "rgba(244, 217, 234, 0)");
     ctx.fillStyle = puff;
     ctx.beginPath();
     ctx.arc(cx + rx * 0.95, cy - ry * 0.13, rx * 0.34, 0, Math.PI * 2);
@@ -522,9 +522,9 @@ function drawOvaryCrossSection(
     // Released oocyte with halo
     const eggR = rx * 0.1;
     const halo = ctx.createRadialGradient(releaseX, releaseY, eggR * 0.6, releaseX, releaseY, eggR * 2.1);
-    halo.addColorStop(0, `rgba(255, 252, 249, ${0.95 * (1 - t * 0.35)})`);
-    halo.addColorStop(0.6, `rgba(200, 155, 150, ${0.42 * (1 - t * 0.45)})`);
-    halo.addColorStop(1, "rgba(200, 155, 150, 0)");
+    halo.addColorStop(0, `rgba(255, 253, 254, ${0.95 * (1 - t * 0.35)})`);
+    halo.addColorStop(0.6, `rgba(201, 150, 188, ${0.42 * (1 - t * 0.45)})`);
+    halo.addColorStop(1, "rgba(201, 150, 188, 0)");
     ctx.fillStyle = halo;
     ctx.beginPath();
     ctx.arc(releaseX, releaseY, eggR * 2.1, 0, Math.PI * 2);
@@ -539,14 +539,14 @@ function drawOvaryCrossSection(
       eggR
     );
     eggGrad.addColorStop(0, "#FFFFFF");
-    eggGrad.addColorStop(0.55, "#F2DFC9");
-    eggGrad.addColorStop(1, "#B87A65");
+    eggGrad.addColorStop(0.55, "#F7DFE3");
+    eggGrad.addColorStop(1, "#8D497C");
     ctx.globalAlpha = 1 - smoothstep(0.6, 0.66, p);
     ctx.fillStyle = eggGrad;
     ctx.beginPath();
     ctx.arc(releaseX, releaseY, eggR, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = "rgba(73, 54, 47, 0.45)";
+    ctx.strokeStyle = "rgba(76,30,68, 0.45)";
     ctx.lineWidth = Math.max(0.9, rx * 0.01);
     ctx.stroke();
     ctx.restore();
@@ -556,7 +556,7 @@ function drawOvaryCrossSection(
     ctx.save();
     ctx.font = `600 ${Math.max(9.5, Math.round(rx * 0.125))}px system-ui, -apple-system, sans-serif`;
     ctx.textAlign = "center";
-    ctx.fillStyle = "#49362F";
+    ctx.fillStyle = "#4C1E44";
     const statusText =
       p < 0.18
         ? "Resting follicles"
@@ -589,19 +589,19 @@ function drawEndometrialCrossSection(
   drawRoundedRect(ctx, x, y, w, h, Math.min(18, w * 0.07));
   ctx.save();
   if (highlight) {
-    ctx.shadowColor = "rgba(92, 67, 82, 0.25)";
+    ctx.shadowColor = "rgba(92, 49, 86, 0.25)";
     ctx.shadowBlur = 18;
   }
-  ctx.fillStyle = "#FBF7F3";
+  ctx.fillStyle = "#FBF5F4";
   ctx.fill();
   ctx.restore();
   ctx.clip();
 
   // Soft uterine cavity atmospheric top space
   const cavityGrad = ctx.createLinearGradient(x, y, x, y + h);
-  cavityGrad.addColorStop(0, "#FAF4EF");
-  cavityGrad.addColorStop(0.6, "#F3E8DE");
-  cavityGrad.addColorStop(1, "#E4CEC0");
+  cavityGrad.addColorStop(0, "#FBF5F4");
+  cavityGrad.addColorStop(0.6, "#F7E6E7");
+  cavityGrad.addColorStop(1, "#ECD2E6");
   ctx.fillStyle = cavityGrad;
   ctx.fillRect(x, y, w, h);
 
@@ -616,9 +616,9 @@ function drawEndometrialCrossSection(
 
   // Functionalis layer (dynamic endometrial lining)
   const funcGrad = ctx.createLinearGradient(x, funcTopY, x, basalisY);
-  funcGrad.addColorStop(0, p < 0.18 ? "#BD7B70" : "#D69E92");
-  funcGrad.addColorStop(0.55, "#C5897D");
-  funcGrad.addColorStop(1, "#A86C61");
+  funcGrad.addColorStop(0, p < 0.18 ? "#B87AA4" : "#C996BC");
+  funcGrad.addColorStop(0.55, "#B87AA4");
+  funcGrad.addColorStop(1, "#8A4A7B");
   ctx.fillStyle = funcGrad;
 
   ctx.beginPath();
@@ -636,7 +636,7 @@ function drawEndometrialCrossSection(
   ctx.fill();
 
   // Top mucosal specular rim
-  ctx.strokeStyle = p < 0.18 ? "rgba(116, 62, 58, 0.5)" : "rgba(255, 245, 238, 0.65)";
+  ctx.strokeStyle = p < 0.18 ? "rgba(107, 45, 92, 0.5)" : "rgba(250, 242, 249, 0.65)";
   ctx.lineWidth = 2;
   ctx.beginPath();
   for (let i = 0; i <= 40; i++) {
@@ -651,7 +651,7 @@ function drawEndometrialCrossSection(
   // Endometrial tubular glands (elongate and coil during secretory luteal phase)
   const glandCount = 5;
   const coiling = smoothstep(0.46, 0.8, p);
-  ctx.strokeStyle = "rgba(255, 244, 236, 0.68)";
+  ctx.strokeStyle = "rgba(250, 242, 249, 0.68)";
   ctx.lineWidth = Math.max(2, w * 0.015);
   ctx.lineCap = "round";
   for (let i = 0; i < glandCount; i++) {
@@ -669,8 +669,8 @@ function drawEndometrialCrossSection(
     ctx.stroke();
   }
 
-  // Spiral arteries (warm plum-terracotta vascular supply growing upward)
-  ctx.strokeStyle = "rgba(92, 67, 82, 0.45)";
+  // Spiral arteries (rose-plum vascular supply growing upward)
+  ctx.strokeStyle = "rgba(92, 49, 86, 0.45)";
   ctx.lineWidth = Math.max(1.2, w * 0.008);
   for (let i = 0; i < glandCount - 1; i++) {
     const ax = x + ((i + 1) / glandCount) * w;
@@ -695,7 +695,7 @@ function drawEndometrialCrossSection(
       const drift = ((p * 8.5 + i * 0.17) % 1);
       const py = funcTopY - 4 - drift * h * 0.28;
       const r = 2 + (i % 3) * 1.4;
-      ctx.fillStyle = `rgba(148, 72, 68, ${(0.58 - drift * 0.42) * shedFade})`;
+      ctx.fillStyle = `rgba(138, 74, 123, ${(0.58 - drift * 0.42) * shedFade})`;
       ctx.beginPath();
       ctx.arc(px, py, r, 0, Math.PI * 2);
       ctx.fill();
@@ -704,20 +704,20 @@ function drawEndometrialCrossSection(
 
   // Basalis layer (permanent anchor layer)
   const basalisGrad = ctx.createLinearGradient(x, basalisY, x, myoY);
-  basalisGrad.addColorStop(0, "#9E665C");
-  basalisGrad.addColorStop(1, "#7F4F48");
+  basalisGrad.addColorStop(0, "#8A4A7B");
+  basalisGrad.addColorStop(1, "#6B2D5C");
   ctx.fillStyle = basalisGrad;
   ctx.fillRect(x, basalisY, w, basalisH + 2);
 
   // Myometrium (smooth muscle wall)
   const myoGrad = ctx.createLinearGradient(x, myoY, x, y + h);
-  myoGrad.addColorStop(0, "#6E4742");
-  myoGrad.addColorStop(1, "#49362F");
+  myoGrad.addColorStop(0, "#5C3156");
+  myoGrad.addColorStop(1, "#4C1E44");
   ctx.fillStyle = myoGrad;
   ctx.fillRect(x, myoY, w, myoH + 2);
 
   // Subtle muscle fiber striation lines
-  ctx.strokeStyle = "rgba(235, 210, 191, 0.14)";
+  ctx.strokeStyle = "rgba(244, 217, 234, 0.14)";
   ctx.lineWidth = 1.2;
   for (let i = 1; i <= 3; i++) {
     const fy = myoY + (i / 4) * myoH;
@@ -729,7 +729,7 @@ function drawEndometrialCrossSection(
 
   if (showLabels) {
     ctx.font = `600 ${Math.max(9.5, Math.round(w * 0.042))}px system-ui, -apple-system, sans-serif`;
-    ctx.fillStyle = "#49362F";
+    ctx.fillStyle = "#4C1E44";
     ctx.textAlign = "left";
     const stageTxt =
       p < 0.18
@@ -741,7 +741,7 @@ function drawEndometrialCrossSection(
             : "Late-luteal thinning";
     ctx.fillText(stageTxt, x + 12, y + 18);
 
-    ctx.fillStyle = "rgba(255, 252, 249, 0.85)";
+    ctx.fillStyle = "rgba(255, 253, 254, 0.85)";
     ctx.font = `500 ${Math.max(8.5, Math.round(w * 0.036))}px system-ui, -apple-system, sans-serif`;
     ctx.fillText("Basalis", x + 10, basalisY + basalisH * 0.68);
     ctx.fillText("Myometrium", x + 10, myoY + myoH * 0.62);
@@ -752,7 +752,7 @@ function drawEndometrialCrossSection(
   // Crisp frame outline
   ctx.save();
   drawRoundedRect(ctx, x, y, w, h, Math.min(18, w * 0.07));
-  ctx.strokeStyle = highlight ? "#5C4352" : "#E5D9CF";
+  ctx.strokeStyle = highlight ? "#5C3156" : "#E7D3E6";
   ctx.lineWidth = highlight ? 2 : 1.3;
   ctx.stroke();
   ctx.restore();
@@ -882,7 +882,7 @@ export function AnatomyMotionStage({
       ref={canvasRef}
       role="img"
       aria-label={ariaLabel}
-      className={`block w-full rounded-2xl border border-[#E5D9CF] bg-[#F4EEE7] ${
+      className={`block w-full rounded-2xl border border-[#E7D3E6] bg-[#FAF1F0] ${
         compact ? "h-[168px]" : "h-[245px] sm:h-[268px]"
       }`}
     />

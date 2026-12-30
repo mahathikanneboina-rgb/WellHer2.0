@@ -125,31 +125,31 @@ const sharedVisuals: Record<
 > = {
   childhood: {
     number: "01",
-    image: "/femtech/life-stages/childhood.jpg",
+    image: "/femtech/life-stages-illustrated/stage-childhood.svg",
   },
   puberty: {
     number: "02",
-    image: "/femtech/life-stages/puberty.jpg",
+    image: "/femtech/life-stages-illustrated/stage-adolescence.jpg",
   },
   "young-adulthood": {
     number: "03",
-    image: "/femtech/life-stages/young-adulthood.jpg",
+    image: "/femtech/life-stages-illustrated/stage-adulthood.jpg",
   },
   "reproductive-years": {
     number: "04",
-    image: "/femtech/life-stages/reproductive-years.jpg",
+    image: "/femtech/life-stages-illustrated/stage-adulthood.jpg",
   },
   pregnancy: {
     number: "05",
-    image: "/femtech/life-stages/pregnancy.jpg",
+    image: "/femtech/life-stages-illustrated/stage-pregnancy-v2.jpg",
   },
   postpartum: {
     number: "06",
-    image: "/femtech/life-stages/postpartum.jpg",
+    image: "/femtech/life-stages-illustrated/stage-postpartum-v2.jpg",
   },
   menopause: {
     number: "07",
-    image: "/femtech/life-stages/menopause.jpg",
+    image: "/femtech/life-stages-illustrated/stage-menopause.jpg",
   },
 };
 

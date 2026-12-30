@@ -33,6 +33,7 @@ import {
   Stethoscope,
   Trash2,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import type { ApiResponse } from "@/types/api";
 import {
   EXPLORE_LANGUAGE_CODES,
@@ -64,6 +65,7 @@ import {
 } from "./explore/narration";
 import { NarrationBar } from "./explore/NarrationBar";
 import { KnowledgeChallenge } from "./explore/KnowledgeChallenge";
+import { AnimatedLearningStudio } from "./explore/AnimatedLearningStudio";
 
 const LANGUAGE_CHANGE_EVENT = "cyclher-explore-language-change";
 const MOUNT_SUBSCRIBE = () => () => {};
@@ -173,7 +175,7 @@ function PhaseDetailAnatomyPanel({
         <div
           role="group"
           aria-label="Anatomy visual mode"
-          className="inline-flex rounded-full border border-[#E5D9CF] bg-[#F7F4F0] p-1"
+          className="inline-flex rounded-full border border-[#E7D3E6] bg-[#FAF4F2] p-1"
         >
           <button
             type="button"
@@ -181,8 +183,8 @@ function PhaseDetailAnatomyPanel({
             onClick={() => setViewMode("animated")}
             className={`cursor-pointer rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
               viewMode === "animated"
-                ? "bg-[#5C4352] text-[#FFFCF9]"
-                : "text-[#89776D] hover:text-[#49362F]"
+                ? "bg-[#5C3156] text-[#FFFDFE]"
+                : "text-[#6B5368] hover:text-[#4C1E44]"
             }`}
           >
             Ovarian &amp; Lining Motion
@@ -193,8 +195,8 @@ function PhaseDetailAnatomyPanel({
             onClick={() => setViewMode("cellular")}
             className={`cursor-pointer rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
               viewMode === "cellular"
-                ? "bg-[#5C4352] text-[#FFFCF9]"
-                : "text-[#89776D] hover:text-[#49362F]"
+                ? "bg-[#5C3156] text-[#FFFDFE]"
+                : "text-[#6B5368] hover:text-[#4C1E44]"
             }`}
           >
             Cellular Lining View
@@ -206,7 +208,7 @@ function PhaseDetailAnatomyPanel({
             type="button"
             disabled={reducedMotion}
             onClick={() => setIsPlaying((prev) => !prev)}
-            className="cursor-pointer rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-3 py-1 text-[11px] font-semibold text-[#49362F] transition-colors hover:bg-[#EEE7DF] disabled:cursor-not-allowed disabled:opacity-55"
+            className="cursor-pointer rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-3 py-1 text-[11px] font-semibold text-[#4C1E44] transition-colors hover:bg-[#F7E6E7] disabled:cursor-not-allowed disabled:opacity-55"
           >
             {reducedMotion
               ? "Static (Reduced Motion)"
@@ -224,25 +226,25 @@ function PhaseDetailAnatomyPanel({
           ariaLabel={`${phaseName} animated ovarian and endometrial lining cross-section`}
         />
       ) : (
-        <div className="space-y-2 rounded-2xl border border-[#E5D9CF] bg-[#F7F4F0] p-2.5">
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#E5D9CF] bg-[#FFFCF9]">
+        <div className="space-y-2 rounded-2xl border border-[#E7D3E6] bg-[#FAF4F2] p-2.5">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#E7D3E6] bg-[#FFFDFC]">
             <Image
               src="/femtech/medical/endometrium-cycle-ong2026.jpg"
               alt="Peer-reviewed cellular illustration showing proliferative, secretory, and menstrual phases of the uterine endometrial lining"
               fill
               unoptimized
               sizes="(max-width: 1024px) 100vw, 480px"
-              className="object-contain bg-[#FFFCF9] p-1 [filter:sepia(0.14)_saturate(0.84)]"
+              className="object-contain bg-[#FFFDFC] p-1 [filter:saturate(0.9)]"
             />
           </div>
-          <p className="px-1 text-[10.5px] leading-relaxed text-[#89776D]">
+          <p className="px-1 text-[10.5px] leading-relaxed text-[#6B5368]">
             Peer-reviewed endometrial lining cross-section (Proliferative,
             Secretory, Menstrual). Credit:{" "}
             <a
               href="https://commons.wikimedia.org/wiki/File:Uterus_across_menstrual_cycle_stages_illustration_-_Ong_et_al_2026_-_Figure_6.jpg"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#5C4352] underline decoration-[#C89B96] underline-offset-2"
+              className="font-semibold text-[#5C3156] underline decoration-[#C996BC] underline-offset-2"
             >
               Ong et al., 2026 / L. S. E. Kim (CC BY 4.0)
             </a>
@@ -253,7 +255,14 @@ function PhaseDetailAnatomyPanel({
   );
 }
 
-export function HormoneAwarenessWorkspace() {
+interface HormoneAwarenessWorkspaceProps {
+  mode?: "explorer" | "myths";
+}
+
+export function HormoneAwarenessWorkspace({
+  mode = "explorer",
+}: HormoneAwarenessWorkspaceProps) {
+  const router = useRouter();
   const isClient = useSyncExternalStore(
     MOUNT_SUBSCRIBE,
     () => true,
@@ -267,6 +276,11 @@ export function HormoneAwarenessWorkspace() {
   );
 
   const locale = EXPLORE_LOCALES[selectedLanguage];
+  const initialMythId =
+    typeof window === "undefined" ? "" : window.location.hash.slice(1);
+  const initialMythIndex = locale.myths.findIndex(
+    (myth) => myth.id === initialMythId
+  );
 
   const [activePhaseId, setActivePhaseId] =
     useState<ExplorePhaseTopicId>("phase:menstrual");
@@ -274,16 +288,23 @@ export function HormoneAwarenessWorkspace() {
     useState<ExploreHormoneTopicId>("hormone:estrogen");
   const [revealedMyths, setRevealedMyths] = useState<
     Record<ExploreMythTopicId, boolean>
-  >({
-    "myth:irregular-cycles": false,
-    "myth:day-14-ovulation": false,
-    "myth:severe-pain-normal": false,
-    "myth:static-hormones": false,
-    "myth:period-pregnancy": false,
-    "myth:app-measures-hormones": false,
+  >(() => {
+    const initial: Record<ExploreMythTopicId, boolean> = {
+      "myth:irregular-cycles": false,
+      "myth:day-14-ovulation": false,
+      "myth:severe-pain-normal": false,
+      "myth:static-hormones": false,
+      "myth:period-pregnancy": false,
+      "myth:app-measures-hormones": false,
+    };
+    const initialMyth = locale.myths[initialMythIndex];
+    if (initialMyth) initial[initialMyth.id] = true;
+    return initial;
   });
   const [factIndex, setFactIndex] = useState(0);
-  const [mythIndex, setMythIndex] = useState(0);
+  const [mythIndex, setMythIndex] = useState(
+    initialMythIndex >= 0 ? initialMythIndex : 0
+  );
   const [expandedHormoneId, setExpandedHormoneId] =
     useState<ExploreHormoneTopicId | null>("hormone:estrogen");
 
@@ -294,6 +315,15 @@ export function HormoneAwarenessWorkspace() {
     syncLanguageSilently(toNarrationLanguage(selectedLanguage));
     stopNarration();
   }, [selectedLanguage, syncLanguageSilently, stopNarration]);
+
+  useEffect(() => {
+    if (
+      mode === "explorer" &&
+      window.location.hash === "#explore-myths"
+    ) {
+      router.replace("/femtech/myths", { scroll: false });
+    }
+  }, [mode, router]);
 
   const [progress, setProgress] = useState<ExploreLearningProgress>({
     preferredLanguage: "en",
@@ -484,10 +514,14 @@ export function HormoneAwarenessWorkspace() {
       targetSectionId = "explore-hormones";
     } else if (topicId.startsWith("myth:")) {
       const mythId = topicId as ExploreMythTopicId;
-      const idx = locale.myths.findIndex((item) => item.id === mythId);
-      if (idx >= 0) setMythIndex(idx);
-      setRevealedMyths((prev) => ({ ...prev, [mythId]: true }));
-      targetSectionId = "explore-myths";
+      const mythIndex = locale.myths.findIndex((myth) => myth.id === mythId);
+      if (mythIndex >= 0) setMythIndex(mythIndex);
+      setRevealedMyths((previous) => ({
+        ...previous,
+        [mythId]: true,
+      }));
+      router.push(`/femtech/myths#${mythId}`, { scroll: false });
+      return;
     } else if (topicId.startsWith("fact:")) {
       const idx = locale.facts.findIndex((item) => item.id === topicId);
       if (idx >= 0) {
@@ -577,13 +611,13 @@ export function HormoneAwarenessWorkspace() {
   if (!isClient) {
     return (
       <div className="space-y-6 pb-8">
-        <div className="h-10 w-44 rounded-full bg-[#E9D9CC] animate-pulse" />
-        <div className="h-28 w-2/3 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
+        <div className="h-10 w-44 rounded-full bg-[#F6E4E6] animate-pulse" />
+        <div className="h-28 w-2/3 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse" />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="h-40 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
-          <div className="h-40 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
-          <div className="h-40 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
-          <div className="h-40 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
+          <div className="h-40 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse" />
+          <div className="h-40 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse" />
+          <div className="h-40 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse" />
+          <div className="h-40 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse" />
         </div>
       </div>
     );
@@ -612,66 +646,85 @@ export function HormoneAwarenessWorkspace() {
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href="/femtech"
-            className="inline-flex items-center gap-2 rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-4 py-2 text-xs font-semibold tracking-wide text-[#49362F] shadow-xs transition-colors hover:bg-[#EEE7DF]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-4 py-2 text-xs font-semibold tracking-wide text-[#4C1E44] shadow-xs transition-colors hover:bg-[#F7E6E7]"
           >
-            <ArrowLeft className="h-3.5 w-3.5 text-[#AD7561]" />
+            <ArrowLeft className="h-3.5 w-3.5 text-[#8A4A7B]" />
             {locale.nav.backToCyclher}
           </Link>
 
           <Link
             href="/femtech/calendar"
-            className="inline-flex items-center gap-2 rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-4 py-2 text-xs font-semibold tracking-wide text-[#89776D] shadow-xs transition-colors hover:border-[#AD7561]/50 hover:text-[#49362F]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-4 py-2 text-xs font-semibold tracking-wide text-[#6B5368] shadow-xs transition-colors hover:border-[#8A4A7B]/50 hover:text-[#4C1E44]"
           >
             {locale.nav.calendarLink}
           </Link>
 
           <Link
             href="/femtech/symptoms"
-            className="inline-flex items-center gap-2 rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-4 py-2 text-xs font-semibold tracking-wide text-[#89776D] shadow-xs transition-colors hover:border-[#AD7561]/50 hover:text-[#49362F]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-4 py-2 text-xs font-semibold tracking-wide text-[#6B5368] shadow-xs transition-colors hover:border-[#8A4A7B]/50 hover:text-[#4C1E44]"
           >
             {locale.nav.journalLink}
           </Link>
 
           <Link
             href="/femtech/insights"
-            className="inline-flex items-center gap-2 rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-4 py-2 text-xs font-semibold tracking-wide text-[#89776D] shadow-xs transition-colors hover:border-[#AD7561]/50 hover:text-[#49362F]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-4 py-2 text-xs font-semibold tracking-wide text-[#6B5368] shadow-xs transition-colors hover:border-[#8A4A7B]/50 hover:text-[#4C1E44]"
           >
             {locale.nav.insightsLink}
-            <ArrowRight className="h-3.5 w-3.5 text-[#AD7561]" />
+            <ArrowRight className="h-3.5 w-3.5 text-[#8A4A7B]" />
+          </Link>
+
+          <Link
+            href={mode === "myths" ? "/femtech/hormones" : "/femtech/myths"}
+            className="inline-flex items-center gap-2 rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-4 py-2 text-xs font-semibold tracking-wide text-[#6B5368] shadow-xs transition-colors hover:border-[#8A4A7B]/50 hover:text-[#4C1E44]"
+          >
+            {mode === "myths" ? "Cycle & Hormone Explorer" : "Myth vs Fact"}
           </Link>
         </div>
 
-        <div className="relative space-y-6 overflow-hidden rounded-[2rem] border border-[#E5D9CF] bg-[#E9D9CC] p-6 shadow-[0_14px_34px_-18px_rgba(73,54,47,0.16)] sm:p-9">
+        <div className="relative space-y-6 overflow-hidden rounded-[2rem] border border-[#E7D3E6] bg-gradient-to-r from-[#F9ECEA] via-[#F6E6E7] to-[#F2DCE1] p-6 shadow-[0_14px_34px_-18px_rgba(76,30,68,0.16)] sm:p-9">
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-start">
             <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#AD7561] sm:text-sm">
-                {locale.hero.eyebrow}
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A4A7B] sm:text-sm">
+                {mode === "myths"
+                  ? locale.mythSection.eyebrow
+                  : "WELLHER / FEMTECH / CYCLE & HORMONE EXPLORER"}
               </p>
-              <h1 className="font-display text-3xl font-semibold tracking-tight text-[#49362F] sm:text-5xl">
-                {locale.hero.titleStart}{" "}
-                <span className="italic text-[#AD7561]">
-                  {locale.hero.titleHighlight}
-                </span>
+              <h1 className="font-display text-3xl font-semibold tracking-tight text-[#4C1E44] sm:text-5xl">
+                {mode === "myths" ? (
+                  "Myth vs Fact"
+                ) : (
+                  <>
+                    Cycle &amp; Hormone{" "}
+                    <span className="italic text-[#8A4A7B]">Explorer</span>
+                  </>
+                )}
               </h1>
-              <p className="text-sm leading-relaxed text-[#49362F]/85 sm:text-base">
-                {locale.hero.subtitle}
+              <p className="text-sm leading-relaxed text-[#4C1E44]/85 sm:text-base">
+                {mode === "myths"
+                  ? locale.mythSection.subtitle
+                  : locale.hero.subtitle}
               </p>
             </div>
 
-            <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#E5D9CF] bg-[#FFFCF9]/90 px-4 py-2 text-xs font-semibold text-[#49362F]">
-              <BookOpen className="h-3.5 w-3.5 shrink-0 text-[#AD7561]" />
-              <span>{locale.hero.educationalBadge}</span>
+            <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#E7D3E6] bg-[#FFFDFC]/90 px-4 py-2 text-xs font-semibold text-[#4C1E44]">
+              <BookOpen className="h-3.5 w-3.5 shrink-0 text-[#8A4A7B]" />
+              <span>
+                {mode === "myths"
+                  ? "Evidence-informed, non-diagnostic"
+                  : locale.hero.educationalBadge}
+              </span>
             </div>
           </div>
 
           {/* E. Learn in Your Language */}
-          <div className="space-y-3 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9]/95 p-4 sm:p-5">
+          <div className="space-y-3 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC]/95 p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#49362F]">
-                <Globe2 className="h-4 w-4 text-[#AD7561]" />
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#4C1E44]">
+                <Globe2 className="h-4 w-4 text-[#8A4A7B]" />
                 <span>{locale.hero.languageLabel}</span>
               </div>
-              <span className="text-xs text-[#89776D]">
+              <span className="text-xs text-[#6B5368]">
                 {locale.hero.languageSavedHint}
               </span>
             </div>
@@ -692,15 +745,15 @@ export function HormoneAwarenessWorkspace() {
                     onClick={() => handleSelectLanguage(lang.code)}
                     className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${
                       active
-                        ? "border-[#AD7561] bg-[#AD7561] text-[#FFFCF9] shadow-sm"
-                        : "border-[#E5D9CF] bg-[#F7F4F0] text-[#49362F] hover:border-[#AD7561]/50 hover:bg-[#EEE7DF]"
+                        ? "border-[#8A4A7B] bg-[#8A4A7B] text-[#FFFDFE] shadow-sm"
+                        : "border-[#E7D3E6] bg-[#FAF4F2] text-[#4C1E44] hover:border-[#8A4A7B]/50 hover:bg-[#F7E6E7]"
                     }`}
                   >
                     <span>{lang.nativeName}</span>
                     {lang.code !== "en" && (
                       <span
                         className={`text-[10px] font-medium ${
-                          active ? "text-[#FFFCF9]/85" : "text-[#89776D]"
+                          active ? "text-[#FFFDFE]/85" : "text-[#6B5368]"
                         }`}
                       >
                         {lang.englishName}
@@ -714,26 +767,33 @@ export function HormoneAwarenessWorkspace() {
         </div>
       </section>
 
+      {mode === "explorer" && (
+        <>
+      {/* Animated Learning Studio — Live In-Page Sample Scene 1 (Zero External Video) */}
+      <AnimatedLearningStudio
+        defaultLanguage={toNarrationLanguage(selectedLanguage)}
+      />
+
       {/* F. Your Learning Space */}
       <section
         id="explore-learning-space"
-        className="space-y-5 rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] p-6 shadow-[0_10px_28px_-16px_rgba(73,54,47,0.14)] animate-fade-up-delay-1 sm:p-7"
+        className="space-y-5 rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] p-6 shadow-[0_10px_28px_-16px_rgba(76,30,68,0.14)] animate-fade-up-delay-1 sm:p-7"
       >
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E5D9CF] pb-4">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E7D3E6] pb-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#AD7561]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A4A7B]">
               {locale.learningSpace.eyebrow}
             </p>
-            <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#49362F]">
+            <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#4C1E44]">
               {locale.learningSpace.title}
             </h2>
-            <p className="mt-1 text-xs text-[#89776D] sm:text-sm">
+            <p className="mt-1 text-xs text-[#6B5368] sm:text-sm">
               {locale.learningSpace.subtitle}
             </p>
           </div>
           {loadingProgress && (
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#EEE7DF] px-3 py-1 text-xs text-[#49362F]">
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#AD7561]" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#F7E6E7] px-3 py-1 text-xs text-[#4C1E44]">
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#8A4A7B]" />
               {locale.learningSpace.syncLoading}
             </span>
           )}
@@ -742,7 +802,7 @@ export function HormoneAwarenessWorkspace() {
         {progressError && (
           <p
             role="alert"
-            className="rounded-2xl border border-[#AD7561]/40 bg-[#EBD2BF]/65 px-4 py-2.5 text-xs text-[#49362F]"
+            className="rounded-2xl border border-[#8A4A7B]/40 bg-[#F7DFE3]/65 px-4 py-2.5 text-xs text-[#4C1E44]"
           >
             {progressError}
           </p>
@@ -750,26 +810,26 @@ export function HormoneAwarenessWorkspace() {
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Continue Learning */}
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E5D9CF] bg-[#EEE7DF]/70 p-5 lg:col-span-4">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E7D3E6] bg-[#F7E6E7]/70 p-5 lg:col-span-4">
             <div className="space-y-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#AD7561]">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#8A4A7B]">
                 <Compass className="h-3.5 w-3.5" />
                 {locale.learningSpace.continueLabel}
               </span>
               {continueSummary ? (
                 <>
-                  <p className="text-[11px] font-semibold text-[#AD7561]">
+                  <p className="text-[11px] font-semibold text-[#8A4A7B]">
                     {continueSummary.kindLabel}
                   </p>
-                  <h3 className="font-display text-xl font-semibold text-[#49362F]">
+                  <h3 className="font-display text-xl font-semibold text-[#4C1E44]">
                     {continueSummary.title}
                   </h3>
-                  <p className="line-clamp-2 text-xs leading-relaxed text-[#89776D]">
+                  <p className="line-clamp-2 text-xs leading-relaxed text-[#6B5368]">
                     {continueSummary.subtitle}
                   </p>
                 </>
               ) : (
-                <p className="text-xs leading-relaxed text-[#89776D]">
+                <p className="text-xs leading-relaxed text-[#6B5368]">
                   {locale.learningSpace.continueEmpty}
                 </p>
               )}
@@ -778,7 +838,7 @@ export function HormoneAwarenessWorkspace() {
               <button
                 type="button"
                 onClick={() => handleJumpToTopic(continueSummary.id)}
-                className="inline-flex cursor-pointer items-center justify-center gap-1.5 self-start rounded-full bg-[#AD7561] px-4 py-2 text-xs font-semibold text-[#FFFCF9] transition-colors hover:bg-[#49362F]"
+                className="inline-flex cursor-pointer items-center justify-center gap-1.5 self-start rounded-full bg-[#8A4A7B] px-4 py-2 text-xs font-semibold text-[#FFFDFE] transition-colors hover:bg-[#4C1E44]"
               >
                 {locale.learningSpace.continueCta}
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -787,17 +847,17 @@ export function HormoneAwarenessWorkspace() {
           </div>
 
           {/* Recently Explored */}
-          <div className="space-y-3 rounded-2xl border border-[#E5D9CF] bg-[#F7F4F0] p-5 lg:col-span-4">
+          <div className="space-y-3 rounded-2xl border border-[#E7D3E6] bg-[#FAF4F2] p-5 lg:col-span-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#89776D]">
-                <History className="h-3.5 w-3.5 text-[#AD7561]" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6B5368]">
+                <History className="h-3.5 w-3.5 text-[#8A4A7B]" />
                 {locale.learningSpace.recentLabel}
               </span>
               {recentSummaries.length > 0 && (
                 <button
                   type="button"
                   onClick={handleClearRecent}
-                  className="cursor-pointer text-[11px] font-medium text-[#89776D] hover:text-[#49362F]"
+                  className="cursor-pointer text-[11px] font-medium text-[#6B5368] hover:text-[#4C1E44]"
                 >
                   {locale.learningSpace.clearRecent}
                 </button>
@@ -805,7 +865,7 @@ export function HormoneAwarenessWorkspace() {
             </div>
 
             {recentSummaries.length === 0 ? (
-              <p className="text-xs leading-relaxed text-[#89776D]">
+              <p className="text-xs leading-relaxed text-[#6B5368]">
                 {locale.learningSpace.recentEmpty}
               </p>
             ) : (
@@ -815,7 +875,7 @@ export function HormoneAwarenessWorkspace() {
                     key={topic.id}
                     type="button"
                     onClick={() => handleJumpToTopic(topic.id)}
-                    className="cursor-pointer rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-3 py-1.5 text-left text-xs font-medium text-[#49362F] transition-colors hover:border-[#AD7561] hover:bg-[#EEE7DF]"
+                    className="cursor-pointer rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-3 py-1.5 text-left text-xs font-medium text-[#4C1E44] transition-colors hover:border-[#8A4A7B] hover:bg-[#F7E6E7]"
                   >
                     {topic.title}
                   </button>
@@ -825,19 +885,19 @@ export function HormoneAwarenessWorkspace() {
           </div>
 
           {/* Saved Educational Cards */}
-          <div className="space-y-3 rounded-2xl border border-[#E5D9CF] bg-[#E9D9CC]/45 p-5 lg:col-span-4">
+          <div className="space-y-3 rounded-2xl border border-[#E7D3E6] bg-[#F6E4E6]/45 p-5 lg:col-span-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#49362F]">
-                <BookmarkCheck className="h-3.5 w-3.5 text-[#AD7561]" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#4C1E44]">
+                <BookmarkCheck className="h-3.5 w-3.5 text-[#8A4A7B]" />
                 {locale.learningSpace.savedLabel}
               </span>
-              <span className="rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-2.5 py-0.5 text-[11px] font-semibold text-[#49362F]">
+              <span className="rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-2.5 py-0.5 text-[11px] font-semibold text-[#4C1E44]">
                 {savedSummaries.length}
               </span>
             </div>
 
             {savedSummaries.length === 0 ? (
-              <p className="text-xs leading-relaxed text-[#89776D]">
+              <p className="text-xs leading-relaxed text-[#6B5368]">
                 {locale.learningSpace.savedEmpty}
               </p>
             ) : (
@@ -845,17 +905,17 @@ export function HormoneAwarenessWorkspace() {
                 {savedSummaries.map((topic) => (
                   <li
                     key={topic.id}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-[#E5D9CF] bg-[#FFFCF9] px-3 py-2"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-[#E7D3E6] bg-[#FFFDFC] px-3 py-2"
                   >
                     <button
                       type="button"
                       onClick={() => handleJumpToTopic(topic.id)}
                       className="min-w-0 cursor-pointer text-left"
                     >
-                      <span className="block text-[10px] font-semibold text-[#AD7561]">
+                      <span className="block text-[10px] font-semibold text-[#8A4A7B]">
                         {topic.kindLabel}
                       </span>
-                      <span className="block truncate text-xs font-semibold text-[#49362F]">
+                      <span className="block truncate text-xs font-semibold text-[#4C1E44]">
                         {topic.title}
                       </span>
                     </button>
@@ -863,7 +923,7 @@ export function HormoneAwarenessWorkspace() {
                       type="button"
                       onClick={() => handleToggleSaveTopic(topic.id)}
                       aria-label={`${locale.learningSpace.removeSaved} ${topic.title}`}
-                      className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#89776D] transition-colors hover:bg-[#EEE7DF] hover:text-[#49362F]"
+                      className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#6B5368] transition-colors hover:bg-[#F7E6E7] hover:text-[#4C1E44]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -878,13 +938,13 @@ export function HormoneAwarenessWorkspace() {
       {/* A. Explore Your Cycle */}
       <section id="explore-cycle" className="space-y-6 animate-fade-up-delay-1">
         <div className="space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#AD7561]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A4A7B]">
             {locale.cycleSection.eyebrow}
           </p>
-          <h2 className="font-display text-2xl font-semibold text-[#49362F] sm:text-3xl">
+          <h2 className="font-display text-2xl font-semibold text-[#4C1E44] sm:text-3xl">
             {locale.cycleSection.title}
           </h2>
-          <p className="max-w-2xl text-sm text-[#89776D]">
+          <p className="max-w-2xl text-sm text-[#6B5368]">
             {locale.cycleSection.subtitle}
           </p>
         </div>
@@ -898,13 +958,13 @@ export function HormoneAwarenessWorkspace() {
                 type="button"
                 onClick={() => handleSelectPhase(phase.id, true)}
                 aria-pressed={isSelected}
-                className={`group flex cursor-pointer flex-col overflow-hidden rounded-[1.8rem] border text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C4352] ${
+                className={`group flex cursor-pointer flex-col overflow-hidden rounded-[1.8rem] border text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C3156] ${
                   isSelected
-                    ? "border-[#5C4352] bg-[#FFFCF9] shadow-[0_18px_36px_-18px_rgba(73,54,47,0.28)] ring-2 ring-[#C89B96]/55 -translate-y-1"
-                    : "border-[#E5D9CF] bg-[#FFFCF9]/95 hover:-translate-y-1 hover:border-[#AD7561]/60 hover:shadow-[0_14px_28px_-18px_rgba(73,54,47,0.22)]"
+                    ? "border-[#5C3156] bg-[#FFFDFC] shadow-[0_18px_36px_-18px_rgba(76,30,68,0.28)] ring-2 ring-[#C996BC]/55 -translate-y-1"
+                    : "border-[#E7D3E6] bg-[#FFFDFC]/95 hover:-translate-y-1 hover:border-[#8A4A7B]/60 hover:shadow-[0_14px_28px_-18px_rgba(76,30,68,0.22)]"
                 }`}
               >
-                <div className="relative overflow-hidden border-b border-[#E5D9CF] bg-[#F4EEE7] p-2">
+                <div className="relative overflow-hidden border-b border-[#E7D3E6] bg-[#F7ECF4] p-2">
                   <AnatomyMotionStage
                     progress={PHASE_CARD_PROGRESS[phase.id]}
                     mode="ovary"
@@ -915,8 +975,8 @@ export function HormoneAwarenessWorkspace() {
                   <span
                     className={`pointer-events-none absolute left-4 top-4 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold shadow-xs ${
                       isSelected
-                        ? "border-[#5C4352] bg-[#5C4352] text-[#FFFCF9]"
-                        : "border-[#E5D9CF] bg-[#FFFCF9]/95 text-[#49362F]"
+                        ? "border-[#5C3156] bg-[#5C3156] text-[#FFFDFE]"
+                        : "border-[#E7D3E6] bg-[#FFFDFC]/95 text-[#4C1E44]"
                     }`}
                   >
                     {isSelected
@@ -927,20 +987,20 @@ export function HormoneAwarenessWorkspace() {
 
                 <div className="flex flex-1 flex-col justify-between gap-3 p-4 sm:p-5">
                   <div className="space-y-1.5">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#AD7561]">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8A4A7B]">
                       {phase.windowLabel}
                     </p>
-                    <h3 className="font-display text-xl font-semibold text-[#49362F]">
+                    <h3 className="font-display text-xl font-semibold text-[#4C1E44]">
                       {phase.name}
                     </h3>
-                    <p className="text-xs leading-relaxed text-[#89776D]">
+                    <p className="text-xs leading-relaxed text-[#6B5368]">
                       {phase.hookLine}
                     </p>
                   </div>
 
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5C4352]">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5C3156]">
                     {locale.cycleSection.selectPrompt}
-                    <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 text-[#AD7561]" aria-hidden="true" />
+                    <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 text-[#8A4A7B]" aria-hidden="true" />
                   </span>
                 </div>
               </button>
@@ -952,9 +1012,9 @@ export function HormoneAwarenessWorkspace() {
         <article
           id="explore-phase-detail"
           key={`${selectedLanguage}-${activePhase.id}`}
-          className="scroll-mt-24 space-y-6 rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] p-6 shadow-[0_14px_34px_-18px_rgba(73,54,47,0.16)] animate-pop-in sm:p-8"
+          className="scroll-mt-24 space-y-6 rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] p-6 shadow-[0_14px_34px_-18px_rgba(76,30,68,0.16)] animate-pop-in sm:p-8"
         >
-          <div className="grid grid-cols-1 gap-6 border-b border-[#E5D9CF] pb-6 lg:grid-cols-12 lg:items-start">
+          <div className="grid grid-cols-1 gap-6 border-b border-[#E7D3E6] pb-6 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-6">
               <PhaseDetailAnatomyPanel
                 key={activePhase.id}
@@ -969,14 +1029,14 @@ export function HormoneAwarenessWorkspace() {
                   <PhaseIllustration phaseId={activePhase.id} active />
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-[#5C4352] px-3 py-1 text-xs font-semibold text-[#FFFCF9]">
+                      <span className="rounded-full bg-[#5C3156] px-3 py-1 text-xs font-semibold text-[#FFFDFE]">
                         {activePhase.orderLabel}
                       </span>
-                      <span className="rounded-full border border-[#E5D9CF] bg-[#F7F4F0] px-3 py-1 text-xs font-medium text-[#89776D]">
+                      <span className="rounded-full border border-[#E7D3E6] bg-[#FAF4F2] px-3 py-1 text-xs font-medium text-[#6B5368]">
                         {activePhase.windowLabel}
                       </span>
                     </div>
-                    <h3 className="mt-1.5 font-display text-2xl font-semibold text-[#49362F] sm:text-3xl">
+                    <h3 className="mt-1.5 font-display text-2xl font-semibold text-[#4C1E44] sm:text-3xl">
                       {activePhase.name}
                     </h3>
                   </div>
@@ -987,25 +1047,25 @@ export function HormoneAwarenessWorkspace() {
                   onClick={() => handleToggleSaveTopic(activePhase.id)}
                   className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                     progress.savedTopicIds.includes(activePhase.id)
-                      ? "border-[#5C4352]/45 bg-[#EBD2BF]/70 text-[#49362F]"
-                      : "border-[#E5D9CF] bg-[#F7F4F0] text-[#49362F] hover:bg-[#EEE7DF]"
+                      ? "border-[#5C3156]/45 bg-[#F7DFE3]/70 text-[#4C1E44]"
+                      : "border-[#E7D3E6] bg-[#FAF4F2] text-[#4C1E44] hover:bg-[#F7E6E7]"
                   }`}
                 >
                   {progress.savedTopicIds.includes(activePhase.id) ? (
                     <>
-                      <BookmarkCheck className="h-3.5 w-3.5 text-[#5C4352]" />
+                      <BookmarkCheck className="h-3.5 w-3.5 text-[#5C3156]" />
                       {locale.learningSpace.savedButton}
                     </>
                   ) : (
                     <>
-                      <Bookmark className="h-3.5 w-3.5 text-[#AD7561]" />
+                      <Bookmark className="h-3.5 w-3.5 text-[#8A4A7B]" />
                       {locale.learningSpace.saveButton}
                     </>
                   )}
                 </button>
               </div>
 
-              <p className="text-sm leading-relaxed text-[#89776D]">
+              <p className="text-sm leading-relaxed text-[#6B5368]">
                 {activePhase.hookLine}
               </p>
 
@@ -1037,7 +1097,7 @@ export function HormoneAwarenessWorkspace() {
                 locale.phases[3].name,
               ]}
             />
-            <p className="text-[11px] text-[#89776D]">
+            <p className="text-[11px] text-[#6B5368]">
               {locale.cycleSection.waveCaption}
             </p>
           </div>
@@ -1046,14 +1106,14 @@ export function HormoneAwarenessWorkspace() {
             <div
               className={`space-y-2 rounded-2xl border p-5 transition-all duration-300 ${
                 narration.activeSegmentId === "phase-what-happens"
-                  ? "border-[#5C4352] bg-[#EBD2BF]/65 shadow-sm ring-2 ring-[#5C4352]/20"
-                  : "border-[#E5D9CF] bg-[#E9D9CC]/45"
+                  ? "border-[#5C3156] bg-[#F7DFE3]/65 shadow-sm ring-2 ring-[#5C3156]/20"
+                  : "border-[#E7D3E6] bg-[#F6E4E6]/45"
               }`}
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#49362F]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#4C1E44]">
                 {locale.cycleSection.whatHappensHeading}
               </p>
-              <p className="text-sm leading-relaxed text-[#49362F]">
+              <p className="text-sm leading-relaxed text-[#4C1E44]">
                 {activePhase.whatHappens}
               </p>
             </div>
@@ -1061,14 +1121,14 @@ export function HormoneAwarenessWorkspace() {
             <div
               className={`space-y-2 rounded-2xl border p-5 transition-all duration-300 ${
                 narration.activeSegmentId === "phase-hormone-shift"
-                  ? "border-[#5C4352] bg-[#EBD2BF]/65 shadow-sm ring-2 ring-[#5C4352]/20"
-                  : "border-[#E5D9CF] bg-[#F7F4F0]"
+                  ? "border-[#5C3156] bg-[#F7DFE3]/65 shadow-sm ring-2 ring-[#5C3156]/20"
+                  : "border-[#E7D3E6] bg-[#FAF4F2]"
               }`}
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#AD7561]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#8A4A7B]">
                 {locale.cycleSection.hormoneShiftHeading}
               </p>
-              <p className="text-sm leading-relaxed text-[#49362F]">
+              <p className="text-sm leading-relaxed text-[#4C1E44]">
                 {activePhase.hormoneShift}
               </p>
             </div>
@@ -1076,20 +1136,20 @@ export function HormoneAwarenessWorkspace() {
             <div
               className={`space-y-3 rounded-2xl border p-5 transition-all duration-300 ${
                 narration.activeSegmentId === "phase-experiences"
-                  ? "border-[#5C4352] bg-[#EBD2BF]/65 shadow-sm ring-2 ring-[#5C4352]/20"
-                  : "border-[#E5D9CF] bg-[#EEE7DF]/65"
+                  ? "border-[#5C3156] bg-[#F7DFE3]/65 shadow-sm ring-2 ring-[#5C3156]/20"
+                  : "border-[#E7D3E6] bg-[#F7E6E7]/65"
               }`}
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#49362F]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#4C1E44]">
                 {locale.cycleSection.experiencesHeading}
               </p>
               <ul className="space-y-2">
                 {activePhase.experiences.map((exp) => (
                   <li
                     key={exp}
-                    className="flex items-start gap-2.5 text-sm text-[#89776D]"
+                    className="flex items-start gap-2.5 text-sm text-[#6B5368]"
                   >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#AD7561]" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8A4A7B]" />
                     <span>{exp}</span>
                   </li>
                 ))}
@@ -1099,20 +1159,20 @@ export function HormoneAwarenessWorkspace() {
             <div
               className={`space-y-3 rounded-2xl border p-5 transition-all duration-300 ${
                 narration.activeSegmentId === "phase-gentle-care"
-                  ? "border-[#5C4352] bg-[#EBD2BF]/65 shadow-sm ring-2 ring-[#5C4352]/20"
-                  : "border-[#E5D9CF] bg-[#EBD2BF]/40"
+                  ? "border-[#5C3156] bg-[#F7DFE3]/65 shadow-sm ring-2 ring-[#5C3156]/20"
+                  : "border-[#E7D3E6] bg-[#F7DFE3]/40"
               }`}
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#49362F]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#4C1E44]">
                 {locale.cycleSection.gentleCareHeading}
               </p>
               <ul className="space-y-2">
                 {activePhase.gentleCare.map((tip) => (
                   <li
                     key={tip}
-                    className="flex items-start gap-2.5 text-sm text-[#49362F]"
+                    className="flex items-start gap-2.5 text-sm text-[#4C1E44]"
                   >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5C4352]" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5C3156]" />
                     <span>{tip}</span>
                   </li>
                 ))}
@@ -1120,7 +1180,7 @@ export function HormoneAwarenessWorkspace() {
             </div>
           </div>
 
-          <p className="rounded-2xl border border-[#E5D9CF] bg-[#F7F4F0] px-4 py-3 text-xs text-[#89776D] sm:text-sm">
+          <p className="rounded-2xl border border-[#E7D3E6] bg-[#FAF4F2] px-4 py-3 text-xs text-[#6B5368] sm:text-sm">
             {activePhase.educationalNote}
           </p>
         </article>
@@ -1129,13 +1189,13 @@ export function HormoneAwarenessWorkspace() {
       {/* B. Hormone Learning Hub */}
       <section id="explore-hormones" className="space-y-6">
         <div className="space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5C4352]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5C3156]">
             {locale.hormoneSection.eyebrow}
           </p>
-          <h2 className="font-display text-2xl font-semibold text-[#49362F] sm:text-3xl">
+          <h2 className="font-display text-2xl font-semibold text-[#4C1E44] sm:text-3xl">
             {locale.hormoneSection.title}
           </h2>
-          <p className="max-w-2xl text-sm text-[#89776D]">
+          <p className="max-w-2xl text-sm text-[#6B5368]">
             {locale.hormoneSection.subtitle}
           </p>
         </div>
@@ -1178,10 +1238,10 @@ export function HormoneAwarenessWorkspace() {
                 key={hormone.id}
                 className={`space-y-4 rounded-[2rem] border p-6 transition-all duration-300 sm:p-7 ${
                   isNarratingThis
-                    ? "border-[#5C4352] bg-[#EBD2BF]/30 shadow-[0_16px_34px_-16px_rgba(92,67,82,0.28)] ring-2 ring-[#5C4352]/25"
+                    ? "border-[#5C3156] bg-[#F7DFE3]/30 shadow-[0_16px_34px_-16px_rgba(92,67,82,0.28)] ring-2 ring-[#5C3156]/25"
                     : isSelected
-                      ? "border-[#AD7561] bg-[#FFFCF9] shadow-[0_14px_30px_-16px_rgba(73,54,47,0.2)] ring-2 ring-[#C89B96]/35"
-                      : "border-[#E5D9CF] bg-[#FFFCF9] shadow-xs hover:-translate-y-0.5 hover:border-[#AD7561]/50"
+                      ? "border-[#8A4A7B] bg-[#FFFDFC] shadow-[0_14px_30px_-16px_rgba(76,30,68,0.2)] ring-2 ring-[#C996BC]/35"
+                      : "border-[#E7D3E6] bg-[#FFFDFC] shadow-xs hover:-translate-y-0.5 hover:border-[#8A4A7B]/50"
                 }`}
               >
                 <div
@@ -1198,29 +1258,29 @@ export function HormoneAwarenessWorkspace() {
                     }
                   }}
                   aria-expanded={isExpanded}
-                  className="block w-full cursor-pointer space-y-4 rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C4352] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FFFCF9]"
+                  className="block w-full cursor-pointer space-y-4 rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C3156] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FFFDFE]"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="inline-block rounded-full border border-[#C89B96]/55 bg-[#EBD2BF]/60 px-3 py-0.5 text-[11px] font-semibold text-[#5C4352]">
+                      <span className="inline-block rounded-full border border-[#C996BC]/55 bg-[#F7DFE3]/60 px-3 py-0.5 text-[11px] font-semibold text-[#5C3156]">
                         {hormone.roleTag}
                       </span>
-                      <h3 className="mt-2 font-display text-2xl font-semibold text-[#49362F]">
+                      <h3 className="mt-2 font-display text-2xl font-semibold text-[#4C1E44]">
                         {hormone.name}
                       </h3>
-                      <p className="mt-0.5 text-xs text-[#89776D]">
+                      <p className="mt-0.5 text-xs text-[#6B5368]">
                         {locale.hormoneSection.originLabel}:{" "}
-                        <span className="font-medium text-[#49362F]">
+                        <span className="font-medium text-[#4C1E44]">
                           {hormone.origin}
                         </span>
                       </p>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex h-11 min-w-[46px] shrink-0 items-center justify-center rounded-2xl border border-[#E5D9CF] bg-[#EEE7DF] px-3 text-sm font-bold text-[#49362F]">
+                      <span className="inline-flex h-11 min-w-[46px] shrink-0 items-center justify-center rounded-2xl border border-[#E7D3E6] bg-[#F7E6E7] px-3 text-sm font-bold text-[#4C1E44]">
                         {hormone.symbol}
                       </span>
-                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E5D9CF] bg-[#F7F4F0] text-[#5C4352]">
+                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E7D3E6] bg-[#FAF4F2] text-[#5C3156]">
                         {isExpanded ? (
                           <ChevronUp className="h-4 w-4" aria-hidden="true" />
                         ) : (
@@ -1230,21 +1290,21 @@ export function HormoneAwarenessWorkspace() {
                     </div>
                   </div>
 
-                  <p className="text-sm font-semibold text-[#AD7561]">
+                  <p className="text-sm font-semibold text-[#8A4A7B]">
                     {hormone.storyHeadline}
                   </p>
 
-                  <div className="space-y-1.5 rounded-2xl border border-[#E5D9CF] bg-[#F7F4F0] p-3.5">
+                  <div className="space-y-1.5 rounded-2xl border border-[#E7D3E6] bg-[#FAF4F2] p-3.5">
                     <HormoneSparkline hormoneId={hormone.id} />
-                    <p className="text-[11px] font-medium text-[#89776D]">
+                    <p className="text-[11px] font-medium text-[#6B5368]">
                       {locale.hormoneSection.rhythmLabel}: {hormone.rhythmNote}
                     </p>
                   </div>
                 </div>
 
                 {isExpanded && (
-                  <div className="space-y-3 border-t border-[#E5D9CF] pt-4 animate-pop-in">
-                    <p className="text-sm leading-relaxed text-[#49362F]/85">
+                  <div className="space-y-3 border-t border-[#E7D3E6] pt-4 animate-pop-in">
+                    <p className="text-sm leading-relaxed text-[#4C1E44]/85">
                       {hormone.visualStory}
                     </p>
                     <NarrationBar
@@ -1271,18 +1331,18 @@ export function HormoneAwarenessWorkspace() {
                     onClick={() => handleToggleSaveTopic(hormone.id)}
                     className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       isSaved
-                        ? "border-[#5C4352]/45 bg-[#EBD2BF]/70 text-[#49362F]"
-                        : "border-[#E5D9CF] bg-[#F7F4F0] text-[#89776D] hover:border-[#AD7561]/50 hover:text-[#49362F]"
+                        ? "border-[#5C3156]/45 bg-[#F7DFE3]/70 text-[#4C1E44]"
+                        : "border-[#E7D3E6] bg-[#FAF4F2] text-[#6B5368] hover:border-[#8A4A7B]/50 hover:text-[#4C1E44]"
                     }`}
                   >
                     {isSaved ? (
                       <>
-                        <BookmarkCheck className="h-3.5 w-3.5 text-[#5C4352]" />
+                        <BookmarkCheck className="h-3.5 w-3.5 text-[#5C3156]" />
                         {locale.learningSpace.savedButton}
                       </>
                     ) : (
                       <>
-                        <Bookmark className="h-3.5 w-3.5 text-[#AD7561]" />
+                        <Bookmark className="h-3.5 w-3.5 text-[#8A4A7B]" />
                         {locale.learningSpace.saveButton}
                       </>
                     )}
@@ -1294,16 +1354,19 @@ export function HormoneAwarenessWorkspace() {
         </div>
       </section>
 
-      {/* C. Myth vs Fact (Interactive Single-Myth Spotlight) */}
+        </>
+      )}
+
+      {mode === "myths" && (
       <section id="explore-myths" className="space-y-6">
         <div className="space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#AD7561]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A4A7B]">
             {locale.mythSection.eyebrow}
           </p>
-          <h2 className="font-display text-2xl font-semibold text-[#49362F] sm:text-3xl">
+          <h2 className="font-display text-2xl font-semibold text-[#4C1E44] sm:text-3xl">
             {locale.mythSection.title}
           </h2>
-          <p className="max-w-2xl text-sm text-[#89776D]">
+          <p className="max-w-2xl text-sm text-[#6B5368]">
             {locale.mythSection.subtitle}
           </p>
         </div>
@@ -1318,10 +1381,10 @@ export function HormoneAwarenessWorkspace() {
             narration.activeSegmentId === `myth-fact-${card.id}`;
 
           return (
-            <div className="overflow-hidden rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] shadow-[0_14px_34px_-18px_rgba(73,54,47,0.16)]">
+            <div className="overflow-hidden rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] shadow-[0_14px_34px_-18px_rgba(76,30,68,0.16)]">
               <div className="grid grid-cols-1 lg:grid-cols-12">
-                <div className="flex flex-col justify-between gap-4 border-b border-[#E5D9CF] bg-gradient-to-br from-[#EEE7DF] via-[#E9D9CC]/75 to-[#EBD2BF]/65 p-5 sm:p-6 lg:col-span-5 lg:border-b-0 lg:border-r">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E5D9CF] bg-[#F7F4F0] shadow-xs">
+                <div className="flex flex-col justify-between gap-4 border-b border-[#E7D3E6] bg-gradient-to-br from-[#F9ECEA] via-[#F6E6E7]/75 to-[#F7DFE3]/65 p-5 sm:p-6 lg:col-span-5 lg:border-b-0 lg:border-r">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E7D3E6] bg-[#FAF4F2] shadow-xs">
                     <Image
                       src="/femtech/explore/myth-vs-fact.svg"
                       alt={locale.mythSection.title}
@@ -1332,7 +1395,7 @@ export function HormoneAwarenessWorkspace() {
                     />
                   </div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-semibold tabular-nums text-[#5C4352]">
+                    <span className="text-xs font-semibold tabular-nums text-[#5C3156]">
                       {mythIndex + 1} / {locale.myths.length} · {card.topicTag}
                     </span>
                     <div className="flex items-center gap-1.5">
@@ -1340,7 +1403,7 @@ export function HormoneAwarenessWorkspace() {
                         type="button"
                         onClick={() => handleStepMyth(-1)}
                         aria-label="Previous myth"
-                        className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E5D9CF] bg-[#FFFCF9] text-[#49362F] transition-colors hover:bg-[#EEE7DF]"
+                        className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E7D3E6] bg-[#FFFDFC] text-[#4C1E44] transition-colors hover:bg-[#F7E6E7]"
                       >
                         <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -1348,7 +1411,7 @@ export function HormoneAwarenessWorkspace() {
                         type="button"
                         onClick={() => handleStepMyth(1)}
                         aria-label="Next myth"
-                        className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E5D9CF] bg-[#FFFCF9] text-[#49362F] transition-colors hover:bg-[#EEE7DF]"
+                        className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E7D3E6] bg-[#FFFDFC] text-[#4C1E44] transition-colors hover:bg-[#F7E6E7]"
                       >
                         <ChevronRight className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -1365,8 +1428,8 @@ export function HormoneAwarenessWorkspace() {
                       <span
                         className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${
                           revealed
-                            ? "border-[#5C4352]/40 bg-[#5C4352] text-[#FFFCF9]"
-                            : "border-[#C89B96]/60 bg-[#EBD2BF]/70 text-[#49362F]"
+                            ? "border-[#5C3156]/40 bg-[#5C3156] text-[#FFFDFE]"
+                            : "border-[#C996BC]/60 bg-[#F7DFE3]/70 text-[#4C1E44]"
                         }`}
                       >
                         {revealed
@@ -1379,18 +1442,18 @@ export function HormoneAwarenessWorkspace() {
                         onClick={() => handleToggleSaveTopic(card.id)}
                         className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                           isSaved
-                            ? "border-[#5C4352]/45 bg-[#EBD2BF]/70 text-[#49362F]"
-                            : "border-[#E5D9CF] bg-[#F7F4F0] text-[#89776D] hover:border-[#AD7561]/50 hover:text-[#49362F]"
+                            ? "border-[#5C3156]/45 bg-[#F7DFE3]/70 text-[#4C1E44]"
+                            : "border-[#E7D3E6] bg-[#FAF4F2] text-[#6B5368] hover:border-[#8A4A7B]/50 hover:text-[#4C1E44]"
                         }`}
                       >
                         {isSaved ? (
                           <>
-                            <BookmarkCheck className="h-3.5 w-3.5 text-[#5C4352]" />
+                            <BookmarkCheck className="h-3.5 w-3.5 text-[#5C3156]" />
                             {locale.learningSpace.savedButton}
                           </>
                         ) : (
                           <>
-                            <Bookmark className="h-3.5 w-3.5 text-[#AD7561]" />
+                            <Bookmark className="h-3.5 w-3.5 text-[#8A4A7B]" />
                             {locale.learningSpace.saveButton}
                           </>
                         )}
@@ -1400,14 +1463,14 @@ export function HormoneAwarenessWorkspace() {
                     <div
                       className={`rounded-2xl border p-4 transition-colors ${
                         mythHighlighted
-                          ? "border-[#5C4352] bg-[#EBD2BF]/55"
-                          : "border-[#E5D9CF] bg-[#F7F4F0]"
+                          ? "border-[#5C3156] bg-[#F7DFE3]/55"
+                          : "border-[#E7D3E6] bg-[#FAF4F2]"
                       }`}
                     >
-                      <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#AD7561]">
+                      <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8A4A7B]">
                         {locale.mythSection.mythBadge}
                       </p>
-                      <p className="font-display text-xl font-semibold leading-snug text-[#49362F] sm:text-2xl">
+                      <p className="font-display text-xl font-semibold leading-snug text-[#4C1E44] sm:text-2xl">
                         “{card.myth}”
                       </p>
                     </div>
@@ -1416,17 +1479,17 @@ export function HormoneAwarenessWorkspace() {
                       <div
                         className={`space-y-2.5 rounded-2xl border p-4 animate-pop-in transition-colors ${
                           factHighlighted
-                            ? "border-[#5C4352] bg-[#EBD2BF]/65"
-                            : "border-[#C89B96]/60 bg-[#EEE7DF]/75"
+                            ? "border-[#5C3156] bg-[#F7DFE3]/65"
+                            : "border-[#C996BC]/60 bg-[#F7E6E7]/75"
                         }`}
                       >
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C4352]">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C3156]">
                           {locale.mythSection.factBadge}
                         </p>
-                        <p className="text-sm font-medium leading-relaxed text-[#49362F] sm:text-base">
+                        <p className="text-sm font-medium leading-relaxed text-[#4C1E44] sm:text-base">
                           {card.fact}
                         </p>
-                        <p className="rounded-xl border border-[#E5D9CF] bg-[#FFFCF9]/90 px-3.5 py-2.5 text-xs leading-relaxed text-[#89776D]">
+                        <p className="rounded-xl border border-[#E7D3E6] bg-[#FFFDFC]/90 px-3.5 py-2.5 text-xs leading-relaxed text-[#6B5368]">
                           {card.whyItMatters}
                         </p>
                       </div>
@@ -1449,7 +1512,7 @@ export function HormoneAwarenessWorkspace() {
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5D9CF] pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E7D3E6] pt-4">
                     <div className="flex items-center gap-1.5">
                       {locale.myths.map((m, idx) => (
                         <button
@@ -1462,8 +1525,8 @@ export function HormoneAwarenessWorkspace() {
                           aria-label={`${locale.mythSection.mythBadge} ${idx + 1}`}
                           className={`h-2.5 cursor-pointer rounded-full transition-all ${
                             idx === mythIndex
-                              ? "w-7 bg-[#AD7561]"
-                              : "w-2.5 bg-[#E5D9CF] hover:bg-[#C89B96]"
+                              ? "w-7 bg-[#8A4A7B]"
+                              : "w-2.5 bg-[#E7D3E6] hover:bg-[#C996BC]"
                           }`}
                         />
                       ))}
@@ -1474,8 +1537,8 @@ export function HormoneAwarenessWorkspace() {
                       onClick={() => handleToggleMyth(card.id)}
                       className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
                         revealed
-                          ? "border-[#E5D9CF] bg-[#F7F4F0] text-[#49362F] hover:bg-[#EEE7DF]"
-                          : "border-[#AD7561] bg-[#AD7561] text-[#FFFCF9] hover:bg-[#49362F]"
+                          ? "border-[#E7D3E6] bg-[#FAF4F2] text-[#4C1E44] hover:bg-[#F7E6E7]"
+                          : "border-[#8A4A7B] bg-[#8A4A7B] text-[#FFFDFE] hover:bg-[#4C1E44]"
                       }`}
                     >
                       {revealed ? (
@@ -1497,32 +1560,35 @@ export function HormoneAwarenessWorkspace() {
           );
         })()}
       </section>
+      )}
 
+      {mode === "explorer" && (
+        <>
       {/* D. Did You Know? (One Featured Fact at a Time) */}
       <section id="explore-facts" className="space-y-6">
         <div className="space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#AD7561]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A4A7B]">
             {locale.didYouKnowSection.eyebrow}
           </p>
-          <h2 className="font-display text-2xl font-semibold text-[#49362F] sm:text-3xl">
+          <h2 className="font-display text-2xl font-semibold text-[#4C1E44] sm:text-3xl">
             {locale.didYouKnowSection.title}
           </h2>
-          <p className="max-w-2xl text-sm text-[#89776D]">
+          <p className="max-w-2xl text-sm text-[#6B5368]">
             {locale.didYouKnowSection.subtitle}
           </p>
         </div>
 
         <div
           key={`${selectedLanguage}-${currentFact.id}`}
-          className="space-y-6 rounded-[2rem] border border-[#E5D9CF] bg-gradient-to-br from-[#E9D9CC]/85 via-[#FFFCF9] to-[#EEE7DF]/80 p-6 shadow-[0_14px_34px_-18px_rgba(73,54,47,0.16)] animate-pop-in sm:p-9"
+          className="space-y-6 rounded-[2rem] border border-[#E7D3E6] bg-gradient-to-br from-[#F9ECEA]/85 via-[#FFFDFC] to-[#F2DCE1]/80 p-6 shadow-[0_14px_34px_-18px_rgba(76,30,68,0.16)] animate-pop-in sm:p-9"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#AD7561] px-3.5 py-1 text-xs font-semibold text-[#FFFCF9]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#8A4A7B] px-3.5 py-1 text-xs font-semibold text-[#FFFDFE]">
                 <Sparkles className="h-3.5 w-3.5" />
                 {currentFact.category}
               </span>
-              <span className="text-xs font-semibold tabular-nums text-[#89776D]">
+              <span className="text-xs font-semibold tabular-nums text-[#6B5368]">
                 {locale.didYouKnowSection.factCounterLabel} {factIndex + 1} /{" "}
                 {locale.facts.length}
               </span>
@@ -1533,18 +1599,18 @@ export function HormoneAwarenessWorkspace() {
               onClick={() => handleToggleSaveTopic(currentFact.id)}
               className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                 progress.savedTopicIds.includes(currentFact.id)
-                  ? "border-[#AD7561] bg-[#EBD2BF]/70 text-[#49362F]"
-                  : "border-[#E5D9CF] bg-[#FFFCF9] text-[#49362F] hover:bg-[#EEE7DF]"
+                  ? "border-[#8A4A7B] bg-[#F7DFE3]/70 text-[#4C1E44]"
+                  : "border-[#E7D3E6] bg-[#FFFDFC] text-[#4C1E44] hover:bg-[#F7E6E7]"
               }`}
             >
               {progress.savedTopicIds.includes(currentFact.id) ? (
                 <>
-                  <BookmarkCheck className="h-3.5 w-3.5 text-[#AD7561]" />
+                  <BookmarkCheck className="h-3.5 w-3.5 text-[#8A4A7B]" />
                   {locale.learningSpace.savedButton}
                 </>
               ) : (
                 <>
-                  <Bookmark className="h-3.5 w-3.5 text-[#AD7561]" />
+                  <Bookmark className="h-3.5 w-3.5 text-[#8A4A7B]" />
                   {locale.learningSpace.saveButton}
                 </>
               )}
@@ -1554,14 +1620,14 @@ export function HormoneAwarenessWorkspace() {
           <div
             className={`max-w-3xl space-y-3 rounded-2xl p-2 transition-colors ${
               narration.activeSegmentId === `fact-spotlight-${currentFact.id}`
-                ? "bg-[#EBD2BF]/55 ring-1 ring-[#5C4352]/30"
+                ? "bg-[#F7DFE3]/55 ring-1 ring-[#5C3156]/30"
                 : ""
             }`}
           >
-            <h3 className="font-display text-2xl font-semibold leading-snug text-[#49362F] sm:text-3xl">
+            <h3 className="font-display text-2xl font-semibold leading-snug text-[#4C1E44] sm:text-3xl">
               {currentFact.headline}
             </h3>
-            <p className="text-sm leading-relaxed text-[#89776D] sm:text-base">
+            <p className="text-sm leading-relaxed text-[#6B5368] sm:text-base">
               {currentFact.detail}
             </p>
           </div>
@@ -1597,8 +1663,8 @@ export function HormoneAwarenessWorkspace() {
                   }`}
                   className={`h-2.5 cursor-pointer rounded-full transition-all duration-200 ${
                     idx === factIndex
-                      ? "w-7 bg-[#AD7561]"
-                      : "w-2.5 bg-[#E5D9CF] hover:bg-[#AD7561]/60"
+                      ? "w-7 bg-[#8A4A7B]"
+                      : "w-2.5 bg-[#E7D3E6] hover:bg-[#8A4A7B]/60"
                   }`}
                 />
               ))}
@@ -1607,7 +1673,7 @@ export function HormoneAwarenessWorkspace() {
             <button
               type="button"
               onClick={handleNextFact}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#49362F] px-6 py-3 text-xs font-semibold text-[#FFFCF9] transition-colors hover:bg-[#AD7561] sm:text-sm"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#4C1E44] px-6 py-3 text-xs font-semibold text-[#FFFDFE] transition-colors hover:bg-[#8A4A7B] sm:text-sm"
             >
               {locale.didYouKnowSection.exploreMoreButton}
               <ArrowRight className="h-4 w-4" />
@@ -1621,39 +1687,39 @@ export function HormoneAwarenessWorkspace() {
 
       {/* F. Hormonal Balance & When to Speak With a Healthcare Professional */}
       <section id="explore-care" className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] p-6 shadow-xs sm:p-8 lg:col-span-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#AD7561]">
+        <div className="space-y-4 rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] p-6 shadow-xs sm:p-8 lg:col-span-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A4A7B]">
             {locale.careSection.eyebrow}
           </p>
-          <h2 className="font-display text-2xl font-semibold text-[#49362F]">
+          <h2 className="font-display text-2xl font-semibold text-[#4C1E44]">
             {locale.careSection.balanceTitle}
           </h2>
-          <p className="text-sm leading-relaxed text-[#89776D]">
+          <p className="text-sm leading-relaxed text-[#6B5368]">
             {locale.careSection.balanceSummary}
           </p>
           <ul className="space-y-2.5 pt-2">
             {locale.careSection.balancePoints.map((point) => (
               <li
                 key={point}
-                className="flex items-start gap-2.5 text-sm text-[#49362F]"
+                className="flex items-start gap-2.5 text-sm text-[#4C1E44]"
               >
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#AD7561]" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8A4A7B]" />
                 <span>{point}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="space-y-5 rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] p-6 shadow-xs sm:p-8 lg:col-span-6">
+        <div className="space-y-5 rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] p-6 shadow-xs sm:p-8 lg:col-span-6">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#E5D9CF] bg-[#EEE7DF] text-[#AD7561]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#E7D3E6] bg-[#F7E6E7] text-[#8A4A7B]">
               <Stethoscope className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="font-display text-2xl font-semibold text-[#49362F]">
+              <h2 className="font-display text-2xl font-semibold text-[#4C1E44]">
                 {locale.careSection.seekCareTitle}
               </h2>
-              <p className="mt-1 text-xs text-[#89776D] sm:text-sm">
+              <p className="mt-1 text-xs text-[#6B5368] sm:text-sm">
                 {locale.careSection.seekCareSubtitle}
               </p>
             </div>
@@ -1663,9 +1729,9 @@ export function HormoneAwarenessWorkspace() {
             {locale.careSection.seekCarePoints.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-2.5 rounded-2xl border border-[#E5D9CF] bg-[#F7F4F0] p-3 text-xs leading-relaxed text-[#49362F] sm:text-sm"
+                className="flex items-start gap-2.5 rounded-2xl border border-[#E7D3E6] bg-[#FAF4F2] p-3 text-xs leading-relaxed text-[#4C1E44] sm:text-sm"
               >
-                <HeartHandshake className="mt-0.5 h-4 w-4 shrink-0 text-[#AD7561]" />
+                <HeartHandshake className="mt-0.5 h-4 w-4 shrink-0 text-[#8A4A7B]" />
                 <span>{item}</span>
               </li>
             ))}
@@ -1674,28 +1740,28 @@ export function HormoneAwarenessWorkspace() {
           <div className="flex flex-wrap gap-2.5 pt-1">
             <Link
               href="/femtech/calendar"
-              className="inline-flex items-center gap-2 rounded-full bg-[#AD7561] px-4 py-2.5 text-xs font-semibold text-[#FFFCF9] transition-colors hover:bg-[#49362F]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#8A4A7B] px-4 py-2.5 text-xs font-semibold text-[#FFFDFE] transition-colors hover:bg-[#4C1E44]"
             >
               <CalendarHeart className="h-3.5 w-3.5" />
               {locale.careSection.calendarCta}
             </Link>
             <Link
               href="/femtech/symptoms"
-              className="inline-flex items-center gap-2 rounded-full border border-[#E5D9CF] bg-[#F7F4F0] px-4 py-2.5 text-xs font-semibold text-[#49362F] transition-colors hover:bg-[#EEE7DF]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#E7D3E6] bg-[#FAF4F2] px-4 py-2.5 text-xs font-semibold text-[#4C1E44] transition-colors hover:bg-[#F7E6E7]"
             >
-              <NotebookPen className="h-3.5 w-3.5 text-[#AD7561]" />
+              <NotebookPen className="h-3.5 w-3.5 text-[#8A4A7B]" />
               {locale.careSection.journalCta}
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="space-y-4 rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] p-6 shadow-xs sm:p-7">
+      <section className="space-y-4 rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] p-6 shadow-xs sm:p-7">
         <div className="space-y-1">
-          <h2 className="font-display text-xl font-semibold text-[#49362F]">
+          <h2 className="font-display text-xl font-semibold text-[#4C1E44]">
             {locale.references.title}
           </h2>
-          <p className="text-sm leading-relaxed text-[#89776D]">
+          <p className="text-sm leading-relaxed text-[#6B5368]">
             {locale.references.description}
           </p>
         </div>
@@ -1719,22 +1785,24 @@ export function HormoneAwarenessWorkspace() {
                 href={reference.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#E5D9CF] bg-[#F7F4F0] px-4 py-2.5 text-xs font-semibold text-[#49362F] transition-colors hover:border-[#AD7561]/50 hover:bg-[#EEE7DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AD7561]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#E7D3E6] bg-[#FAF4F2] px-4 py-2.5 text-xs font-semibold text-[#4C1E44] transition-colors hover:border-[#8A4A7B]/50 hover:bg-[#F7E6E7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B]"
               >
                 {reference.label}
-                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#AD7561]" aria-hidden="true" />
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#8A4A7B]" aria-hidden="true" />
               </a>
             </li>
           ))}
         </ul>
       </section>
+        </>
+      )}
 
       {/* Medical Responsibility & Privacy Footer */}
-      <section className="space-y-2 rounded-2xl border border-[#E5D9CF] bg-[#EEE7DF] p-5 sm:p-6">
-        <p className="text-xs leading-6 text-[#49362F] sm:text-sm">
+      <section className="space-y-2 rounded-2xl border border-[#E7D3E6] bg-[#F5ECEA] p-5 sm:p-6">
+        <p className="text-xs leading-6 text-[#4C1E44] sm:text-sm">
           <strong>{locale.disclaimer.title}:</strong> {locale.disclaimer.body}
         </p>
-        <p className="text-xs text-[#89776D]">{locale.disclaimer.notePrivacy}</p>
+        <p className="text-xs text-[#6B5368]">{locale.disclaimer.notePrivacy}</p>
       </section>
     </div>
   );

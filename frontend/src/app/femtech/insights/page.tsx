@@ -24,13 +24,13 @@ export default function FemtechInsightsPage() {
     <Suspense
       fallback={
         <div className="space-y-6 pb-8">
-          <div className="h-10 w-40 rounded-full bg-[#E9D9CC] animate-pulse" />
-          <div className="h-24 w-2/3 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
+          <div className="h-10 w-40 rounded-full bg-[#F6E4E6] animate-pulse" />
+          <div className="h-24 w-2/3 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse" />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="h-28 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
-            <div className="h-28 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
-            <div className="h-28 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
-            <div className="h-28 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
+            <div className="h-28 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse" />
+            <div className="h-28 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse" />
+            <div className="h-28 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse" />
+            <div className="h-28 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse" />
           </div>
         </div>
       }

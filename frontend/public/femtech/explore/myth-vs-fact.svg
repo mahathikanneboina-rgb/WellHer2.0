@@ -1,42 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
   <defs>
     <linearGradient id="mfBg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFCF9" />
-      <stop offset="52%" stop-color="#F7F4F0" />
-      <stop offset="100%" stop-color="#E9D9CC" />
+      <stop offset="0%" stop-color="#FFFDFE" />
+      <stop offset="52%" stop-color="#FAF2F9" />
+      <stop offset="100%" stop-color="#F2E0EF" />
     </linearGradient>
     <radialGradient id="mfAura" cx="50%" cy="50%" r="48%">
-      <stop offset="0%" stop-color="#EBD2BF" stop-opacity="0.55" />
-      <stop offset="100%" stop-color="#E9D9CC" stop-opacity="0" />
+      <stop offset="0%" stop-color="#F4D9EA" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#F2E0EF" stop-opacity="0" />
     </radialGradient>
   </defs>
   <rect width="640" height="400" fill="url(#mfBg)" />
   <circle cx="320" cy="200" r="190" fill="url(#mfAura)" />
-  <path d="M0 326C190 298 440 348 640 308V400H0V326Z" fill="#EEE7DF" />
+  <path d="M0 326C190 298 440 348 640 308V400H0V326Z" fill="#F6E1F0" />
   <!-- Left card: Soft shadowed myth -->
   <g transform="rotate(-5 215 204)">
-    <rect x="118" y="106" width="194" height="196" rx="26" fill="#E9D9CC" stroke="#E5D9CF" stroke-width="2" />
-    <rect x="138" y="132" width="66" height="20" rx="10" fill="#5C4352" fill-opacity="0.18" />
-    <circle cx="215" cy="208" r="34" fill="#FFFCF9" fill-opacity="0.7" stroke="#5C4352" stroke-opacity="0.45" stroke-width="2" />
-    <path d="M206 196C206 189 212 185 218 187C224 189 225 196 220 201C215 206 215 210 215 213" stroke="#5C4352" stroke-width="3" stroke-linecap="round" fill="none" />
-    <circle cx="215" cy="223" r="2.8" fill="#5C4352" />
-    <rect x="150" y="262" width="130" height="8" rx="4" fill="#89776D" fill-opacity="0.35" />
-    <rect x="166" y="278" width="98" height="7" rx="3.5" fill="#89776D" fill-opacity="0.22" />
+    <rect x="118" y="106" width="194" height="196" rx="26" fill="#F2E0EF" stroke="#E7D3E6" stroke-width="2" />
+    <rect x="138" y="132" width="66" height="20" rx="10" fill="#5C3156" fill-opacity="0.18" />
+    <circle cx="215" cy="208" r="34" fill="#FFFDFE" fill-opacity="0.7" stroke="#5C3156" stroke-opacity="0.45" stroke-width="2" />
+    <path d="M206 196C206 189 212 185 218 187C224 189 225 196 220 201C215 206 215 210 215 213" stroke="#5C3156" stroke-width="3" stroke-linecap="round" fill="none" />
+    <circle cx="215" cy="223" r="2.8" fill="#5C3156" />
+    <rect x="150" y="262" width="130" height="8" rx="4" fill="#6B5368" fill-opacity="0.35" />
+    <rect x="166" y="278" width="98" height="7" rx="3.5" fill="#6B5368" fill-opacity="0.22" />
   </g>
   <!-- Right card: Luminous verified fact -->
   <g transform="rotate(4 425 196)">
-    <rect x="328" y="96" width="194" height="204" rx="26" fill="#FFFCF9" stroke="#AD7561" stroke-width="2" />
-    <rect x="348" y="122" width="66" height="20" rx="10" fill="#EBD2BF" />
-    <circle cx="425" cy="198" r="36" fill="#EBD2BF" fill-opacity="0.65" stroke="#AD7561" stroke-width="2.2" />
-    <path d="M409 198L420 210L443 186" stroke="#49362F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-    <rect x="360" y="254" width="130" height="8" rx="4" fill="#AD7561" fill-opacity="0.55" />
-    <rect x="376" y="270" width="98" height="7" rx="3.5" fill="#C89B96" fill-opacity="0.48" />
+    <rect x="328" y="96" width="194" height="204" rx="26" fill="#FFFDFE" stroke="#8A4A7B" stroke-width="2" />
+    <rect x="348" y="122" width="66" height="20" rx="10" fill="#F4D9EA" />
+    <circle cx="425" cy="198" r="36" fill="#F4D9EA" fill-opacity="0.65" stroke="#8A4A7B" stroke-width="2.2" />
+    <path d="M409 198L420 210L443 186" stroke="#4C1E44" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <rect x="360" y="254" width="130" height="8" rx="4" fill="#8A4A7B" fill-opacity="0.55" />
+    <rect x="376" y="270" width="98" height="7" rx="3.5" fill="#C996BC" fill-opacity="0.48" />
   </g>
   <!-- Center balancing botanical spark -->
-  <circle cx="320" cy="200" r="18" fill="#AD7561" stroke="#FFFCF9" stroke-width="4" />
-  <path d="M312 200H328M320 192V208" stroke="#FFFCF9" stroke-width="2.4" stroke-linecap="round" />
-  <path d="M88 336C88 286 100 248 118 216" stroke="#AD7561" stroke-width="1.6" stroke-linecap="round" />
-  <path d="M96 286C74 276 64 258 68 242C86 246 96 264 96 286Z" fill="#EBD2BF" stroke="#AD7561" stroke-width="1.2" />
-  <path d="M554 336C554 290 542 252 522 222" stroke="#5C4352" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" />
-  <path d="M546 286C568 276 578 260 574 242C556 246 546 264 546 286Z" fill="#C89B96" fill-opacity="0.45" stroke="#5C4352" stroke-width="1.2" />
+  <circle cx="320" cy="200" r="18" fill="#8A4A7B" stroke="#FFFDFE" stroke-width="4" />
+  <path d="M312 200H328M320 192V208" stroke="#FFFDFE" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M88 336C88 286 100 248 118 216" stroke="#8A4A7B" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M96 286C74 276 64 258 68 242C86 246 96 264 96 286Z" fill="#F4D9EA" stroke="#8A4A7B" stroke-width="1.2" />
+  <path d="M554 336C554 290 542 252 522 222" stroke="#5C3156" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M546 286C568 276 578 260 574 242C556 246 546 264 546 286Z" fill="#C996BC" fill-opacity="0.45" stroke="#5C3156" stroke-width="1.2" />
 </svg>

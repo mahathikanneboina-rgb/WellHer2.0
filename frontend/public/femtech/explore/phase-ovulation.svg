@@ -1,41 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
   <defs>
     <linearGradient id="poBg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFCF9" />
-      <stop offset="50%" stop-color="#EBD2BF" />
-      <stop offset="100%" stop-color="#E9D9CC" />
+      <stop offset="0%" stop-color="#FFFDFE" />
+      <stop offset="50%" stop-color="#F4D9EA" />
+      <stop offset="100%" stop-color="#F2E0EF" />
     </linearGradient>
     <radialGradient id="poSun" cx="50%" cy="48%" r="42%">
-      <stop offset="0%" stop-color="#FFFCF9" stop-opacity="1" />
-      <stop offset="50%" stop-color="#EBD2BF" stop-opacity="0.72" />
-      <stop offset="80%" stop-color="#AD7561" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#E9D9CC" stop-opacity="0" />
+      <stop offset="0%" stop-color="#FFFDFE" stop-opacity="1" />
+      <stop offset="50%" stop-color="#F4D9EA" stop-opacity="0.72" />
+      <stop offset="80%" stop-color="#8A4A7B" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#F2E0EF" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="poCore" cx="44%" cy="40%" r="58%">
-      <stop offset="0%" stop-color="#FFFCF9" />
-      <stop offset="55%" stop-color="#EBD2BF" />
-      <stop offset="100%" stop-color="#AD7561" />
+      <stop offset="0%" stop-color="#FFFDFE" />
+      <stop offset="55%" stop-color="#F4D9EA" />
+      <stop offset="100%" stop-color="#8A4A7B" />
     </radialGradient>
   </defs>
   <rect width="640" height="400" fill="url(#poBg)" />
   <circle cx="320" cy="196" r="186" fill="url(#poSun)" />
-  <circle cx="320" cy="196" r="138" stroke="#AD7561" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="6 8" />
-  <circle cx="320" cy="196" r="106" fill="#FFFCF9" fill-opacity="0.52" stroke="#E5D9CF" stroke-width="1.6" />
-  <g fill="#FFFCF9" fill-opacity="0.88" stroke="#AD7561" stroke-opacity="0.65" stroke-width="1.5">
+  <circle cx="320" cy="196" r="138" stroke="#8A4A7B" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="6 8" />
+  <circle cx="320" cy="196" r="106" fill="#FFFDFE" fill-opacity="0.52" stroke="#E7D3E6" stroke-width="1.6" />
+  <g fill="#FFFDFE" fill-opacity="0.88" stroke="#8A4A7B" stroke-opacity="0.65" stroke-width="1.5">
     <ellipse cx="320" cy="118" rx="22" ry="44" />
     <ellipse cx="320" cy="274" rx="22" ry="44" />
     <ellipse cx="242" cy="196" rx="44" ry="22" />
     <ellipse cx="398" cy="196" rx="44" ry="22" />
-    <ellipse cx="264" cy="140" rx="20" ry="42" transform="rotate(-45 264 140)" fill="#EBD2BF" />
-    <ellipse cx="376" cy="140" rx="20" ry="42" transform="rotate(45 376 140)" fill="#EBD2BF" />
-    <ellipse cx="264" cy="252" rx="20" ry="42" transform="rotate(45 264 252)" fill="#C89B96" fill-opacity="0.45" />
-    <ellipse cx="376" cy="252" rx="20" ry="42" transform="rotate(-45 376 252)" fill="#C89B96" fill-opacity="0.45" />
+    <ellipse cx="264" cy="140" rx="20" ry="42" transform="rotate(-45 264 140)" fill="#F4D9EA" />
+    <ellipse cx="376" cy="140" rx="20" ry="42" transform="rotate(45 376 140)" fill="#F4D9EA" />
+    <ellipse cx="264" cy="252" rx="20" ry="42" transform="rotate(45 264 252)" fill="#C996BC" fill-opacity="0.45" />
+    <ellipse cx="376" cy="252" rx="20" ry="42" transform="rotate(-45 376 252)" fill="#C996BC" fill-opacity="0.45" />
   </g>
-  <circle cx="320" cy="196" r="42" fill="url(#poCore)" stroke="#49362F" stroke-width="2" />
-  <circle cx="320" cy="196" r="14" fill="#FFFCF9" stroke="#AD7561" stroke-width="2" />
-  <circle cx="320" cy="196" r="5" fill="#5C4352" />
-  <circle cx="172" cy="128" r="7" fill="#FFFCF9" />
-  <circle cx="468" cy="128" r="7" fill="#FFFCF9" />
-  <circle cx="192" cy="296" r="5.5" fill="#C89B96" fill-opacity="0.7" />
-  <circle cx="448" cy="296" r="5.5" fill="#AD7561" fill-opacity="0.6" />
+  <circle cx="320" cy="196" r="42" fill="url(#poCore)" stroke="#4C1E44" stroke-width="2" />
+  <circle cx="320" cy="196" r="14" fill="#FFFDFE" stroke="#8A4A7B" stroke-width="2" />
+  <circle cx="320" cy="196" r="5" fill="#5C3156" />
+  <circle cx="172" cy="128" r="7" fill="#FFFDFE" />
+  <circle cx="468" cy="128" r="7" fill="#FFFDFE" />
+  <circle cx="192" cy="296" r="5.5" fill="#C996BC" fill-opacity="0.7" />
+  <circle cx="448" cy="296" r="5.5" fill="#8A4A7B" fill-opacity="0.6" />
 </svg>

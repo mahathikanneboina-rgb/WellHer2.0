@@ -411,11 +411,11 @@ export function CycleCalendarWorkspace() {
   if (!isClient) {
     return (
       <div className="space-y-6 pb-8">
-        <div className="h-10 w-40 rounded-full bg-[#E9D9CC] animate-pulse" />
-        <div className="h-24 w-2/3 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
+        <div className="h-10 w-40 rounded-full bg-[#F6E4E6] animate-pulse" />
+        <div className="h-24 w-2/3 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse" />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="h-[520px] rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse lg:col-span-7" />
-          <div className="h-[520px] rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse lg:col-span-5" />
+          <div className="h-[520px] rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse lg:col-span-7" />
+          <div className="h-[520px] rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse lg:col-span-5" />
         </div>
       </div>
     );
@@ -427,29 +427,29 @@ export function CycleCalendarWorkspace() {
       <section className="space-y-4 animate-fade-up">
         <Link
           href="/femtech"
-          className="inline-flex items-center gap-2 rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-4 py-2 text-xs font-semibold tracking-wide text-[#49362F] shadow-xs transition-colors hover:bg-[#EEE7DF]"
+          className="inline-flex items-center gap-2 rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-4 py-2 text-xs font-semibold tracking-wide text-[#4C1E44] shadow-xs transition-colors hover:bg-[#F7E6E7]"
         >
-          <ArrowLeft className="h-3.5 w-3.5 text-[#AD7561]" />
+          <ArrowLeft className="h-3.5 w-3.5 text-[#8A4A7B]" />
           Back to CyclHer
         </Link>
 
-        <div className="flex flex-col justify-between gap-4 rounded-[2rem] border border-[#E5D9CF] bg-[#E9D9CC] p-6 shadow-[0_14px_34px_-18px_rgba(73,54,47,0.16)] md:flex-row md:items-end sm:p-8">
+        <div className="flex flex-col justify-between gap-4 rounded-[2rem] border border-[#E7D3E6] bg-gradient-to-r from-[#F9ECEA] via-[#F6E6E7] to-[#F2DCE1] p-6 shadow-[0_14px_34px_-18px_rgba(76,30,68,0.16)] md:flex-row md:items-end sm:p-8">
           <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#AD7561] sm:text-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A4A7B] sm:text-sm">
               WELLHER / FEMTECH / CYCLE CALENDAR
             </p>
-            <h1 className="font-display text-3xl font-semibold tracking-tight text-[#49362F] sm:text-5xl">
-              Cycle <span className="italic text-[#AD7561]">Calendar</span>
+            <h1 className="font-display text-3xl font-semibold tracking-tight text-[#4C1E44] sm:text-5xl">
+              Cycle <span className="italic text-[#8A4A7B]">Calendar</span>
             </h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-[#49362F]/85 sm:text-base">
+            <p className="max-w-2xl text-sm leading-relaxed text-[#4C1E44]/85 sm:text-base">
               Track your menstrual dates across months. Tap days directly on
               the calendar or pick dates in the panel to save, update, and
               review your private period history.
             </p>
           </div>
 
-          <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#E5D9CF] bg-[#FFFCF9]/90 px-4 py-2 text-xs font-semibold text-[#49362F] md:self-auto">
-            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#AD7561]" />
+          <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#E7D3E6] bg-[#FFFDFC]/90 px-4 py-2 text-xs font-semibold text-[#4C1E44] md:self-auto">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#8A4A7B]" />
             <span>Today: {formatReadableDate(todayIso)}</span>
           </div>
         </div>
@@ -457,29 +457,29 @@ export function CycleCalendarWorkspace() {
 
       {/* Quick Status Summary Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-3 animate-fade-up-delay-1">
-        <div className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(73,54,47,0.2)] flex items-center gap-4 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] p-5 shadow-xs">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#E5D9CF] bg-[#EEE7DF] text-[#AD7561]">
+        <div className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(76,30,68,0.2)] flex items-center gap-4 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] p-5 shadow-xs">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#E7D3E6] bg-[#F7E6E7] text-[#8A4A7B]">
             <CalendarHeart className="h-5 w-5" />
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-medium text-[#89776D]">
+            <p className="text-xs font-medium text-[#6B5368]">
               Viewing Month
             </p>
-            <p className="truncate font-display text-lg font-semibold text-[#49362F]">
+            <p className="truncate font-display text-lg font-semibold text-[#4C1E44]">
               {monthLabel}
             </p>
           </div>
         </div>
 
-        <div className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(73,54,47,0.2)] flex items-center gap-4 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] p-5 shadow-xs">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#E5D9CF] bg-[#EBD2BF]/65 text-[#49362F]">
-            <CalendarDays className="h-5 w-5 text-[#AD7561]" />
+        <div className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(76,30,68,0.2)] flex items-center gap-4 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] p-5 shadow-xs">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#E7D3E6] bg-[#F7DFE3]/65 text-[#4C1E44]">
+            <CalendarDays className="h-5 w-5 text-[#8A4A7B]" />
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-medium text-[#89776D]">
+            <p className="text-xs font-medium text-[#6B5368]">
               Current Selection
             </p>
-            <p className="truncate text-sm font-semibold text-[#49362F]">
+            <p className="truncate text-sm font-semibold text-[#4C1E44]">
               {startDate
                 ? endDate
                   ? `${formatReadableDate(startDate)} → ${formatReadableDate(endDate)}`
@@ -489,19 +489,19 @@ export function CycleCalendarWorkspace() {
           </div>
         </div>
 
-        <div className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(73,54,47,0.2)] flex items-center gap-4 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] p-5 shadow-xs">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#E5D9CF] bg-[#EEE7DF] font-display text-lg font-bold text-[#49362F]">
+        <div className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(76,30,68,0.2)] flex items-center gap-4 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] p-5 shadow-xs">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#E7D3E6] bg-[#F7E6E7] font-display text-lg font-bold text-[#4C1E44]">
             {loadingRecords ? (
-              <Loader2 className="h-5 w-5 animate-spin text-[#AD7561]" />
+              <Loader2 className="h-5 w-5 animate-spin text-[#8A4A7B]" />
             ) : (
               savedEntries.length
             )}
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-medium text-[#89776D]">
+            <p className="text-xs font-medium text-[#6B5368]">
               Saved Cycles
             </p>
-            <p className="truncate text-sm font-semibold text-[#49362F]">
+            <p className="truncate text-sm font-semibold text-[#4C1E44]">
               {loadingRecords
                 ? "Loading your records..."
                 : savedEntries.length === 0
@@ -515,14 +515,14 @@ export function CycleCalendarWorkspace() {
       {/* Main Workspace: Monthly Calendar + Recording Panel */}
       <section className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         {/* Monthly Calendar Card */}
-        <div className="space-y-6 rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] p-5 shadow-[0_10px_28px_-16px_rgba(73,54,47,0.14)] animate-fade-up-delay-1 sm:p-7 lg:col-span-7">
+        <div className="space-y-6 rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] p-5 shadow-[0_10px_28px_-16px_rgba(76,30,68,0.14)] animate-fade-up-delay-1 sm:p-7 lg:col-span-7">
           {/* Month Header + Navigation */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5D9CF] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7D3E6] pb-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#AD7561]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A4A7B]">
                 Monthly View
               </p>
-              <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#49362F] sm:text-3xl">
+              <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#4C1E44] sm:text-3xl">
                 {monthLabel}
               </h2>
             </div>
@@ -532,7 +532,7 @@ export function CycleCalendarWorkspace() {
                 type="button"
                 onClick={handlePreviousMonth}
                 aria-label="Previous month"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E5D9CF] bg-[#F7F4F0] text-[#49362F] transition-colors hover:bg-[#EEE7DF]"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E7D3E6] bg-[#FAF4F2] text-[#4C1E44] transition-colors hover:bg-[#F7E6E7]"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -543,8 +543,8 @@ export function CycleCalendarWorkspace() {
                 disabled={isCurrentMonthShown}
                 className={`min-h-[40px] rounded-full border px-4 text-xs font-semibold transition-colors ${
                   isCurrentMonthShown
-                    ? "cursor-default border-[#E5D9CF] bg-[#EEE7DF] text-[#49362F]"
-                    : "cursor-pointer border-[#E5D9CF] bg-[#FFFCF9] text-[#49362F] hover:border-[#AD7561] hover:bg-[#AD7561] hover:text-[#FFFCF9]"
+                    ? "cursor-default border-[#E7D3E6] bg-[#F7E6E7] text-[#4C1E44]"
+                    : "cursor-pointer border-[#E7D3E6] bg-[#FFFDFC] text-[#4C1E44] hover:border-[#8A4A7B] hover:bg-[#8A4A7B] hover:text-[#FFFDFE]"
                 }`}
               >
                 Today
@@ -554,7 +554,7 @@ export function CycleCalendarWorkspace() {
                 type="button"
                 onClick={handleNextMonth}
                 aria-label="Next month"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E5D9CF] bg-[#F7F4F0] text-[#49362F] transition-colors hover:bg-[#EEE7DF]"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E7D3E6] bg-[#FAF4F2] text-[#4C1E44] transition-colors hover:bg-[#F7E6E7]"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -566,7 +566,7 @@ export function CycleCalendarWorkspace() {
             {WEEKDAYS.map((day) => (
               <div
                 key={day}
-                className="py-1 text-[11px] font-semibold uppercase tracking-wider text-[#89776D] sm:text-xs"
+                className="py-1 text-[11px] font-semibold uppercase tracking-wider text-[#6B5368] sm:text-xs"
               >
                 {day}
               </div>
@@ -605,35 +605,35 @@ export function CycleCalendarWorkspace() {
               const isSavedMid = saved.role === "middle";
 
               let cellTone =
-                "border-[#E5D9CF] bg-[#F7F4F0]/75 text-[#49362F] hover:border-[#AD7561]/55 hover:bg-[#EEE7DF]";
+                "border-[#E7D3E6] bg-[#FAF4F2]/75 text-[#4C1E44] hover:border-[#8A4A7B]/55 hover:bg-[#F7E6E7]";
 
               if (!cell.inCurrentMonth) {
                 cellTone =
-                  "border-transparent bg-transparent text-[#89776D]/50 hover:bg-[#EEE7DF]/50 hover:text-[#89776D]";
+                  "border-transparent bg-transparent text-[#6B5368]/50 hover:bg-[#F7E6E7]/50 hover:text-[#6B5368]";
               }
 
               if (isSavedMid) {
                 cellTone =
-                  "border-[#E5D9CF] bg-[#EBD2BF]/80 text-[#49362F] font-semibold";
+                  "border-[#E7D3E6] bg-[#F7DFE3]/80 text-[#4C1E44] font-semibold";
               }
 
               if (isSavedCap) {
                 cellTone =
-                  "border-[#AD7561] bg-[#AD7561] text-[#FFFCF9] font-semibold shadow-sm";
+                  "border-[#8A4A7B] bg-[#8A4A7B] text-[#FFFDFE] font-semibold shadow-sm";
               }
 
               if (isDraftMid) {
                 cellTone =
-                  "border-dashed border-[#AD7561] bg-[#EEE7DF] text-[#49362F] font-semibold";
+                  "border-dashed border-[#8A4A7B] bg-[#F7E6E7] text-[#4C1E44] font-semibold";
               }
 
               if (isDraftCap) {
                 cellTone =
-                  "border-[#49362F] bg-[#49362F] text-[#FFFCF9] font-semibold shadow-sm";
+                  "border-[#4C1E44] bg-[#4C1E44] text-[#FFFDFE] font-semibold shadow-sm";
               }
 
               const todayRing = isToday
-                ? "ring-2 ring-[#AD7561] ring-offset-2 ring-offset-[#FFFCF9]"
+                ? "ring-2 ring-[#8A4A7B] ring-offset-2 ring-offset-[#FFFDFE]"
                 : "";
 
               const statusLabel = [
@@ -655,7 +655,7 @@ export function CycleCalendarWorkspace() {
                   }
                   aria-label={statusLabel}
                   aria-pressed={draftRole !== "none"}
-                  className={`relative flex min-h-[46px] cursor-pointer flex-col items-center justify-center rounded-2xl border text-sm transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AD7561] disabled:opacity-60 sm:min-h-[56px] ${cellTone} ${todayRing}`}
+                  className={`relative flex min-h-[46px] cursor-pointer flex-col items-center justify-center rounded-2xl border text-sm transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B] disabled:opacity-60 sm:min-h-[56px] ${cellTone} ${todayRing}`}
                 >
                   <span className="leading-none tabular-nums">
                     {cell.day}
@@ -665,14 +665,14 @@ export function CycleCalendarWorkspace() {
                     <span
                       aria-hidden="true"
                       className={`mt-1 h-1.5 w-1.5 rounded-full ${
-                        isSavedCap || isDraftCap ? "bg-[#FFFCF9]" : "bg-[#AD7561]"
+                        isSavedCap || isDraftCap ? "bg-[#FFFDFC]" : "bg-[#8A4A7B]"
                       }`}
                     />
                   )}
                   {!isToday && (isSavedCap || isDraftCap) && (
                     <span
                       aria-hidden="true"
-                      className="mt-1 h-1 w-3 rounded-full bg-[#FFFCF9]/85"
+                      className="mt-1 h-1 w-3 rounded-full bg-[#FFFDFC]/85"
                     />
                   )}
                 </button>
@@ -681,21 +681,21 @@ export function CycleCalendarWorkspace() {
           </div>
 
           {/* Calendar Legend */}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-[#E5D9CF] pt-4 text-xs text-[#89776D]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-[#E7D3E6] pt-4 text-xs text-[#6B5368]">
             <div className="flex items-center gap-2">
-              <span className="inline-block h-3.5 w-3.5 rounded-full border-2 border-[#AD7561] bg-[#FFFCF9]" />
+              <span className="inline-block h-3.5 w-3.5 rounded-full border-2 border-[#8A4A7B] bg-[#FFFDFC]" />
               <span>Today</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-block h-3.5 w-3.5 rounded-full bg-[#49362F]" />
+              <span className="inline-block h-3.5 w-3.5 rounded-full bg-[#4C1E44]" />
               <span>Selected Start / End</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-block h-3.5 w-3.5 rounded-full bg-[#AD7561]" />
+              <span className="inline-block h-3.5 w-3.5 rounded-full bg-[#8A4A7B]" />
               <span>Saved Period Start / End</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-block h-3.5 w-3.5 rounded-full border border-[#E5D9CF] bg-[#EBD2BF]" />
+              <span className="inline-block h-3.5 w-3.5 rounded-full border border-[#E7D3E6] bg-[#F7DFE3]" />
               <span>Saved Period Days</span>
             </div>
           </div>
@@ -704,13 +704,13 @@ export function CycleCalendarWorkspace() {
         {/* Right Column: Period Recording Form & Saved Records */}
         <div className="space-y-6 lg:col-span-5">
           {/* Period Recording Card */}
-          <div className="space-y-5 rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] p-5 shadow-[0_10px_28px_-16px_rgba(73,54,47,0.14)] animate-fade-up-delay-2 sm:p-7">
+          <div className="space-y-5 rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] p-5 shadow-[0_10px_28px_-16px_rgba(76,30,68,0.14)] animate-fade-up-delay-2 sm:p-7">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#AD7561]">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A4A7B]">
                   {editingId ? "Update Entry" : "Record Period"}
                 </p>
-                <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#49362F]">
+                <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#4C1E44]">
                   {editingId ? "Edit Period Dates" : "Log Period Dates"}
                 </h2>
               </div>
@@ -719,7 +719,7 @@ export function CycleCalendarWorkspace() {
                   type="button"
                   disabled={submitting}
                   onClick={handleClearSelection}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E5D9CF] bg-[#F7F4F0] px-3 py-1.5 text-xs font-medium text-[#89776D] transition-colors hover:bg-[#EEE7DF] hover:text-[#49362F] disabled:opacity-60"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E7D3E6] bg-[#FAF4F2] px-3 py-1.5 text-xs font-medium text-[#6B5368] transition-colors hover:bg-[#F7E6E7] hover:text-[#4C1E44] disabled:opacity-60"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   {editingId ? "Cancel" : "Reset"}
@@ -727,7 +727,7 @@ export function CycleCalendarWorkspace() {
               )}
             </div>
 
-            <p className="text-xs leading-relaxed text-[#89776D] sm:text-sm">
+            <p className="text-xs leading-relaxed text-[#6B5368] sm:text-sm">
               {!startDate
                 ? "Step 1: Click a start date on the calendar or choose one below."
                 : !endDate
@@ -738,7 +738,7 @@ export function CycleCalendarWorkspace() {
             {errorMessage && (
               <div
                 role="alert"
-                className="rounded-2xl border border-[#AD7561]/40 bg-[#E9D9CC] px-4 py-3 text-sm text-[#49362F] animate-pop-in"
+                className="rounded-2xl border border-[#8A4A7B]/40 bg-[#F6E4E6] px-4 py-3 text-sm text-[#4C1E44] animate-pop-in"
               >
                 {errorMessage}
               </div>
@@ -747,9 +747,9 @@ export function CycleCalendarWorkspace() {
             {successMessage && (
               <div
                 role="status"
-                className="flex items-start gap-2.5 rounded-2xl border border-[#E5D9CF] bg-[#EEE7DF] px-4 py-3 text-sm text-[#49362F] animate-pop-in"
+                className="flex items-start gap-2.5 rounded-2xl border border-[#E7D3E6] bg-[#F7E6E7] px-4 py-3 text-sm text-[#4C1E44] animate-pop-in"
               >
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#AD7561]" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8A4A7B]" />
                 <span>{successMessage}</span>
               </div>
             )}
@@ -759,7 +759,7 @@ export function CycleCalendarWorkspace() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="period-start-date"
-                    className="block text-sm font-medium text-[#49362F]"
+                    className="block text-sm font-medium text-[#4C1E44]"
                   >
                     Period start date
                   </label>
@@ -773,14 +773,14 @@ export function CycleCalendarWorkspace() {
                       setSuccessMessage(null);
                       setStartDate(e.target.value);
                     }}
-                    className="w-full rounded-2xl border border-[#E5D9CF] bg-[#F7F4F0] px-3.5 py-2.5 text-sm text-[#49362F] focus:border-[#AD7561] focus:bg-[#FFFCF9] focus:outline-none focus:ring-2 focus:ring-[#AD7561]/20 disabled:opacity-60"
+                    className="w-full rounded-2xl border border-[#E7D3E6] bg-[#FAF4F2] px-3.5 py-2.5 text-sm text-[#4C1E44] focus:border-[#8A4A7B] focus:bg-[#FFFDFC] focus:outline-none focus:ring-2 focus:ring-[#8A4A7B]/20 disabled:opacity-60"
                   />
                 </div>
 
                 <div className="space-y-1.5">
                   <label
                     htmlFor="period-end-date"
-                    className="block text-sm font-medium text-[#49362F]"
+                    className="block text-sm font-medium text-[#4C1E44]"
                   >
                     Period end date
                   </label>
@@ -795,19 +795,19 @@ export function CycleCalendarWorkspace() {
                       setSuccessMessage(null);
                       setEndDate(e.target.value);
                     }}
-                    className="w-full rounded-2xl border border-[#E5D9CF] bg-[#F7F4F0] px-3.5 py-2.5 text-sm text-[#49362F] focus:border-[#AD7561] focus:bg-[#FFFCF9] focus:outline-none focus:ring-2 focus:ring-[#AD7561]/20 disabled:opacity-60"
+                    className="w-full rounded-2xl border border-[#E7D3E6] bg-[#FAF4F2] px-3.5 py-2.5 text-sm text-[#4C1E44] focus:border-[#8A4A7B] focus:bg-[#FFFDFC] focus:outline-none focus:ring-2 focus:ring-[#8A4A7B]/20 disabled:opacity-60"
                   />
                 </div>
               </div>
 
               {/* Live Selected Dates Summary */}
-              <div className="space-y-2 rounded-2xl border border-[#E5D9CF] bg-[#EEE7DF]/65 p-4">
+              <div className="space-y-2 rounded-2xl border border-[#E7D3E6] bg-[#F7E6E7]/65 p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#49362F]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#4C1E44]">
                     Selected Range
                   </span>
                   {selectedLength > 0 && (
-                    <span className="rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-2.5 py-0.5 text-xs font-semibold text-[#AD7561]">
+                    <span className="rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-2.5 py-0.5 text-xs font-semibold text-[#8A4A7B]">
                       {selectedLength}{" "}
                       {selectedLength === 1 ? "day" : "days"}
                     </span>
@@ -816,16 +816,16 @@ export function CycleCalendarWorkspace() {
 
                 <div className="grid grid-cols-2 gap-3 text-sm">
                   <div>
-                    <p className="text-[11px] text-[#89776D]">Start</p>
-                    <p className="font-semibold text-[#49362F]">
+                    <p className="text-[11px] text-[#6B5368]">Start</p>
+                    <p className="font-semibold text-[#4C1E44]">
                       {startDate
                         ? formatReadableDate(startDate)
                         : "Not chosen"}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] text-[#89776D]">End</p>
-                    <p className="font-semibold text-[#49362F]">
+                    <p className="text-[11px] text-[#6B5368]">End</p>
+                    <p className="font-semibold text-[#4C1E44]">
                       {endDate ? formatReadableDate(endDate) : "Not chosen"}
                     </p>
                   </div>
@@ -835,7 +835,7 @@ export function CycleCalendarWorkspace() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#AD7561] px-6 py-3 text-sm font-semibold text-[#FFFCF9] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#49362F] disabled:opacity-60 disabled:hover:translate-y-0"
+                className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#8A4A7B] px-6 py-3 text-sm font-semibold text-[#FFFDFE] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4C1E44] disabled:opacity-60 disabled:hover:translate-y-0"
               >
                 {submitting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -854,13 +854,13 @@ export function CycleCalendarWorkspace() {
           </div>
 
           {/* Recorded Entries Card */}
-          <div className="space-y-4 rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] p-5 shadow-xs sm:p-7">
+          <div className="space-y-4 rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] p-5 shadow-xs sm:p-7">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#AD7561]">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A4A7B]">
                   Saved Dates
                 </p>
-                <h2 className="mt-0.5 font-display text-xl font-semibold text-[#49362F]">
+                <h2 className="mt-0.5 font-display text-xl font-semibold text-[#4C1E44]">
                   Recorded Period Entries
                 </h2>
               </div>
@@ -870,7 +870,7 @@ export function CycleCalendarWorkspace() {
                   onClick={handleReloadRecords}
                   disabled={loadingRecords}
                   aria-label="Refresh saved records"
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#E5D9CF] bg-[#F7F4F0] text-[#89776D] transition-colors hover:border-[#AD7561]/50 hover:text-[#49362F] disabled:opacity-60"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#E7D3E6] bg-[#FAF4F2] text-[#6B5368] transition-colors hover:border-[#8A4A7B]/50 hover:text-[#4C1E44] disabled:opacity-60"
                 >
                   <RefreshCw
                     className={`h-3.5 w-3.5 ${
@@ -878,7 +878,7 @@ export function CycleCalendarWorkspace() {
                     }`}
                   />
                 </button>
-                <span className="rounded-full border border-[#E5D9CF] bg-[#EEE7DF] px-3 py-1 text-xs font-semibold text-[#49362F]">
+                <span className="rounded-full border border-[#E7D3E6] bg-[#F7E6E7] px-3 py-1 text-xs font-semibold text-[#4C1E44]">
                   {savedEntries.length}{" "}
                   {savedEntries.length === 1 ? "entry" : "entries"}
                 </span>
@@ -886,33 +886,33 @@ export function CycleCalendarWorkspace() {
             </div>
 
             {loadingRecords ? (
-              <div className="flex items-center justify-center gap-3 rounded-2xl border border-[#E5D9CF] bg-[#F7F4F0] p-6 text-sm text-[#89776D]">
-                <Loader2 className="h-4 w-4 animate-spin text-[#AD7561]" />
+              <div className="flex items-center justify-center gap-3 rounded-2xl border border-[#E7D3E6] bg-[#FAF4F2] p-6 text-sm text-[#6B5368]">
+                <Loader2 className="h-4 w-4 animate-spin text-[#8A4A7B]" />
                 <span>Loading your saved period records...</span>
               </div>
             ) : loadError ? (
               <div
                 role="alert"
-                className="space-y-3 rounded-2xl border border-[#AD7561]/40 bg-[#E9D9CC] p-4 text-sm text-[#49362F]"
+                className="space-y-3 rounded-2xl border border-[#8A4A7B]/40 bg-[#F6E4E6] p-4 text-sm text-[#4C1E44]"
               >
                 <p>{loadError}</p>
                 <button
                   type="button"
                   onClick={handleReloadRecords}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-4 py-1.5 text-xs font-semibold text-[#49362F] transition-colors hover:bg-[#EEE7DF]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-4 py-1.5 text-xs font-semibold text-[#4C1E44] transition-colors hover:bg-[#F7E6E7]"
                 >
-                  <RefreshCw className="h-3.5 w-3.5 text-[#AD7561]" />
+                  <RefreshCw className="h-3.5 w-3.5 text-[#8A4A7B]" />
                   Try again
                 </button>
               </div>
             ) : savedEntries.length === 0 ? (
-              <div className="space-y-1.5 rounded-2xl border border-dashed border-[#E5D9CF] bg-[#F7F4F0] p-5 text-center">
-                <p className="text-sm font-medium text-[#49362F]">
+              <div className="space-y-1.5 rounded-2xl border border-dashed border-[#E7D3E6] bg-[#FAF4F2] p-5 text-center">
+                <p className="text-sm font-medium text-[#4C1E44]">
                   No period dates saved yet
                 </p>
-                <p className="text-xs leading-relaxed text-[#89776D]">
+                <p className="text-xs leading-relaxed text-[#6B5368]">
                   Select a start and end date above and click{" "}
-                  <strong className="text-[#49362F]">
+                  <strong className="text-[#4C1E44]">
                     Save Period Dates
                   </strong>{" "}
                   to save them to your private account.
@@ -933,17 +933,17 @@ export function CycleCalendarWorkspace() {
                       key={entry.id}
                       className={`rounded-2xl border p-4 transition-colors ${
                         isEditing
-                          ? "border-[#AD7561] bg-[#E9D9CC]/60"
-                          : "border-[#E5D9CF] bg-[#F7F4F0]/75 hover:border-[#AD7561]/50"
+                          ? "border-[#8A4A7B] bg-[#F6E4E6]/60"
+                          : "border-[#E7D3E6] bg-[#FAF4F2]/75 hover:border-[#8A4A7B]/50"
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <p className="text-sm font-semibold text-[#49362F]">
+                          <p className="text-sm font-semibold text-[#4C1E44]">
                             {formatReadableDate(entry.startDate)} –{" "}
                             {formatReadableDate(entry.endDate)}
                           </p>
-                          <p className="mt-0.5 text-xs text-[#89776D]">
+                          <p className="mt-0.5 text-xs text-[#6B5368]">
                             {duration} {duration === 1 ? "day" : "days"}{" "}
                             recorded
                           </p>
@@ -954,7 +954,7 @@ export function CycleCalendarWorkspace() {
                             type="button"
                             onClick={() => handleJumpToEntry(entry)}
                             disabled={isDeleting}
-                            className="cursor-pointer rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-3 py-1.5 text-xs font-medium text-[#89776D] transition-colors hover:border-[#AD7561]/50 hover:text-[#49362F] disabled:opacity-60"
+                            className="cursor-pointer rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-3 py-1.5 text-xs font-medium text-[#6B5368] transition-colors hover:border-[#8A4A7B]/50 hover:text-[#4C1E44] disabled:opacity-60"
                           >
                             View
                           </button>
@@ -963,7 +963,7 @@ export function CycleCalendarWorkspace() {
                             onClick={() => handleEditEntry(entry)}
                             disabled={submitting || isDeleting}
                             aria-label={`Edit period ${entry.startDate} to ${entry.endDate}`}
-                            className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#E5D9CF] bg-[#EBD2BF]/65 px-3 py-1.5 text-xs font-semibold text-[#49362F] transition-colors hover:bg-[#AD7561] hover:text-[#FFFCF9] disabled:opacity-60"
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#E7D3E6] bg-[#F7DFE3]/65 px-3 py-1.5 text-xs font-semibold text-[#4C1E44] transition-colors hover:bg-[#8A4A7B] hover:text-[#FFFDFE] disabled:opacity-60"
                           >
                             <Pencil className="h-3 w-3" />
                             Edit
@@ -973,7 +973,7 @@ export function CycleCalendarWorkspace() {
                             onClick={() => handleDeleteEntry(entry.id)}
                             disabled={submitting || Boolean(deletingId)}
                             aria-label={`Remove period ${entry.startDate} to ${entry.endDate}`}
-                            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#E5D9CF] bg-[#FFFCF9] text-[#89776D] transition-colors hover:border-[#AD7561] hover:bg-[#E9D9CC] hover:text-[#49362F] disabled:opacity-60"
+                            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#E7D3E6] bg-[#FFFDFC] text-[#6B5368] transition-colors hover:border-[#8A4A7B] hover:bg-[#F6E4E6] hover:text-[#4C1E44] disabled:opacity-60"
                           >
                             {isDeleting ? (
                               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -993,8 +993,8 @@ export function CycleCalendarWorkspace() {
       </section>
 
       {/* Educational & Privacy Notice */}
-      <section className="rounded-2xl border border-[#E5D9CF] bg-[#EEE7DF] p-5 sm:p-6">
-        <p className="text-xs leading-6 text-[#49362F] sm:text-sm">
+      <section className="rounded-2xl border border-[#E7D3E6] bg-[#F5ECEA] p-5 sm:p-6">
+        <p className="text-xs leading-6 text-[#4C1E44] sm:text-sm">
           <strong>Remember:</strong> CyclHer is an educational and personal
           tracking space—it does not replace professional medical advice. Your
           saved dates are private and accessible only when signed in to your

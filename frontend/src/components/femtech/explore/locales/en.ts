@@ -25,7 +25,7 @@ export const EN_CONTENT: ExploreLocaleContent = {
     continueLabel: "Continue Learning",
     continueCta: "Jump to topic",
     continueEmpty:
-      "Tap any cycle phase, hormone card, or myth below to start your personal discovery trail.",
+      "Open a cycle phase or hormone card to begin your personal learning trail.",
     recentLabel: "Recently Explored",
     recentEmpty: "No topics opened yet.",
     clearRecent: "Clear history",

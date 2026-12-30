@@ -72,7 +72,7 @@ const HORMONE_META: Record<
 > = {
   "hormone:estrogen": {
     key: "estrogen",
-    color: "#AD7561",
+    color: "#8A4A7B",
     shortLabel: "E2",
     anatomyTarget: "lining",
     signalNote: "Produced mainly by growing follicles; signals the uterine lining to thicken.",
@@ -80,7 +80,7 @@ const HORMONE_META: Record<
   },
   "hormone:progesterone": {
     key: "progesterone",
-    color: "#5C4352",
+    color: "#5C3156",
     shortLabel: "P4",
     dash: "6 4",
     anatomyTarget: "corpus-luteum",
@@ -89,7 +89,7 @@ const HORMONE_META: Record<
   },
   "hormone:fsh": {
     key: "fsh",
-    color: "#C89B96",
+    color: "#C996BC",
     shortLabel: "FSH",
     anatomyTarget: "follicle",
     signalNote: "Brain signal encouraging ovarian follicles to grow and mature early in the cycle.",
@@ -97,7 +97,7 @@ const HORMONE_META: Record<
   },
   "hormone:lh": {
     key: "lh",
-    color: "#49362F",
+    color: "#4C1E44",
     shortLabel: "LH",
     anatomyTarget: "ovary",
     signalNote: "A brief sharp surge triggers release of an egg (ovulation) from the mature follicle.",
@@ -250,15 +250,15 @@ export function HormoneLearningHubStage({
   };
 
   return (
-    <div className="space-y-6 rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] p-4 shadow-[0_18px_42px_-20px_rgba(73,54,47,0.2)] sm:p-6 lg:p-7">
+    <div className="space-y-6 rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] p-4 shadow-[0_18px_42px_-20px_rgba(76,30,68,0.2)] sm:p-6 lg:p-7">
       {/* Top interactive bar: timeline status + Play/Pause/Static controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5D9CF] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7D3E6] pb-4">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5C4352] px-3 py-1 text-xs font-semibold text-[#FFFCF9]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5C3156] px-3 py-1 text-xs font-semibold text-[#FFFDFE]">
             <Activity className="h-3.5 w-3.5" aria-hidden="true" />
             {currentPhaseName}
           </span>
-          <span className="text-xs font-medium text-[#89776D]">
+          <span className="text-xs font-medium text-[#6B5368]">
             {activeMeta.originRegion}
           </span>
         </div>
@@ -268,7 +268,7 @@ export function HormoneLearningHubStage({
             type="button"
             disabled={reducedMotion}
             onClick={() => setIsPlaying((prev) => !prev)}
-            className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#AD7561] bg-[#AD7561] px-4 py-1.5 text-xs font-semibold text-[#FFFCF9] transition-colors hover:bg-[#49362F] disabled:cursor-not-allowed disabled:opacity-55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C4352]"
+            className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#8A4A7B] bg-[#8A4A7B] px-4 py-1.5 text-xs font-semibold text-[#FFFDFE] transition-colors hover:bg-[#4C1E44] disabled:cursor-not-allowed disabled:opacity-55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C3156]"
           >
             {isPlaying ? (
               <>
@@ -289,9 +289,9 @@ export function HormoneLearningHubStage({
               setIsPlaying(false);
               setProgress(PHASE_ANCHOR_PROGRESS["phase:menstrual"]);
             }}
-            className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#E5D9CF] bg-[#F7F4F0] px-3.5 py-1.5 text-xs font-semibold text-[#49362F] transition-colors hover:bg-[#EEE7DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AD7561]"
+            className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#E7D3E6] bg-[#FAF4F2] px-3.5 py-1.5 text-xs font-semibold text-[#4C1E44] transition-colors hover:bg-[#F7E6E7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B]"
           >
-            <RotateCcw className="h-3.5 w-3.5 text-[#AD7561]" aria-hidden="true" />
+            <RotateCcw className="h-3.5 w-3.5 text-[#8A4A7B]" aria-hidden="true" />
             Static View
           </button>
         </div>
@@ -300,8 +300,8 @@ export function HormoneLearningHubStage({
       {/* Flagship Side-by-Side Stage: Real 3D Uterus & Ovaries + Animated Hormone Timeline */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
         {/* Left: Photorealistic 3D Medical Render with Symbolic Signaling Overlay */}
-        <div className="flex flex-col justify-between gap-3 rounded-3xl border border-[#E5D9CF] bg-[#EEE7DF]/65 p-3.5 sm:p-4 lg:col-span-5">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E5D9CF] bg-[#D9CFC6] shadow-xs lg:aspect-auto lg:min-h-[270px] lg:flex-1">
+        <div className="flex flex-col justify-between gap-3 rounded-3xl border border-[#E7D3E6] bg-[#F7E6E7]/65 p-3.5 sm:p-4 lg:col-span-5">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E7D3E6] bg-[#D9CFC6] shadow-xs lg:aspect-auto lg:min-h-[270px] lg:flex-1">
             <Image
               src="/femtech/medical/uterus-ovaries-3d.jpg"
               alt="3D medical illustration of the human uterus, fundus, fallopian tubes, ovaries, cervix, and cervical canal"
@@ -309,9 +309,9 @@ export function HormoneLearningHubStage({
               unoptimized
               priority
               sizes="(max-width: 1024px) 100vw, 460px"
-              className="object-cover object-center [filter:sepia(0.28)_saturate(0.76)_contrast(0.99)_brightness(1.04)]"
+              className="object-cover object-center [filter:saturate(0.9)_contrast(0.99)_brightness(1.04)]"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#49362F]/35 via-transparent to-[#E9D9CC]/15" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#4C1E44]/35 via-transparent to-[#F2DCE1]/15" />
 
             {/* Symbolic hormone signaling overlay (explicitly labelled) */}
             <svg
@@ -354,7 +354,7 @@ export function HormoneLearningHubStage({
                     fillOpacity="0.28"
                   />
                   {!reducedMotion && isPlaying && (
-                    <circle r="1.2" fill="#FFFCF9" stroke={activeMeta.color} strokeWidth="0.55">
+                    <circle r="1.2" fill="#FFFDFE" stroke={activeMeta.color} strokeWidth="0.55">
                       <animateMotion dur="2.2s" repeatCount="indefinite" path="M 50 4 Q 31 6 24 22" />
                     </circle>
                   )}
@@ -390,7 +390,7 @@ export function HormoneLearningHubStage({
                     fillOpacity="0.24"
                   />
                   {!reducedMotion && isPlaying && (
-                    <circle r="1.2" fill="#FFFCF9" stroke={activeMeta.color} strokeWidth="0.55">
+                    <circle r="1.2" fill="#FFFDFE" stroke={activeMeta.color} strokeWidth="0.55">
                       <animateMotion dur="2.4s" repeatCount="indefinite" path="M 24 22 Q 36 30 48 25" />
                     </circle>
                   )}
@@ -398,14 +398,14 @@ export function HormoneLearningHubStage({
               )}
             </svg>
 
-            <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-[#E5D9CF] bg-[#FFFCF9]/92 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#49362F] shadow-xs">
+            <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-[#E7D3E6] bg-[#FFFDFC]/92 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4C1E44] shadow-xs">
               3D Anatomy · Uterus &amp; Ovaries
             </span>
           </div>
 
-          <div className="space-y-1.5 rounded-2xl border border-[#E5D9CF] bg-[#FFFCF9]/92 px-3.5 py-2.5 text-[11px] leading-relaxed text-[#89776D]">
-            <p className="flex items-start gap-1.5 text-[#49362F]">
-              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#AD7561]" aria-hidden="true" />
+          <div className="space-y-1.5 rounded-2xl border border-[#E7D3E6] bg-[#FFFDFC]/92 px-3.5 py-2.5 text-[11px] leading-relaxed text-[#6B5368]">
+            <p className="flex items-start gap-1.5 text-[#4C1E44]">
+              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8A4A7B]" aria-hidden="true" />
               <span>
                 <strong>Symbolic overlay:</strong> Hormones are microscopic chemical
                 messengers and are not directly visible. Pulses illustrate general
@@ -418,7 +418,7 @@ export function HormoneLearningHubStage({
                 href="https://commons.wikimedia.org/wiki/File:3D_Medical_Animation_Uterus.jpg"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 font-semibold text-[#5C4352] underline decoration-[#C89B96] underline-offset-2 hover:text-[#49362F]"
+                className="inline-flex items-center gap-0.5 font-semibold text-[#5C3156] underline decoration-[#C996BC] underline-offset-2 hover:text-[#4C1E44]"
               >
                 Scientific Animations (CC BY-SA 4.0)
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -428,7 +428,7 @@ export function HormoneLearningHubStage({
         </div>
 
         {/* Right: Animated 4-Hormone Timeline Graph + Interactive Scrubber */}
-        <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#E5D9CF] bg-[#F7F4F0]/90 p-4 sm:p-5 lg:col-span-7">
+        <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#E7D3E6] bg-[#FAF4F2]/90 p-4 sm:p-5 lg:col-span-7">
           {/* Interactive hormone focus selector */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Select hormone curve">
@@ -442,20 +442,20 @@ export function HormoneLearningHubStage({
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => onSelectHormone(id)}
-                    className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C4352] ${
+                    className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C3156] ${
                       isActive
-                        ? "border-[#49362F] bg-[#49362F] text-[#FFFCF9] shadow-xs"
-                        : "border-[#E5D9CF] bg-[#FFFCF9] text-[#49362F] hover:border-[#AD7561]/55 hover:bg-[#EEE7DF]"
+                        ? "border-[#4C1E44] bg-[#4C1E44] text-[#FFFDFE] shadow-xs"
+                        : "border-[#E7D3E6] bg-[#FFFDFC] text-[#4C1E44] hover:border-[#8A4A7B]/55 hover:bg-[#F7E6E7]"
                     }`}
                   >
                     <span
                       aria-hidden="true"
-                      className="h-2.5 w-2.5 rounded-full border border-[#FFFCF9]/70"
+                      className="h-2.5 w-2.5 rounded-full border border-[#FFFDFE]/70"
                       style={{ backgroundColor: meta.color }}
                     />
                     <span>{hormoneLabels[id]}</span>
                     {isActive && (
-                      <span className="ml-0.5 rounded-full bg-[#FFFCF9]/15 px-1.5 py-0.5 text-[10px]">
+                      <span className="ml-0.5 rounded-full bg-[#FFFDFC]/15 px-1.5 py-0.5 text-[10px]">
                         {levelLabel}
                       </span>
                     )}
@@ -466,7 +466,7 @@ export function HormoneLearningHubStage({
           </div>
 
           {/* Animated SVG Hormone Chart */}
-          <div className="rounded-2xl border border-[#E5D9CF] bg-[#FFFCF9] p-3 sm:p-4">
+          <div className="rounded-2xl border border-[#E7D3E6] bg-[#FFFDFC] p-3 sm:p-4">
             <svg
               viewBox={`0 0 ${chartW} ${chartH}`}
               className="h-48 w-full overflow-visible sm:h-56"
@@ -475,10 +475,10 @@ export function HormoneLearningHubStage({
             >
               {/* Soft phase columns */}
               {[
-                { x: padX, w: usableW * 0.18, fill: "#E9D9CC", op: 0.45 },
-                { x: padX + usableW * 0.18, w: usableW * 0.28, fill: "#FFFCF9", op: 0.6 },
-                { x: padX + usableW * 0.46, w: usableW * 0.1, fill: "#EBD2BF", op: 0.65 },
-                { x: padX + usableW * 0.56, w: usableW * 0.44, fill: "#EEE7DF", op: 0.55 },
+                { x: padX, w: usableW * 0.18, fill: "#F2E0EF", op: 0.45 },
+                { x: padX + usableW * 0.18, w: usableW * 0.28, fill: "#FFFDFE", op: 0.6 },
+                { x: padX + usableW * 0.46, w: usableW * 0.1, fill: "#F4D9EA", op: 0.65 },
+                { x: padX + usableW * 0.56, w: usableW * 0.44, fill: "#F6E1F0", op: 0.55 },
               ].map((band, idx) => (
                 <rect
                   key={idx}
@@ -502,7 +502,7 @@ export function HormoneLearningHubStage({
                     y1={gy}
                     x2={chartW - padX}
                     y2={gy}
-                    stroke="#E5D9CF"
+                    stroke="#E7D3E6"
                     strokeWidth="0.9"
                     strokeDasharray="3 4"
                   />
@@ -515,7 +515,7 @@ export function HormoneLearningHubStage({
                 y1={padTop + usableH}
                 x2={chartW - padX}
                 y2={padTop + usableH}
-                stroke="#C8B9AC"
+                stroke="#E5CFE3"
                 strokeWidth="1.4"
               />
 
@@ -552,7 +552,7 @@ export function HormoneLearningHubStage({
                       cy={dotY}
                       r={isActive ? 4.8 : 2.8}
                       fill={meta.color}
-                      stroke="#FFFCF9"
+                      stroke="#FFFDFE"
                       strokeWidth="1.4"
                     />
                   </g>
@@ -565,7 +565,7 @@ export function HormoneLearningHubStage({
                 y1={padTop - 8}
                 x2={markerX}
                 y2={padTop + usableH + 4}
-                stroke="#5C4352"
+                stroke="#5C3156"
                 strokeWidth="1.6"
                 strokeDasharray="3 2"
               />
@@ -573,8 +573,8 @@ export function HormoneLearningHubStage({
                 cx={markerX}
                 cy={padTop - 8}
                 r="4"
-                fill="#5C4352"
-                stroke="#FFFCF9"
+                fill="#5C3156"
+                stroke="#FFFDFE"
                 strokeWidth="1.2"
               />
 
@@ -592,7 +592,7 @@ export function HormoneLearningHubStage({
                   textAnchor="middle"
                   fontSize="10.5"
                   fontWeight={phaseIndexMap[currentPhaseId] === idx ? "700" : "500"}
-                  fill={phaseIndexMap[currentPhaseId] === idx ? "#5C4352" : "#89776D"}
+                  fill={phaseIndexMap[currentPhaseId] === idx ? "#5C3156" : "#6B5368"}
                 >
                   {tick.label}
                 </text>
@@ -605,7 +605,7 @@ export function HormoneLearningHubStage({
             <div className="flex items-center gap-3">
               <label
                 htmlFor="hormone-cycle-scrubber"
-                className="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-[#49362F]"
+                className="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-[#4C1E44]"
               >
                 Timeline
               </label>
@@ -622,7 +622,7 @@ export function HormoneLearningHubStage({
                   onPhaseChange?.(getPhaseFromProgress(next));
                 }}
                 aria-label="Explore illustrative menstrual cycle timeline"
-                className="h-2 w-full cursor-pointer appearance-none rounded-full bg-[#E5D9CF] accent-[#AD7561]"
+                className="h-2 w-full cursor-pointer appearance-none rounded-full bg-[#E7D3E6] accent-[#8A4A7B]"
               />
             </div>
 
@@ -643,8 +643,8 @@ export function HormoneLearningHubStage({
                     onClick={() => handleJumpPhase(phaseId)}
                     className={`cursor-pointer rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors ${
                       active
-                        ? "border-[#5C4352] bg-[#EBD2BF]/75 text-[#49362F]"
-                        : "border-[#E5D9CF] bg-[#FFFCF9] text-[#89776D] hover:bg-[#EEE7DF] hover:text-[#49362F]"
+                        ? "border-[#5C3156] bg-[#F7DFE3]/75 text-[#4C1E44]"
+                        : "border-[#E7D3E6] bg-[#FFFDFC] text-[#6B5368] hover:bg-[#F7E6E7] hover:text-[#4C1E44]"
                     }`}
                   >
                     {phaseNames[idx]}
@@ -655,12 +655,12 @@ export function HormoneLearningHubStage({
           </div>
 
           {/* Selected hormone takeaway + medical disclaimer */}
-          <div className="space-y-1 rounded-2xl border border-[#E5D9CF] bg-[#E9D9CC]/45 px-4 py-3 text-xs leading-relaxed text-[#49362F]">
+          <div className="space-y-1 rounded-2xl border border-[#E7D3E6] bg-[#F6E4E6]/45 px-4 py-3 text-xs leading-relaxed text-[#4C1E44]">
             <p>
               <strong>{hormoneLabels[activeHormoneId]}:</strong>{" "}
               {activeMeta.signalNote}
             </p>
-            <p className="text-[11px] text-[#89776D]">
+            <p className="text-[11px] text-[#6B5368]">
               Illustrative relative patterns only — cycles naturally vary
               (commonly ~21–35 days in adults) and ovulation does not always
               occur on Day 14.
@@ -670,12 +670,12 @@ export function HormoneLearningHubStage({
       </div>
 
       {/* Synchronized Volumetric Ovarian Follicle & Uterine Lining Cross-Sections */}
-      <div className="space-y-2.5 border-t border-[#E5D9CF] pt-5">
+      <div className="space-y-2.5 border-t border-[#E7D3E6] pt-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5C4352]">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5C3156]">
             Synchronized Inside-the-Body View · Follicle Development &amp; Uterine Lining
           </p>
-          <span className="text-[11px] text-[#89776D]">
+          <span className="text-[11px] text-[#6B5368]">
             Moves with the hormone timeline above
           </span>
         </div>

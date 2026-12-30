@@ -1,49 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
   <defs>
     <linearGradient id="calBg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F7F4F0" />
-      <stop offset="55%" stop-color="#EEE7DF" />
-      <stop offset="100%" stop-color="#E9D9CC" />
+      <stop offset="0%" stop-color="#FAF2F9" />
+      <stop offset="55%" stop-color="#F6E1F0" />
+      <stop offset="100%" stop-color="#F2E0EF" />
     </linearGradient>
     <linearGradient id="calPaper" x1="170" y1="70" x2="470" y2="335" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFCF9" />
-      <stop offset="100%" stop-color="#F7F4F0" />
+      <stop offset="0%" stop-color="#FFFDFE" />
+      <stop offset="100%" stop-color="#FAF2F9" />
     </linearGradient>
   </defs>
 
   <rect width="640" height="400" fill="url(#calBg)" />
 
   <!-- Soft organic backdrop wave -->
-  <path d="M0 305C140 265 250 350 405 320C515 298 585 250 640 270V400H0V305Z" fill="#EBD2BF" fill-opacity="0.45" />
+  <path d="M0 305C140 265 250 350 405 320C515 298 585 250 640 270V400H0V305Z" fill="#F4D9EA" fill-opacity="0.45" />
 
   <!-- Delicate botanical stems on right side -->
-  <g stroke="#AD7561" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+  <g stroke="#8A4A7B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
     <path d="M518 356C514 295 524 235 552 178" />
-    <path d="M522 280C495 268 480 248 482 228C502 232 518 250 522 280Z" fill="#EBD2BF" fill-opacity="0.65" />
-    <path d="M532 235C560 226 582 206 584 185C562 188 542 206 532 235Z" fill="#E9D9CC" fill-opacity="0.8" />
-    <path d="M552 178C568 156 586 146 602 146C596 164 578 176 552 178Z" fill="#AD7561" fill-opacity="0.28" />
-    <circle cx="540" cy="144" r="14" fill="#EBD2BF" fill-opacity="0.7" />
-    <circle cx="510" cy="166" r="10" fill="#FFFCF9" />
+    <path d="M522 280C495 268 480 248 482 228C502 232 518 250 522 280Z" fill="#F4D9EA" fill-opacity="0.65" />
+    <path d="M532 235C560 226 582 206 584 185C562 188 542 206 532 235Z" fill="#F2E0EF" fill-opacity="0.8" />
+    <path d="M552 178C568 156 586 146 602 146C596 164 578 176 552 178Z" fill="#8A4A7B" fill-opacity="0.28" />
+    <circle cx="540" cy="144" r="14" fill="#F4D9EA" fill-opacity="0.7" />
+    <circle cx="510" cy="166" r="10" fill="#FFFDFE" />
   </g>
 
   <!-- Desk calendar stand shadow -->
-  <ellipse cx="305" cy="342" rx="168" ry="16" fill="#49362F" fill-opacity="0.09" />
+  <ellipse cx="305" cy="342" rx="168" ry="16" fill="#4C1E44" fill-opacity="0.09" />
 
   <!-- Desk calendar base stand -->
-  <path d="M168 320L192 92H418L442 320C443 329 436 336 427 336H183C174 336 167 329 168 320Z" fill="#E9D9CC" stroke="#E5D9CF" stroke-width="2" />
+  <path d="M168 320L192 92H418L442 320C443 329 436 336 427 336H183C174 336 167 329 168 320Z" fill="#F2E0EF" stroke="#E7D3E6" stroke-width="2" />
 
   <!-- Calendar page card -->
-  <rect x="176" y="72" width="258" height="242" rx="18" fill="url(#calPaper)" stroke="#E5D9CF" stroke-width="2" />
+  <rect x="176" y="72" width="258" height="242" rx="18" fill="url(#calPaper)" stroke="#E7D3E6" stroke-width="2" />
 
   <!-- Spiral rings -->
-  <g stroke="#89776D" stroke-width="3" stroke-linecap="round">
+  <g stroke="#6B5368" stroke-width="3" stroke-linecap="round">
     <path d="M222 60V82" />
     <path d="M263 60V82" />
     <path d="M305 60V82" />
     <path d="M347 60V82" />
     <path d="M388 60V82" />
   </g>
-  <g fill="#49362F">
+  <g fill="#4C1E44">
     <circle cx="222" cy="84" r="4" />
     <circle cx="263" cy="84" r="4" />
     <circle cx="305" cy="84" r="4" />
@@ -52,12 +52,12 @@
   </g>
 
   <!-- Calendar top header bar -->
-  <rect x="200" y="102" width="96" height="12" rx="6" fill="#49362F" fill-opacity="0.85" />
-  <rect x="360" y="102" width="48" height="12" rx="6" fill="#EBD2BF" />
-  <line x1="200" y1="130" x2="408" y2="130" stroke="#E5D9CF" stroke-width="1.5" />
+  <rect x="200" y="102" width="96" height="12" rx="6" fill="#4C1E44" fill-opacity="0.85" />
+  <rect x="360" y="102" width="48" height="12" rx="6" fill="#F4D9EA" />
+  <line x1="200" y1="130" x2="408" y2="130" stroke="#E7D3E6" stroke-width="1.5" />
 
   <!-- Weekday markers -->
-  <g fill="#89776D" opacity="0.6">
+  <g fill="#6B5368" opacity="0.6">
     <rect x="203" y="144" width="18" height="5" rx="2.5" />
     <rect x="236" y="144" width="18" height="5" rx="2.5" />
     <rect x="269" y="144" width="18" height="5" rx="2.5" />
@@ -66,15 +66,15 @@
     <rect x="368" y="144" width="18" height="5" rx="2.5" />
   </g>
 
-  <!-- Highlighted period row (terracotta & apricot) -->
-  <rect x="232" y="164" width="128" height="32" rx="16" fill="#EBD2BF" fill-opacity="0.72" />
-  <circle cx="246" cy="180" r="12" fill="#AD7561" />
-  <circle cx="279" cy="180" r="8" fill="#AD7561" fill-opacity="0.45" />
-  <circle cx="312" cy="180" r="8" fill="#AD7561" fill-opacity="0.45" />
-  <circle cx="345" cy="180" r="12" fill="#AD7561" />
+  <!-- Highlighted period row (rose & lilac) -->
+  <rect x="232" y="164" width="128" height="32" rx="16" fill="#F4D9EA" fill-opacity="0.72" />
+  <circle cx="246" cy="180" r="12" fill="#8A4A7B" />
+  <circle cx="279" cy="180" r="8" fill="#8A4A7B" fill-opacity="0.45" />
+  <circle cx="312" cy="180" r="8" fill="#8A4A7B" fill-opacity="0.45" />
+  <circle cx="345" cy="180" r="12" fill="#8A4A7B" />
 
   <!-- Remaining calm date dots -->
-  <g fill="#E5D9CF">
+  <g fill="#E7D3E6">
     <circle cx="212" cy="180" r="6" />
     <circle cx="378" cy="180" r="6" />
     <circle cx="212" cy="222" r="6" />
@@ -90,6 +90,6 @@
     <circle cx="345" cy="264" r="6" />
   </g>
   <!-- Today marker -->
-  <circle cx="378" cy="264" r="11" fill="#FFFCF9" stroke="#49362F" stroke-width="2.5" />
-  <circle cx="378" cy="264" r="4" fill="#AD7561" />
+  <circle cx="378" cy="264" r="11" fill="#FFFDFE" stroke="#4C1E44" stroke-width="2.5" />
+  <circle cx="378" cy="264" r="4" fill="#8A4A7B" />
 </svg>
