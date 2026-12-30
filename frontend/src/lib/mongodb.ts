@@ -62,37 +62,45 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
     );
   }
 
-  if (cached.conn && mongoose.connection.readyState === 1) {
+  if (cached.conn && cached.conn.connection.readyState === 1) {
     return cached.conn;
   }
 
   if (!cached.promise) {
-    if (uri.startsWith("mongodb+srv://")) {
-      const currentDns = dns.getServers();
-      if (
-        currentDns.length === 0 ||
-        currentDns.every(
-          (ip) =>
-            ip === "127.0.0.1" ||
-            ip === "::1" ||
-            ip.startsWith("fec0:")
-        )
-      ) {
-        dns.setServers(["8.8.8.8", "1.1.1.1"]);
+    if (uri.startsWith("mongodb+srv://") && !process.env.VERCEL) {
+      try {
+        const currentDns = dns.getServers();
+        if (
+          currentDns.length === 0 ||
+          currentDns.every(
+            (ip) =>
+              ip === "127.0.0.1" ||
+              ip === "::1" ||
+              ip.startsWith("fec0:")
+          )
+        ) {
+          dns.setServers(["8.8.8.8", "1.1.1.1"]);
+        }
+      } catch {
+        // Ignore DNS override restrictions in managed/serverless runtimes
       }
     }
 
     const opts = {
       bufferCommands: false,
-      serverSelectionTimeoutMS: 5000,
+      serverSelectionTimeoutMS: 10000,
     };
 
     cached.promise = mongoose
       .connect(uri, opts)
       .catch(async (error: unknown) => {
         const msg = error instanceof Error ? error.message : "";
-        if (uri.startsWith("mongodb+srv://") && msg.includes("querySrv")) {
-          dns.setServers(["8.8.8.8", "1.1.1.1"]);
+        if (uri.startsWith("mongodb+srv://") && msg.includes("querySrv") && !process.env.VERCEL) {
+          try {
+            dns.setServers(["8.8.8.8", "1.1.1.1"]);
+          } catch {
+            // Ignore DNS override errors
+          }
           return mongoose.connect(uri, opts);
         }
         throw error;
@@ -112,7 +120,7 @@ export function getDatabaseStatus(): {
   readyState: number;
   status: string;
 } {
-  const readyState = mongoose.connection.readyState;
+  const readyState = (cached.conn ?? mongoose).connection.readyState;
   return {
     configured: isMongoUriConfigured(),
     readyState,

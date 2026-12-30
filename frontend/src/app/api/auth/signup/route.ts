@@ -65,30 +65,40 @@ export async function POST(request: Request) {
     });
 
     // Generate single-use verification token hash & send confirmation email.
-    const rawToken = crypto.randomBytes(32).toString("hex");
-    const tokenHash = crypto
-      .createHash("sha256")
-      .update(rawToken)
-      .digest("hex");
+    // Non-fatal after User creation so a transient email/token hiccup never returns 500
+    // after the user account has already been saved to MongoDB.
+    let emailDelivered = false;
+    try {
+      const rawToken = crypto.randomBytes(32).toString("hex");
+      const tokenHash = crypto
+        .createHash("sha256")
+        .update(rawToken)
+        .digest("hex");
 
-    await EmailVerificationToken.create({
-      userId: created._id,
-      tokenHash,
-      expiresAt: new Date(Date.now() + VERIFY_TOKEN_TTL_MS),
-      usedAt: null,
-    });
+      await EmailVerificationToken.create({
+        userId: created._id,
+        tokenHash,
+        expiresAt: new Date(Date.now() + VERIFY_TOKEN_TTL_MS),
+        usedAt: null,
+      });
 
-    const appUrl =
-      process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
-      process.env.AUTH_URL?.replace(/\/$/, "") ||
-      "http://localhost:3000";
-    const verifyUrl = `${appUrl}/verify-email?token=${rawToken}`;
+      const appUrl =
+        process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
+        process.env.AUTH_URL?.replace(/\/$/, "") ||
+        "http://localhost:3000";
+      const verifyUrl = `${appUrl}/verify-email?token=${rawToken}`;
 
-    const emailResult = await sendWelcomeConfirmationEmail(
-      created.email,
-      created.name,
-      verifyUrl
-    );
+      const emailResult = await sendWelcomeConfirmationEmail(
+        created.email,
+        created.name,
+        verifyUrl
+      );
+      emailDelivered = emailResult.delivered;
+    } catch (postCreateErr: unknown) {
+      const name =
+        postCreateErr instanceof Error ? postCreateErr.name : "UnknownError";
+      console.error(`[auth/signup] Post-signup email step failed: ${name}`);
+    }
 
     return jsonSuccess(
       {
@@ -96,10 +106,10 @@ export async function POST(request: Request) {
         name: created.name,
         email: created.email,
         profileCompleted: created.profileCompleted,
-        emailVerificationSent: emailResult.delivered,
+        emailVerificationSent: emailDelivered,
         emailDeliveryConfigured: isEmailConfigured(),
       },
-      emailResult.delivered
+      emailDelivered
         ? "Account created! A confirmation email has been sent to your inbox."
         : "Account created successfully",
       201
