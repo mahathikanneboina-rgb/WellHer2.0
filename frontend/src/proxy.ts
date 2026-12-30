@@ -3,14 +3,20 @@ import type { NextRequest } from "next/server";
 
 const PROTECTED_PREFIXES = [
   "/complete-profile",
-  "/femtech",
+  "/femtech/calendar",
+  "/femtech/symptoms",
+  "/femtech/insights",
+  "/femtech/hormones",
+  "/femtech/myths",
 ];
 
 /**
  * Optimistic Next.js 16 route protection proxy.
  * Checks for an Auth.js session cookie before loading private pages.
- * NOTE: Real cryptographic session verification is always enforced server-side
- * in protected pages (`await auth()`) and API routes (`requireAuthSession()`).
+ * Public educational pages (`/femtech`, `/femtech/life-stages`) remain
+ * accessible like other modules, while all private FemTech pages and API
+ * routes enforce cryptographic verification server-side (`await auth()` and
+ * `requireAuthSession()`).
  */
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -39,6 +45,10 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     "/complete-profile/:path*",
-    "/femtech/:path*",
+    "/femtech/calendar/:path*",
+    "/femtech/symptoms/:path*",
+    "/femtech/insights/:path*",
+    "/femtech/hormones/:path*",
+    "/femtech/myths/:path*",
   ],
 };

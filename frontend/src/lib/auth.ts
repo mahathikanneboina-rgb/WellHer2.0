@@ -8,7 +8,19 @@ import { loginSchema } from "@/lib/validations/auth";
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
+const isVercel = Boolean(process.env.VERCEL);
+const isLocalAuthUrl =
+  !isVercel &&
+  Boolean(
+    process.env.AUTH_URL?.startsWith("http://localhost") ||
+      process.env.AUTH_URL?.startsWith("http://127.0.0.1")
+  );
+const useSecureCookies =
+  process.env.NODE_ENV === "production" && !isLocalAuthUrl;
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  trustHost: true,
+  useSecureCookies,
   session: {
     strategy: "jwt",
     maxAge: 30 * 24 * 60 * 60, // 30 days max; rememberMe=false enforces 1 day inside jwt()
@@ -22,9 +34,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         httpOnly: true,
         sameSite: "lax",
         path: "/",
-        secure:
-          process.env.NODE_ENV === "production" &&
-          !process.env.AUTH_URL?.startsWith("http://localhost"),
+        secure: useSecureCookies,
       },
     },
   },
