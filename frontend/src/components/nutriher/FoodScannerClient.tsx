@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Camera, Info, Loader2, Upload } from "lucide-react";
+import { Camera, Check, Info, Loader2, Plus, Upload } from "lucide-react";
+import type { MealType } from "@/types/nutrition";
 import type { FoodScanResponse } from "@/lib/nutriher/ai-food-scanner";
 
 interface FoodScannerClientProps {
@@ -19,7 +20,48 @@ export function FoodScannerClient({
   const [note, setNote] = useState("");
   const [scanning, setScanning] = useState(false);
   const [result, setResult] = useState<FoodScanResponse | null>(null);
+  const [mealType, setMealType] = useState<MealType>("lunch");
+  const [loggingIdx, setLoggingIdx] = useState<number | null>(null);
+  const [loggedIdxs, setLoggedIdxs] = useState<Record<number, boolean>>({});
+  const [logMessage, setLogMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const handleConfirmLog = async (
+    idx: number,
+    item: FoodScanResponse["items"][number]
+  ) => {
+    setLoggingIdx(idx);
+    setError(null);
+    setLogMessage(null);
+    try {
+      const response = await fetch("/api/nutritech/diary/quick-log", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mealType,
+          title: item.name.slice(0, 100),
+          servingLabel: (item.portion || "1 scanned serving").slice(0, 58),
+          calories: Math.max(0, Math.round(item.calories)),
+          proteinG: Math.max(0, item.proteinG),
+          carbsG: Math.max(0, item.carbsG),
+          fatG: Math.max(0, item.fatG),
+          fiberG: Math.max(0, item.fiberG),
+          notes: "Confirmed from AI Food Scanner",
+        }),
+      });
+      const json = await response.json();
+      if (!response.ok || !json.success) {
+        setError(json.message ?? "Could not log this scanned item.");
+        return;
+      }
+      setLoggedIdxs((prev) => ({ ...prev, [idx]: true }));
+      setLogMessage(`Logged "${item.name}" to your ${mealType} Food Diary!`);
+    } catch {
+      setError("Network error while logging scanned food.");
+    } finally {
+      setLoggingIdx(null);
+    }
+  };
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const picked = event.target.files?.[0] ?? null;
@@ -93,8 +135,8 @@ export function FoodScannerClient({
         <p className="inline-flex items-center gap-2 rounded-full bg-surface border border-line px-3.5 py-1 text-xs font-medium text-ink-muted">
           <Info className="h-3.5 w-3.5 text-berry" />
           {grokConfigured
-            ? "Grok Vision API key detected on server"
-            : "Waiting for XAI_API_KEY in frontend/.env.local — safe fallback active"}
+            ? "Groq Vision API key detected on server"
+            : "Waiting for GROQ_API_KEY in frontend/.env.local — safe fallback active"}
         </p>
       </section>
 
@@ -161,31 +203,87 @@ export function FoodScannerClient({
               Estimated results
             </h2>
             <span className="rounded-full bg-lavender-soft border border-lavender-border px-3 py-1 text-xs font-semibold text-lavender-dark">
-              {result.provider === "grok" ? "Live Grok Vision" : "Offline notice"}
+              {result.provider === "grok" ? "Live Groq Vision" : "Offline notice"}
             </span>
           </div>
 
           <p className="text-sm text-ink-muted">{result.confidenceNote}</p>
 
           {result.items.length > 0 && (
-            <div className="space-y-2.5">
-              {result.items.map((item, idx) => (
-                <div
-                  key={`${item.name}-${idx}`}
-                  className="rounded-2xl border border-line bg-cream/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-                >
-                  <div>
-                    <p className="font-semibold text-ink">{item.name}</p>
-                    <p className="text-xs text-ink-muted">
-                      {item.portion} · P {item.proteinG}g · C {item.carbsG}g · F{" "}
-                      {item.fatG}g · Fiber {item.fiberG}g
-                    </p>
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="font-semibold text-ink">Log as:</span>
+                {(["breakfast", "lunch", "snack", "dinner"] as MealType[]).map(
+                  (m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setMealType(m)}
+                      className={`min-h-[32px] rounded-full border px-3 font-semibold capitalize cursor-pointer ${
+                        mealType === m
+                          ? "bg-sage text-white border-sage"
+                          : "bg-surface border-line text-ink-muted"
+                      }`}
+                    >
+                      {m}
+                    </button>
+                  )
+                )}
+              </div>
+
+              {logMessage && (
+                <p className="rounded-2xl border border-sage-border bg-sage-soft px-4 py-2.5 text-xs font-medium text-sage-dark">
+                  {logMessage}
+                </p>
+              )}
+
+              {result.items.map((item, idx) => {
+                const isLogging = loggingIdx === idx;
+                const isLogged = Boolean(loggedIdxs[idx]);
+                return (
+                  <div
+                    key={`${item.name}-${idx}`}
+                    className="rounded-2xl border border-line bg-cream/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <div>
+                      <p className="font-semibold text-ink">{item.name}</p>
+                      <p className="text-xs text-ink-muted">
+                        {item.portion} · P {item.proteinG}g · C {item.carbsG}g · F{" "}
+                        {item.fatG}g · Fiber {item.fiberG}g
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <span className="text-sm font-bold text-sage-dark">
+                        ~{item.calories} kcal
+                      </span>
+                      <button
+                        type="button"
+                        disabled={isLogging}
+                        onClick={() => void handleConfirmLog(idx, item)}
+                        className={`inline-flex items-center gap-1.5 min-h-[34px] rounded-full px-3.5 text-xs font-semibold cursor-pointer disabled:opacity-60 ${
+                          isLogged
+                            ? "bg-sage-soft text-sage-dark border border-sage-border"
+                            : "bg-sage text-white hover:bg-sage-dark"
+                        }`}
+                      >
+                        {isLogged ? (
+                          <>
+                            <Check className="h-3.5 w-3.5" />
+                            Logged
+                          </>
+                        ) : isLogging ? (
+                          "Saving..."
+                        ) : (
+                          <>
+                            <Plus className="h-3.5 w-3.5" />
+                            Confirm &amp; Log
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
-                  <span className="text-sm font-bold text-sage-dark">
-                    ~{item.calories} kcal
-                  </span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
 

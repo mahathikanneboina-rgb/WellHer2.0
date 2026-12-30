@@ -44,7 +44,7 @@ export async function PUT(request: Request) {
     await NutritionProfile.findOneAndUpdate(
       { userId: toObjectId(authCheck.userId) },
       { $set: updateData },
-      { new: true }
+      { returnDocument: "after" }
     );
 
     const profile = await getOrCreateNutritionProfile(authCheck.userId);

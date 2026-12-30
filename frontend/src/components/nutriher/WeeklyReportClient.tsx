@@ -9,21 +9,34 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Download, FileBarChart2, Flame, Printer } from "lucide-react";
+import { CalendarDays, Download, FileBarChart2, Flame, Printer } from "lucide-react";
 import {
   formatWeeklyReportCsv,
   type WeeklyNutritionReport,
 } from "@/lib/nutriher/weekly-report";
 
+export interface CalendarDayCell {
+  date: string;
+  dayNum: string;
+  monthShort: string;
+  calories: number;
+  waterMl: number;
+  entryCount: number;
+  status: "empty" | "light" | "balanced";
+}
+
 interface WeeklyReportClientProps {
   report: WeeklyNutritionReport;
+  calendarDays: CalendarDayCell[];
   isPreview?: boolean;
 }
 
 export function WeeklyReportClient({
   report,
+  calendarDays,
   isPreview = false,
 }: WeeklyReportClientProps) {
+  const activeDays30 = calendarDays.filter((d) => d.status !== "empty").length;
   const handleDownloadCsv = () => {
     const csv = formatWeeklyReportCsv(report);
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -166,6 +179,70 @@ export function WeeklyReportClient({
           </div>
         </section>
       </div>
+
+      {/* 30-Day Streaks & History Calendar */}
+      <section className="rounded-[2rem] border border-line bg-surface p-6 sm:p-7 shadow-card space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-0.5">
+            <h2 className="font-display text-xl font-semibold text-ink flex items-center gap-2">
+              <CalendarDays className="h-5 w-5 text-sage-dark" />
+              30-day streaks &amp; nutrition calendar
+            </h2>
+            <p className="text-xs text-ink-muted">
+              Hover any day to inspect saved calories, hydration, and entries.
+            </p>
+          </div>
+          <span className="rounded-full bg-sage-soft border border-sage-border px-3 py-1 text-xs font-semibold text-sage-dark">
+            {activeDays30} / 30 active days
+          </span>
+        </div>
+
+        <div className="grid grid-cols-6 sm:grid-cols-10 gap-2">
+          {calendarDays.map((cell) => {
+            const tileStyle =
+              cell.status === "balanced"
+                ? "bg-sage-soft border-sage-border text-sage-dark"
+                : cell.status === "light"
+                  ? "bg-peach-soft/80 border-peach-border text-peach-dark"
+                  : "bg-cream/70 border-line text-ink-soft";
+
+            return (
+              <div
+                key={cell.date}
+                title={`${cell.date}: ${cell.calories} kcal · ${(cell.waterMl / 1000).toFixed(2)} L · ${cell.entryCount} entries`}
+                className={`rounded-2xl border p-2 text-center space-y-0.5 transition-transform hover:scale-105 ${tileStyle}`}
+              >
+                <p className="text-[9px] font-medium uppercase opacity-75">
+                  {cell.monthShort}
+                </p>
+                <p className="text-sm font-bold leading-none">{cell.dayNum}</p>
+                <p className="text-[9px] font-semibold">
+                  {cell.status === "balanced"
+                    ? "●"
+                    : cell.status === "light"
+                      ? "◐"
+                      : "○"}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap gap-3 text-[11px] text-ink-muted">
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2.5 w-2.5 rounded-full bg-sage-soft border border-sage-border" />
+            Balanced day
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2.5 w-2.5 rounded-full bg-peach-soft border border-peach-border" />
+            Light / hydration logged
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2.5 w-2.5 rounded-full bg-cream border border-line" />
+            No entry yet
+          </span>
+        </div>
+      </section>
 
       {/* Highlights */}
       <section className="rounded-[2rem] border border-line bg-surface p-6 shadow-card space-y-2.5">

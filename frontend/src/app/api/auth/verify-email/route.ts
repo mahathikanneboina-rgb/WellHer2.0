@@ -38,7 +38,7 @@ export async function POST(request: Request) {
         expiresAt: { $gt: new Date() },
       },
       { $set: { usedAt: new Date() } },
-      { new: true }
+      { returnDocument: "after" }
     );
 
     if (!record) {
@@ -51,7 +51,7 @@ export async function POST(request: Request) {
     const user = await User.findByIdAndUpdate(
       record.userId,
       { $set: { emailVerifiedAt: new Date() } },
-      { new: true }
+      { returnDocument: "after" }
     )
       .select("name email emailVerifiedAt")
       .lean();

@@ -63,8 +63,8 @@ export function WasteReductionClient({
         <p className="text-sm text-ink-muted max-w-2xl leading-relaxed">
           List items nearing expiry and staples already in your kitchen.{" "}
           {grokConfigured
-            ? "Uses live Grok AI with food-safety reminders."
-            : "Uses built-in zero-waste matcher until XAI_API_KEY is added."}
+            ? "Uses live Groq AI with food-safety reminders."
+            : "Uses built-in zero-waste matcher until GROQ_API_KEY is added."}
         </p>
       </section>
 

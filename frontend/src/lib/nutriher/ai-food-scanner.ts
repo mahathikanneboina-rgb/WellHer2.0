@@ -1,6 +1,6 @@
 /**
  * Feature 4: AI Food Scanner helper
- * Uses server-side Grok Vision when XAI_API_KEY is configured, with an honest
+ * Uses server-side Groq Vision when GROQ_API_KEY is configured, with an honest
  * safe fallback when unconfigured. Never stores uploaded photos publicly.
  */
 import { analyzeFoodImageWithGrok, isGrokConfigured } from "./grok";
@@ -71,7 +71,7 @@ export async function runFoodImageScan(
     items: [],
     confidenceNote: configured
       ? "Live AI vision returned an unreadable response. Try a clearer photo or log manually in the Food Diary."
-      : "Live photo scanning is waiting for XAI_API_KEY in frontend/.env.local. Until then, use the searchable Food Diary or create a custom food.",
+      : "Live photo scanning is waiting for GROQ_API_KEY in frontend/.env.local. Until then, use the searchable Food Diary or create a custom food.",
     disclaimer:
       "WellHer never fabricates nutrition values from an image when AI vision is offline.",
   };

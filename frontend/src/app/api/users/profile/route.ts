@@ -98,7 +98,7 @@ export async function PUT(request: Request) {
           profileCompleted: true,
         },
       },
-      { new: true, runValidators: true }
+      { returnDocument: "after", runValidators: true }
     ).lean();
 
     if (!updated) {

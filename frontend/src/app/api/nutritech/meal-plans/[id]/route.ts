@@ -32,7 +32,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     const updated = await MealPlan.findOneAndUpdate(
       { _id: new mongoose.Types.ObjectId(id), userId: toObjectId(authCheck.userId) },
       { $set: parsed.data },
-      { new: true }
+      { returnDocument: "after" }
     ).lean();
 
     if (!updated) {

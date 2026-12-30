@@ -63,7 +63,7 @@ export async function POST(request: Request) {
           reply:
             "AI Assistant consent is currently turned off in your **Profile & Privacy** settings. Enable it anytime if you'd like live personalized AI replies—or explore **Life-Stage Care** and **Smart Budget Meal Planner** offline!",
           provider: "fallback",
-          grokConfigured: Boolean(process.env.XAI_API_KEY?.trim()),
+          grokConfigured: Boolean(process.env.GROQ_API_KEY?.trim()),
           disclaimer: "Privacy-first: no data is sent to external AI without your consent.",
           consentRequired: true,
         },

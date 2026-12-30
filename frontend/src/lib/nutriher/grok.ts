@@ -1,15 +1,19 @@
 /**
- * Server-side xAI Grok API client for NutriHer.
- * NEVER import this file in client components — XAI_API_KEY must stay server-only.
+ * Server-side Groq AI API client for NutriHer (free-tier friendly, OpenAI-compatible).
+ * NEVER import this file in client components — GROQ_API_KEY must stay server-only.
  */
 
-const XAI_API_URL = "https://api.x.ai/v1/chat/completions";
-const DEFAULT_TEXT_MODEL = process.env.XAI_MODEL?.trim() || "grok-2-latest";
-const DEFAULT_VISION_MODEL = process.env.XAI_VISION_MODEL?.trim() || "grok-2-vision-1212";
-const REQUEST_TIMEOUT_MS = 15000;
+const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+const DEFAULT_TEXT_MODEL = "llama-3.3-70b-versatile";
+const DEFAULT_VISION_MODEL = "meta-llama/llama-4-scout-17b-16e-instruct";
+const REQUEST_TIMEOUT_MS = 20000;
+
+function getGroqApiKey(): string {
+  return process.env.GROQ_API_KEY?.trim() ?? "";
+}
 
 export function isGrokConfigured(): boolean {
-  const key = process.env.XAI_API_KEY?.trim();
+  const key = getGroqApiKey();
   if (!key) return false;
   if (key.includes("your-api-key") || key.includes("<")) return false;
   return key.length >= 12;
@@ -32,7 +36,7 @@ async function callGrokChat(
       ok: false,
       text: "",
       provider: "fallback",
-      error: "XAI_API_KEY is not configured yet.",
+      error: "GROQ_API_KEY is not configured yet.",
     };
   }
 
@@ -40,11 +44,11 @@ async function callGrokChat(
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
   try {
-    const response = await fetch(XAI_API_URL, {
+    const response = await fetch(GROQ_API_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.XAI_API_KEY!.trim()}`,
+        Authorization: `Bearer ${getGroqApiKey()}`,
       },
       body: JSON.stringify({
         model,
@@ -84,7 +88,9 @@ async function callGrokChat(
       ok: false,
       text: "",
       provider: "fallback",
-      error: isAbort ? "AI request timed out." : "AI service temporarily unreachable.",
+      error: isAbort
+        ? "AI request timed out."
+        : "AI service temporarily unreachable.",
     };
   } finally {
     clearTimeout(timer);
@@ -95,12 +101,13 @@ export async function askGrokNutritionText(
   systemPrompt: string,
   userPrompt: string
 ): Promise<GrokResult> {
+  const model = process.env.GROQ_MODEL?.trim() || DEFAULT_TEXT_MODEL;
   return callGrokChat(
     [
       { role: "system", content: systemPrompt },
       { role: "user", content: userPrompt },
     ],
-    DEFAULT_TEXT_MODEL
+    model
   );
 }
 
@@ -108,8 +115,9 @@ export async function analyzeFoodImageWithGrok(
   dataUrl: string,
   userNote: string
 ): Promise<GrokResult> {
+  const model = process.env.GROQ_VISION_MODEL?.trim() || DEFAULT_VISION_MODEL;
   const systemPrompt =
-    "You are a gentle educational nutrition assistant inside WellHer. Identify visible foods in the meal photograph, estimate approximate portion sizes and rough calories/protein/carbs/fat/fiber ranges as JSON ONLY with keys: items (array of {name, portion, calories, proteinG, carbsG, fatG, fiberG}), confidenceNote (string), disclaimer (string). Never give medical diagnoses.";
+    "You are a gentle educational nutrition assistant inside WellHer. Identify visible foods in the meal photograph, estimate approximate portion sizes and rough calories/protein/carbs/fat/fiber ranges as JSON ONLY (no markdown fences) with keys: items (array of {name, portion, calories, proteinG, carbsG, fatG, fiberG}), confidenceNote (string), disclaimer (string). Never give medical diagnoses.";
 
   return callGrokChat(
     [
@@ -130,7 +138,7 @@ export async function analyzeFoodImageWithGrok(
         ],
       },
     ],
-    DEFAULT_VISION_MODEL,
+    model,
     800
   );
 }

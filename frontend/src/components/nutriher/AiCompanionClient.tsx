@@ -83,7 +83,7 @@ export function AiCompanionClient({
           mode,
           text: json.data.reply,
           provider:
-            json.data.provider === "grok" ? "Live Grok AI" : "Built-in guide",
+            json.data.provider === "grok" ? "Live Groq AI" : "Built-in guide",
         },
       ]);
     } catch {
@@ -111,8 +111,8 @@ export function AiCompanionClient({
         <p className="inline-flex items-center gap-1.5 rounded-full bg-surface border border-line px-3 py-1 text-xs font-medium text-ink-muted">
           <Sparkles className="h-3.5 w-3.5 text-lavender-dark" />
           {grokConfigured
-            ? "Connected to live Grok AI"
-            : "Built-in fallback active — add XAI_API_KEY in frontend/.env.local for live Grok AI"}
+            ? "Connected to live Groq AI"
+            : "Built-in fallback active — add GROQ_API_KEY in frontend/.env.local for live Groq AI"}
         </p>
       </section>
 

@@ -115,7 +115,7 @@ export async function generateWasteReductionIdeas(
             provider: "grok",
             grokConfigured: true,
             recipes: parsed.slice(0, 4),
-            aiNote: "Generated live via Grok AI prioritizing ingredients expiring soon.",
+            aiNote: "Generated live via Groq AI prioritizing ingredients expiring soon.",
           };
         }
       } catch {
@@ -140,6 +140,6 @@ export async function generateWasteReductionIdeas(
     recipes,
     aiNote: configured
       ? "Matched using built-in zero-waste recipes (live AI response could not be parsed)."
-      : "Using built-in zero-waste kitchen matcher — add XAI_API_KEY in frontend/.env.local to unlock live Grok AI recipes. Always discard moldy or foul-smelling foods.",
+      : "Using built-in zero-waste kitchen matcher — add GROQ_API_KEY in frontend/.env.local to unlock live Groq AI recipes. Always discard moldy or foul-smelling foods.",
   };
 }

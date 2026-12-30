@@ -164,7 +164,7 @@ export async function getOrCreateNutritionProfile(
   const doc = await NutritionProfile.findOneAndUpdate(
     { userId: uid },
     { $setOnInsert: { userId: uid } },
-    { new: true, upsert: true, setDefaultsOnInsert: true }
+    { returnDocument: "after", upsert: true, setDefaultsOnInsert: true }
   ).lean();
 
   return {
@@ -235,7 +235,7 @@ export async function recalculateUserStreak(
         completedDates: stats.completedDates,
       },
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   return stats;
@@ -271,7 +271,7 @@ export async function recalculateDailyNutrition(
         waterMl: 0,
       },
     },
-    { new: true, upsert: true }
+    { returnDocument: "after", upsert: true }
   ).lean();
 
   return serializeDailyNutrition(updated);

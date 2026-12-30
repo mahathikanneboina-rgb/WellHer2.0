@@ -40,7 +40,7 @@ export async function POST(request: Request) {
         expiresAt: { $gt: new Date() },
       },
       { $set: { usedAt: new Date() } },
-      { new: true }
+      { returnDocument: "after" }
     );
 
     if (!resetRecord) {

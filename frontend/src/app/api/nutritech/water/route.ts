@@ -55,7 +55,7 @@ export async function PATCH(request: Request) {
           mealsLogged: [],
         },
       },
-      { new: true, upsert: true }
+      { returnDocument: "after", upsert: true }
     ).lean();
 
     const timezone = await getUserTimezone(authCheck.userId);
