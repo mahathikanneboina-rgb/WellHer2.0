@@ -34,7 +34,10 @@ export async function POST(request: Request) {
     await connectToDatabase();
 
     const user = await User.findOne({ email }).select("_id email").lean();
+    let emailDeliverySent = false;
+    let emailDeliveryAttempted = false;
     if (user) {
+      emailDeliveryAttempted = true;
       // Invalidate any prior unused reset tokens for this user.
       await PasswordResetToken.deleteMany({
         userId: user._id,
@@ -61,11 +64,16 @@ export async function POST(request: Request) {
       const resetUrl = `${appUrl}/reset-password?token=${rawToken}`;
 
       // Never return or log the raw token. Deliver only through configured SMTP.
-      await sendPasswordResetEmail(user.email, resetUrl);
+      const emailResult = await sendPasswordResetEmail(user.email, resetUrl);
+      emailDeliverySent = emailResult.delivered;
     }
 
     return jsonSuccess(
-      { emailDeliveryConfigured: isEmailConfigured() },
+      {
+        emailDeliveryConfigured: isEmailConfigured(),
+        emailDeliverySent,
+        emailDeliveryAttempted,
+      },
       GENERIC_SUCCESS_MESSAGE,
       200
     );

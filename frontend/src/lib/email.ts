@@ -31,6 +31,21 @@ export function isEmailConfigured(): boolean {
   return smtpConfigured || gmailOAuthConfigured;
 }
 
+function getSenderAddress(): string {
+  const configuredFrom = process.env.EMAIL_FROM?.trim();
+  const oauthUser = process.env.EMAIL_USER?.trim();
+  const smtpUser = process.env.EMAIL_SERVER_USER?.trim();
+
+  if (
+    configuredFrom &&
+    !configuredFrom.toLowerCase().includes("your-email")
+  ) {
+    return configuredFrom;
+  }
+
+  return oauthUser || smtpUser || "WellHer <no-reply@localhost>";
+}
+
 function createTransporter() {
   const port = Number(process.env.EMAIL_SERVER_PORT || 587);
   const oauthConfigured = Boolean(
@@ -144,7 +159,7 @@ export async function sendWelcomeConfirmationEmail(
   try {
     const transporter = createTransporter();
     await transporter.sendMail({
-      from: process.env.EMAIL_FROM?.trim(),
+      from: getSenderAddress(),
       to: recipientEmail,
       subject: `Welcome to WellHer, ${firstName}! Please confirm your email`,
       text,
@@ -204,7 +219,7 @@ export async function sendPasswordResetEmail(
   try {
     const transporter = createTransporter();
     await transporter.sendMail({
-      from: process.env.EMAIL_FROM?.trim(),
+      from: getSenderAddress(),
       to: recipientEmail,
       subject: "Reset your WellHer password",
       text,

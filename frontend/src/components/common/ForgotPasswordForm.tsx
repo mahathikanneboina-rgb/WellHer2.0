@@ -8,6 +8,8 @@ export function ForgotPasswordForm() {
   const [error, setError] = useState<string | null>(null);
   const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
   const [emailConfigured, setEmailConfigured] = useState<boolean>(true);
+  const [emailDeliverySent, setEmailDeliverySent] = useState<boolean>(true);
+  const [emailDeliveryAttempted, setEmailDeliveryAttempted] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -25,7 +27,11 @@ export function ForgotPasswordForm() {
       const result = (await response.json()) as {
         success: boolean;
         message?: string;
-        data?: { emailDeliveryConfigured?: boolean };
+        data?: {
+          emailDeliveryConfigured?: boolean;
+          emailDeliverySent?: boolean;
+          emailDeliveryAttempted?: boolean;
+        };
       };
 
       if (!response.ok || !result.success) {
@@ -39,6 +45,8 @@ export function ForgotPasswordForm() {
           "If an account exists for that email address, a password reset link will be sent."
       );
       setEmailConfigured(Boolean(result.data?.emailDeliveryConfigured));
+      setEmailDeliverySent(Boolean(result.data?.emailDeliverySent));
+      setEmailDeliveryAttempted(Boolean(result.data?.emailDeliveryAttempted));
       setSubmitting(false);
     } catch {
       setError("Network error. Please try again.");
@@ -61,6 +69,15 @@ export function ForgotPasswordForm() {
             Gmail OAuth or <code>EMAIL_SERVER_*</code> settings in <code>frontend/.env.local</code>.
           </p>
         )}
+        {emailConfigured &&
+          emailDeliveryAttempted &&
+          !emailDeliverySent && (
+          <p className="rounded-2xl border border-peach-border bg-peach-soft px-4 py-3 text-xs text-peach-dark leading-relaxed">
+            The reset request was saved, but the email could not be delivered.
+            Check the server email configuration and Gmail OAuth credentials,
+            then request a new link.
+          </p>
+          )}
       </div>
     );
   }
