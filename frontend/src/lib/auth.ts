@@ -19,6 +19,7 @@ const useSecureCookies =
   process.env.NODE_ENV === "production" && !isLocalAuthUrl;
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  secret: process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET,
   trustHost: true,
   useSecureCookies,
   session: {

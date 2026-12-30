@@ -28,8 +28,34 @@ const READY_STATE_LABELS: Record<number, string> = {
   3: "disconnecting",
 };
 
+function readCleanMongoUri(): string {
+  let uri = process.env.MONGODB_URI?.trim() ?? "";
+  // Strip accidental surrounding quotes or trailing semicolons from dashboard copy-paste
+  uri = uri.replace(/^["']|["';]+$/g, "").trim();
+
+  // Sanitize malformed `w=` writeConcern query parameter (prevents MongoWriteConcernError)
+  if (uri.includes("?")) {
+    const qIndex = uri.indexOf("?");
+    const base = uri.slice(0, qIndex);
+    const params = new URLSearchParams(uri.slice(qIndex + 1));
+    const rawW = params.get("w");
+    if (rawW !== null) {
+      const cleanW = rawW.replace(/["';\s]/g, "").trim();
+      if (cleanW === "majority" || /^[0-9]+$/.test(cleanW)) {
+        params.set("w", cleanW);
+      } else {
+        params.set("w", "majority");
+      }
+    }
+    const qs = params.toString();
+    uri = qs ? `${base}?${qs}` : base;
+  }
+
+  return uri;
+}
+
 export function isMongoUriConfigured(): boolean {
-  const uri = process.env.MONGODB_URI?.trim();
+  const uri = readCleanMongoUri();
   if (!uri) {
     return false;
   }
@@ -54,7 +80,7 @@ export class DatabaseConfigurationError extends Error {
 }
 
 export async function connectToDatabase(): Promise<typeof mongoose> {
-  const uri = process.env.MONGODB_URI?.trim();
+  const uri = readCleanMongoUri();
 
   if (!isMongoUriConfigured() || !uri) {
     throw new DatabaseConfigurationError(

@@ -48,21 +48,39 @@ export async function POST(request: Request) {
     const passwordHash = await bcrypt.hash(password, BCRYPT_SALT_ROUNDS);
     const now = new Date();
 
-    const created = await User.create({
-      name,
-      email,
-      passwordHash,
-      emailVerifiedAt: null,
-      consent: {
-        termsAccepted: true,
-        termsAcceptedAt: now,
-        privacyAccepted: true,
-        privacyAcceptedAt: now,
-        healthDataConsent: false,
-        aiAssistantConsent: false,
-      },
-      profileCompleted: false,
-    });
+    let created;
+    try {
+      created = await User.create({
+        name,
+        email,
+        passwordHash,
+        emailVerifiedAt: null,
+        consent: {
+          termsAccepted: true,
+          termsAcceptedAt: now,
+          privacyAccepted: true,
+          privacyAcceptedAt: now,
+          healthDataConsent: false,
+          aiAssistantConsent: false,
+        },
+        profileCompleted: false,
+      });
+    } catch (createErr: unknown) {
+      // On MongoWriteConcernError, MongoDB primary already inserted the document — recover cleanly.
+      const errName = createErr instanceof Error ? createErr.name : "";
+      if (errName === "MongoWriteConcernError") {
+        const msg = createErr instanceof Error ? createErr.message : "";
+        console.warn(`[auth/signup] MongoWriteConcernError on create: ${msg}`);
+        const recovered = await User.findOne({ email });
+        if (recovered) {
+          created = recovered;
+        } else {
+          throw createErr;
+        }
+      } else {
+        throw createErr;
+      }
+    }
 
     // Generate single-use verification token hash & send confirmation email.
     // Non-fatal after User creation so a transient email/token hiccup never returns 500
