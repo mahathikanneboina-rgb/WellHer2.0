@@ -64,27 +64,27 @@ const SEVERITY_OPTIONS: Array<{
   {
     value: "Mild",
     hint: "Noticeable, easy to manage",
-    activeClass: "border-[#E5D9CF] bg-[#EEE7DF] text-[#49362F] shadow-xs",
-    badgeClass: "border-[#E5D9CF] bg-[#EEE7DF] text-[#49362F]",
+    activeClass: "border-[#E7D3E6] bg-[#F7E6E7] text-[#4C1E44] shadow-xs",
+    badgeClass: "border-[#E7D3E6] bg-[#F7E6E7] text-[#4C1E44]",
   },
   {
     value: "Moderate",
     hint: "Affects comfort or focus",
-    activeClass: "border-[#AD7561] bg-[#EBD2BF]/80 text-[#49362F] shadow-xs",
-    badgeClass: "border-[#AD7561]/40 bg-[#EBD2BF]/75 text-[#49362F]",
+    activeClass: "border-[#8A4A7B] bg-[#F7DFE3]/80 text-[#4C1E44] shadow-xs",
+    badgeClass: "border-[#8A4A7B]/40 bg-[#F7DFE3]/75 text-[#4C1E44]",
   },
   {
     value: "Severe",
     hint: "Intense, disrupts daily routine",
-    activeClass: "border-[#49362F] bg-[#49362F] text-[#FFFCF9] shadow-xs",
-    badgeClass: "border-[#49362F] bg-[#49362F] text-[#FFFCF9]",
+    activeClass: "border-[#4C1E44] bg-[#4C1E44] text-[#FFFDFE] shadow-xs",
+    badgeClass: "border-[#4C1E44] bg-[#4C1E44] text-[#FFFDFE]",
   },
 ];
 
 function getSeverityBadgeClass(severity: SymptomSeverity): string {
   return (
     SEVERITY_OPTIONS.find((opt) => opt.value === severity)?.badgeClass ??
-    "border-[#AD7561]/40 bg-[#EBD2BF]/75 text-[#49362F]"
+    "border-[#8A4A7B]/40 bg-[#F7DFE3]/75 text-[#4C1E44]"
   );
 }
 
@@ -400,11 +400,11 @@ export function SymptomJournalWorkspace() {
   if (!isClient) {
     return (
       <div className="space-y-6 pb-8">
-        <div className="h-10 w-40 rounded-full bg-[#E9D9CC] animate-pulse" />
-        <div className="h-24 w-2/3 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse" />
+        <div className="h-10 w-40 rounded-full bg-[#F6E4E6] animate-pulse" />
+        <div className="h-24 w-2/3 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse" />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="h-[560px] rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse lg:col-span-7" />
-          <div className="h-[560px] rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] animate-pulse lg:col-span-5" />
+          <div className="h-[560px] rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse lg:col-span-7" />
+          <div className="h-[560px] rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] animate-pulse lg:col-span-5" />
         </div>
       </div>
     );
@@ -417,38 +417,38 @@ export function SymptomJournalWorkspace() {
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href="/femtech"
-            className="inline-flex items-center gap-2 rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-4 py-2 text-xs font-semibold tracking-wide text-[#49362F] shadow-xs transition-colors hover:bg-[#EEE7DF]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-4 py-2 text-xs font-semibold tracking-wide text-[#4C1E44] shadow-xs transition-colors hover:bg-[#F7E6E7]"
           >
-            <ArrowLeft className="h-3.5 w-3.5 text-[#AD7561]" />
+            <ArrowLeft className="h-3.5 w-3.5 text-[#8A4A7B]" />
             Back to CyclHer
           </Link>
 
           <Link
             href="/femtech/calendar"
-            className="inline-flex items-center gap-2 rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-4 py-2 text-xs font-semibold tracking-wide text-[#89776D] shadow-xs transition-colors hover:border-[#AD7561]/50 hover:text-[#49362F]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-4 py-2 text-xs font-semibold tracking-wide text-[#6B5368] shadow-xs transition-colors hover:border-[#8A4A7B]/50 hover:text-[#4C1E44]"
           >
             Cycle Calendar
-            <ArrowRight className="h-3.5 w-3.5 text-[#AD7561]" />
+            <ArrowRight className="h-3.5 w-3.5 text-[#8A4A7B]" />
           </Link>
         </div>
 
-        <div className="flex flex-col justify-between gap-4 rounded-[2rem] border border-[#E5D9CF] bg-[#E9D9CC] p-6 shadow-[0_14px_34px_-18px_rgba(73,54,47,0.16)] md:flex-row md:items-end sm:p-8">
+        <div className="flex flex-col justify-between gap-4 rounded-[2rem] border border-[#E7D3E6] bg-gradient-to-r from-[#F9ECEA] via-[#F6E6E7] to-[#F2DCE1] p-6 shadow-[0_14px_34px_-18px_rgba(76,30,68,0.16)] md:flex-row md:items-end sm:p-8">
           <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#AD7561] sm:text-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A4A7B] sm:text-sm">
               WELLHER / FEMTECH / SYMPTOM JOURNAL
             </p>
-            <h1 className="font-display text-3xl font-semibold tracking-tight text-[#49362F] sm:text-5xl">
-              Symptom <span className="italic text-[#AD7561]">Journal</span>
+            <h1 className="font-display text-3xl font-semibold tracking-tight text-[#4C1E44] sm:text-5xl">
+              Symptom <span className="italic text-[#8A4A7B]">Journal</span>
             </h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-[#49362F]/85 sm:text-base">
+            <p className="max-w-2xl text-sm leading-relaxed text-[#4C1E44]/85 sm:text-base">
               Record your daily physical and emotional experiences, rate
               overall intensity, and keep personal notes securely in your
               private WellHer account.
             </p>
           </div>
 
-          <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#E5D9CF] bg-[#FFFCF9]/90 px-4 py-2 text-xs font-semibold text-[#49362F] md:self-auto">
-            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#AD7561]" />
+          <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#E7D3E6] bg-[#FFFDFC]/90 px-4 py-2 text-xs font-semibold text-[#4C1E44] md:self-auto">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#8A4A7B]" />
             <span>Today: {formatReadableDate(todayIso)}</span>
           </div>
         </div>
@@ -456,31 +456,31 @@ export function SymptomJournalWorkspace() {
 
       {/* Quick Status Summary Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-3 animate-fade-up-delay-1">
-        <div className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(73,54,47,0.2)] flex items-center gap-4 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] p-5 shadow-xs">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#E5D9CF] bg-[#EEE7DF] text-[#AD7561]">
+        <div className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(76,30,68,0.2)] flex items-center gap-4 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] p-5 shadow-xs">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#E7D3E6] bg-[#F7E6E7] text-[#8A4A7B]">
             <CalendarDays className="h-5 w-5" />
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-medium text-[#89776D]">Selected Date</p>
-            <p className="truncate font-display text-lg font-semibold text-[#49362F]">
+            <p className="text-xs font-medium text-[#6B5368]">Selected Date</p>
+            <p className="truncate font-display text-lg font-semibold text-[#4C1E44]">
               {activeDate ? formatReadableDate(activeDate) : "Choose date"}
             </p>
           </div>
         </div>
 
-        <div className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(73,54,47,0.2)] flex items-center gap-4 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] p-5 shadow-xs">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#E5D9CF] bg-[#EBD2BF]/65 font-display text-lg font-bold text-[#49362F]">
+        <div className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(76,30,68,0.2)] flex items-center gap-4 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] p-5 shadow-xs">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#E7D3E6] bg-[#F7DFE3]/65 font-display text-lg font-bold text-[#4C1E44]">
             {loadingEntries ? (
-              <Loader2 className="h-5 w-5 animate-spin text-[#AD7561]" />
+              <Loader2 className="h-5 w-5 animate-spin text-[#8A4A7B]" />
             ) : (
               savedEntries.length
             )}
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-medium text-[#89776D]">
+            <p className="text-xs font-medium text-[#6B5368]">
               Saved Entries
             </p>
-            <p className="truncate text-sm font-semibold text-[#49362F]">
+            <p className="truncate text-sm font-semibold text-[#4C1E44]">
               {loadingEntries
                 ? "Loading history..."
                 : savedEntries.length === 0
@@ -492,13 +492,13 @@ export function SymptomJournalWorkspace() {
           </div>
         </div>
 
-        <div className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(73,54,47,0.2)] flex items-center gap-4 rounded-3xl border border-[#E5D9CF] bg-[#FFFCF9] p-5 shadow-xs">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#E5D9CF] bg-[#EEE7DF] text-[#49362F]">
-            <ClipboardList className="h-5 w-5 text-[#AD7561]" />
+        <div className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(76,30,68,0.2)] flex items-center gap-4 rounded-3xl border border-[#E7D3E6] bg-[#FFFDFC] p-5 shadow-xs">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#E7D3E6] bg-[#F7E6E7] text-[#4C1E44]">
+            <ClipboardList className="h-5 w-5 text-[#8A4A7B]" />
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-medium text-[#89776D]">Latest Log</p>
-            <p className="truncate text-sm font-semibold text-[#49362F]">
+            <p className="text-xs font-medium text-[#6B5368]">Latest Log</p>
+            <p className="truncate text-sm font-semibold text-[#4C1E44]">
               {latestEntry
                 ? `${formatReadableDate(latestEntry.date)} · ${
                     latestEntry.severity
@@ -512,13 +512,13 @@ export function SymptomJournalWorkspace() {
       {/* Main Workspace: Entry Form + Symptom History */}
       <section className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         {/* Left Column: Symptom Entry Form */}
-        <div className="space-y-6 rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] p-5 shadow-[0_10px_28px_-16px_rgba(73,54,47,0.14)] animate-fade-up-delay-1 sm:p-7 lg:col-span-7">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E5D9CF] pb-4">
+        <div className="space-y-6 rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] p-5 shadow-[0_10px_28px_-16px_rgba(76,30,68,0.14)] animate-fade-up-delay-1 sm:p-7 lg:col-span-7">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E7D3E6] pb-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#AD7561]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A4A7B]">
                 {editingId ? "Update Entry" : "New Entry"}
               </p>
-              <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#49362F] sm:text-3xl">
+              <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#4C1E44] sm:text-3xl">
                 {editingId ? "Edit Symptom Entry" : "Log Daily Symptoms"}
               </h2>
             </div>
@@ -532,7 +532,7 @@ export function SymptomJournalWorkspace() {
                 type="button"
                 disabled={submitting}
                 onClick={handleResetForm}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E5D9CF] bg-[#F7F4F0] px-3.5 py-2 text-xs font-medium text-[#89776D] transition-colors hover:bg-[#EEE7DF] hover:text-[#49362F] disabled:opacity-60"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E7D3E6] bg-[#FAF4F2] px-3.5 py-2 text-xs font-medium text-[#6B5368] transition-colors hover:bg-[#F7E6E7] hover:text-[#4C1E44] disabled:opacity-60"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 {editingId ? "Cancel Edit" : "Reset"}
@@ -543,7 +543,7 @@ export function SymptomJournalWorkspace() {
           {errorMessage && (
             <div
               role="alert"
-              className="rounded-2xl border border-[#AD7561]/40 bg-[#E9D9CC] px-4 py-3 text-sm text-[#49362F] animate-pop-in"
+              className="rounded-2xl border border-[#8A4A7B]/40 bg-[#F6E4E6] px-4 py-3 text-sm text-[#4C1E44] animate-pop-in"
             >
               {errorMessage}
             </div>
@@ -552,9 +552,9 @@ export function SymptomJournalWorkspace() {
           {successMessage && (
             <div
               role="status"
-              className="flex items-start gap-2.5 rounded-2xl border border-[#E5D9CF] bg-[#EEE7DF] px-4 py-3 text-sm text-[#49362F] animate-pop-in"
+              className="flex items-start gap-2.5 rounded-2xl border border-[#E7D3E6] bg-[#F7E6E7] px-4 py-3 text-sm text-[#4C1E44] animate-pop-in"
             >
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#AD7561]" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8A4A7B]" />
               <span>{successMessage}</span>
             </div>
           )}
@@ -565,7 +565,7 @@ export function SymptomJournalWorkspace() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label
                   htmlFor="symptom-entry-date"
-                  className="block text-sm font-semibold text-[#49362F]"
+                  className="block text-sm font-semibold text-[#4C1E44]"
                 >
                   1. Entry date
                 </label>
@@ -578,7 +578,7 @@ export function SymptomJournalWorkspace() {
                       setSuccessMessage(null);
                       setDateOverride(todayIso);
                     }}
-                    className="cursor-pointer rounded-full border border-[#E5D9CF] bg-[#EEE7DF] px-3 py-1 text-xs font-semibold text-[#49362F] transition-colors hover:bg-[#AD7561] hover:text-[#FFFCF9]"
+                    className="cursor-pointer rounded-full border border-[#E7D3E6] bg-[#F7E6E7] px-3 py-1 text-xs font-semibold text-[#4C1E44] transition-colors hover:bg-[#8A4A7B] hover:text-[#FFFDFE]"
                   >
                     Use Today
                   </button>
@@ -595,11 +595,11 @@ export function SymptomJournalWorkspace() {
                   setSuccessMessage(null);
                   setDateOverride(e.target.value);
                 }}
-                className="w-full rounded-2xl border border-[#E5D9CF] bg-[#F7F4F0] px-4 py-3 text-sm text-[#49362F] focus:border-[#AD7561] focus:bg-[#FFFCF9] focus:outline-none focus:ring-2 focus:ring-[#AD7561]/20 disabled:opacity-60 sm:max-w-xs"
+                className="w-full rounded-2xl border border-[#E7D3E6] bg-[#FAF4F2] px-4 py-3 text-sm text-[#4C1E44] focus:border-[#8A4A7B] focus:bg-[#FFFDFC] focus:outline-none focus:ring-2 focus:ring-[#8A4A7B]/20 disabled:opacity-60 sm:max-w-xs"
               />
 
               {existingEntryForActiveDate && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E5D9CF] bg-[#E9D9CC]/70 px-4 py-3 text-xs text-[#49362F]">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E7D3E6] bg-[#F6E4E6]/70 px-4 py-3 text-xs text-[#4C1E44]">
                   <span>
                     You already logged symptoms for{" "}
                     <strong>{formatReadableDate(activeDate)}</strong>.
@@ -609,7 +609,7 @@ export function SymptomJournalWorkspace() {
                     onClick={() =>
                       handleEditEntry(existingEntryForActiveDate)
                     }
-                    className="cursor-pointer rounded-full bg-[#AD7561] px-3.5 py-1.5 text-xs font-semibold text-[#FFFCF9] transition-colors hover:bg-[#49362F]"
+                    className="cursor-pointer rounded-full bg-[#8A4A7B] px-3.5 py-1.5 text-xs font-semibold text-[#FFFDFE] transition-colors hover:bg-[#4C1E44]"
                   >
                     Edit existing entry
                   </button>
@@ -621,14 +621,14 @@ export function SymptomJournalWorkspace() {
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-sm font-semibold text-[#49362F]">
+                  <p className="text-sm font-semibold text-[#4C1E44]">
                     2. Select symptoms experienced
                   </p>
-                  <p className="text-xs text-[#89776D]">
+                  <p className="text-xs text-[#6B5368]">
                     Choose all categories that apply for this day.
                   </p>
                 </div>
-                <span className="rounded-full border border-[#E5D9CF] bg-[#EEE7DF] px-3 py-1 text-xs font-semibold text-[#49362F]">
+                <span className="rounded-full border border-[#E7D3E6] bg-[#F7E6E7] px-3 py-1 text-xs font-semibold text-[#4C1E44]">
                   {selectedSymptoms.length} selected
                 </span>
               </div>
@@ -645,8 +645,8 @@ export function SymptomJournalWorkspace() {
                       key={category}
                       className={`group flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 transition-all duration-200 ${
                         checked
-                          ? "border-[#AD7561] bg-[#EBD2BF]/55 text-[#49362F] shadow-xs"
-                          : "border-[#E5D9CF] bg-[#F7F4F0]/75 text-[#49362F] hover:border-[#AD7561]/50 hover:bg-[#EEE7DF]"
+                          ? "border-[#8A4A7B] bg-[#F7DFE3]/55 text-[#4C1E44] shadow-xs"
+                          : "border-[#E7D3E6] bg-[#FAF4F2]/75 text-[#4C1E44] hover:border-[#8A4A7B]/50 hover:bg-[#F7E6E7]"
                       } ${submitting ? "pointer-events-none opacity-60" : ""}`}
                     >
                       <input
@@ -660,17 +660,17 @@ export function SymptomJournalWorkspace() {
                         aria-hidden="true"
                         className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
                           checked
-                            ? "border-[#AD7561] bg-[#AD7561] text-[#FFFCF9]"
-                            : "border-[#E5D9CF] bg-[#FFFCF9] text-transparent group-hover:border-[#AD7561]"
+                            ? "border-[#8A4A7B] bg-[#8A4A7B] text-[#FFFDFE]"
+                            : "border-[#E7D3E6] bg-[#FFFDFC] text-transparent group-hover:border-[#8A4A7B]"
                         }`}
                       >
                         <Check className="h-3.5 w-3.5" strokeWidth={3} />
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-sm font-semibold leading-tight text-[#49362F]">
+                        <span className="block text-sm font-semibold leading-tight text-[#4C1E44]">
                           {category}
                         </span>
-                        <span className="mt-0.5 block text-xs leading-snug text-[#89776D]">
+                        <span className="mt-0.5 block text-xs leading-snug text-[#6B5368]">
                           {SYMPTOM_DESCRIPTIONS[category]}
                         </span>
                       </span>
@@ -683,10 +683,10 @@ export function SymptomJournalWorkspace() {
             {/* 3. Severity Selector */}
             <div className="space-y-3">
               <div>
-                <p className="text-sm font-semibold text-[#49362F]">
+                <p className="text-sm font-semibold text-[#4C1E44]">
                   3. Overall severity
                 </p>
-                <p className="text-xs text-[#89776D]">
+                <p className="text-xs text-[#6B5368]">
                   Select how mild, moderate, or severe your day felt overall.
                 </p>
               </div>
@@ -704,7 +704,7 @@ export function SymptomJournalWorkspace() {
                       className={`cursor-pointer rounded-2xl border p-3.5 transition-all duration-200 ${
                         isSelected
                           ? option.activeClass
-                          : "border-[#E5D9CF] bg-[#F7F4F0]/75 text-[#49362F] hover:border-[#AD7561]/50 hover:bg-[#EEE7DF]"
+                          : "border-[#E7D3E6] bg-[#FAF4F2]/75 text-[#4C1E44] hover:border-[#8A4A7B]/50 hover:bg-[#F7E6E7]"
                       } ${submitting ? "pointer-events-none opacity-60" : ""}`}
                     >
                       <input
@@ -726,8 +726,8 @@ export function SymptomJournalWorkspace() {
                       <span
                         className={`mt-1 block text-xs ${
                           isSelected && option.value === "Severe"
-                            ? "text-[#FFFCF9]/85"
-                            : "text-[#89776D]"
+                            ? "text-[#FFFDFE]/85"
+                            : "text-[#6B5368]"
                         }`}
                       >
                         {option.hint}
@@ -743,18 +743,18 @@ export function SymptomJournalWorkspace() {
               <div className="flex items-center justify-between gap-2">
                 <label
                   htmlFor="symptom-notes"
-                  className="block text-sm font-semibold text-[#49362F]"
+                  className="block text-sm font-semibold text-[#4C1E44]"
                 >
                   4. Personal notes{" "}
-                  <span className="font-normal text-[#89776D]">
+                  <span className="font-normal text-[#6B5368]">
                     (optional)
                   </span>
                 </label>
                 <span
                   className={`text-xs tabular-nums ${
                     notes.length >= MAX_SYMPTOM_NOTES_LENGTH
-                      ? "font-semibold text-[#AD7561]"
-                      : "text-[#89776D]"
+                      ? "font-semibold text-[#8A4A7B]"
+                      : "text-[#6B5368]"
                   }`}
                 >
                   {notes.length} / {MAX_SYMPTOM_NOTES_LENGTH}
@@ -773,14 +773,14 @@ export function SymptomJournalWorkspace() {
                   setNotes(e.target.value);
                 }}
                 placeholder="Add optional context such as sleep quality, hydration, rest, or timing..."
-                className="w-full resize-y rounded-2xl border border-[#E5D9CF] bg-[#F7F4F0] px-4 py-3 text-sm text-[#49362F] placeholder:text-[#89776D] focus:border-[#AD7561] focus:bg-[#FFFCF9] focus:outline-none focus:ring-2 focus:ring-[#AD7561]/20 disabled:opacity-60"
+                className="w-full resize-y rounded-2xl border border-[#E7D3E6] bg-[#FAF4F2] px-4 py-3 text-sm text-[#4C1E44] placeholder:text-[#6B5368] focus:border-[#8A4A7B] focus:bg-[#FFFDFC] focus:outline-none focus:ring-2 focus:ring-[#8A4A7B]/20 disabled:opacity-60"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#AD7561] px-6 py-3 text-sm font-semibold text-[#FFFCF9] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#49362F] disabled:opacity-60 disabled:hover:translate-y-0"
+              className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#8A4A7B] px-6 py-3 text-sm font-semibold text-[#FFFDFE] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4C1E44] disabled:opacity-60 disabled:hover:translate-y-0"
             >
               {submitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -799,13 +799,13 @@ export function SymptomJournalWorkspace() {
         </div>
 
         {/* Right Column: Symptom History */}
-        <div className="space-y-5 rounded-[2rem] border border-[#E5D9CF] bg-[#FFFCF9] p-5 shadow-xs animate-fade-up-delay-2 sm:p-7 lg:col-span-5">
-          <div className="flex items-center justify-between gap-2 border-b border-[#E5D9CF] pb-4">
+        <div className="space-y-5 rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] p-5 shadow-xs animate-fade-up-delay-2 sm:p-7 lg:col-span-5">
+          <div className="flex items-center justify-between gap-2 border-b border-[#E7D3E6] pb-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#AD7561]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A4A7B]">
                 History
               </p>
-              <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#49362F]">
+              <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#4C1E44]">
                 Previous Entries
               </h2>
             </div>
@@ -816,7 +816,7 @@ export function SymptomJournalWorkspace() {
                 onClick={handleReloadEntries}
                 disabled={loadingEntries}
                 aria-label="Refresh symptom history"
-                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#E5D9CF] bg-[#F7F4F0] text-[#89776D] transition-colors hover:border-[#AD7561]/50 hover:text-[#49362F] disabled:opacity-60"
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#E7D3E6] bg-[#FAF4F2] text-[#6B5368] transition-colors hover:border-[#8A4A7B]/50 hover:text-[#4C1E44] disabled:opacity-60"
               >
                 <RefreshCw
                   className={`h-3.5 w-3.5 ${
@@ -824,7 +824,7 @@ export function SymptomJournalWorkspace() {
                   }`}
                 />
               </button>
-              <span className="rounded-full border border-[#E5D9CF] bg-[#EEE7DF] px-3 py-1 text-xs font-semibold text-[#49362F]">
+              <span className="rounded-full border border-[#E7D3E6] bg-[#F7E6E7] px-3 py-1 text-xs font-semibold text-[#4C1E44]">
                 {savedEntries.length}{" "}
                 {savedEntries.length === 1 ? "entry" : "entries"}
               </span>
@@ -843,8 +843,8 @@ export function SymptomJournalWorkspace() {
                     onClick={() => setSeverityFilter(level)}
                     className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
                       active
-                        ? "border-[#AD7561] bg-[#AD7561] text-[#FFFCF9]"
-                        : "border-[#E5D9CF] bg-[#F7F4F0] text-[#89776D] hover:border-[#AD7561]/50 hover:text-[#49362F]"
+                        ? "border-[#8A4A7B] bg-[#8A4A7B] text-[#FFFDFE]"
+                        : "border-[#E7D3E6] bg-[#FAF4F2] text-[#6B5368] hover:border-[#8A4A7B]/50 hover:text-[#4C1E44]"
                     }`}
                   >
                     {level}
@@ -855,48 +855,48 @@ export function SymptomJournalWorkspace() {
           )}
 
           {loadingEntries ? (
-            <div className="flex items-center justify-center gap-3 rounded-2xl border border-[#E5D9CF] bg-[#F7F4F0] p-6 text-sm text-[#89776D]">
-              <Loader2 className="h-4 w-4 animate-spin text-[#AD7561]" />
+            <div className="flex items-center justify-center gap-3 rounded-2xl border border-[#E7D3E6] bg-[#FAF4F2] p-6 text-sm text-[#6B5368]">
+              <Loader2 className="h-4 w-4 animate-spin text-[#8A4A7B]" />
               <span>Loading your symptom history...</span>
             </div>
           ) : loadError ? (
             <div
               role="alert"
-              className="space-y-3 rounded-2xl border border-[#AD7561]/40 bg-[#E9D9CC] p-4 text-sm text-[#49362F]"
+              className="space-y-3 rounded-2xl border border-[#8A4A7B]/40 bg-[#F6E4E6] p-4 text-sm text-[#4C1E44]"
             >
               <p>{loadError}</p>
               <button
                 type="button"
                 onClick={handleReloadEntries}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-4 py-1.5 text-xs font-semibold text-[#49362F] transition-colors hover:bg-[#EEE7DF]"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-4 py-1.5 text-xs font-semibold text-[#4C1E44] transition-colors hover:bg-[#F7E6E7]"
               >
-                <RefreshCw className="h-3.5 w-3.5 text-[#AD7561]" />
+                <RefreshCw className="h-3.5 w-3.5 text-[#8A4A7B]" />
                 Try again
               </button>
             </div>
           ) : savedEntries.length === 0 ? (
-            <div className="space-y-1.5 rounded-2xl border border-dashed border-[#E5D9CF] bg-[#F7F4F0] p-6 text-center">
-              <p className="text-sm font-medium text-[#49362F]">
+            <div className="space-y-1.5 rounded-2xl border border-dashed border-[#E7D3E6] bg-[#FAF4F2] p-6 text-center">
+              <p className="text-sm font-medium text-[#4C1E44]">
                 No symptom entries saved yet
               </p>
-              <p className="text-xs leading-relaxed text-[#89776D]">
+              <p className="text-xs leading-relaxed text-[#6B5368]">
                 Choose a date, select any symptoms and severity on the left,
                 and click{" "}
-                <strong className="text-[#49362F]">
+                <strong className="text-[#4C1E44]">
                   Save Symptom Entry
                 </strong>{" "}
                 to build your private journal.
               </p>
             </div>
           ) : filteredEntries.length === 0 ? (
-            <div className="space-y-2 rounded-2xl border border-dashed border-[#E5D9CF] bg-[#F7F4F0] p-5 text-center">
-              <p className="text-sm font-medium text-[#49362F]">
+            <div className="space-y-2 rounded-2xl border border-dashed border-[#E7D3E6] bg-[#FAF4F2] p-5 text-center">
+              <p className="text-sm font-medium text-[#4C1E44]">
                 No {severityFilter.toLowerCase()} entries found
               </p>
               <button
                 type="button"
                 onClick={() => setSeverityFilter("All")}
-                className="cursor-pointer rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-3.5 py-1 text-xs font-semibold text-[#49362F] hover:bg-[#EEE7DF]"
+                className="cursor-pointer rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-3.5 py-1 text-xs font-semibold text-[#4C1E44] hover:bg-[#F7E6E7]"
               >
                 Show all entries
               </button>
@@ -912,13 +912,13 @@ export function SymptomJournalWorkspace() {
                     key={entry.id}
                     className={`space-y-3 rounded-2xl border p-4 transition-colors ${
                       isEditing
-                        ? "border-[#AD7561] bg-[#E9D9CC]/60"
-                        : "border-[#E5D9CF] bg-[#F7F4F0]/75 hover:border-[#AD7561]/50"
+                        ? "border-[#8A4A7B] bg-[#F6E4E6]/60"
+                        : "border-[#E7D3E6] bg-[#FAF4F2]/75 hover:border-[#8A4A7B]/50"
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-semibold text-[#49362F]">
+                        <span className="text-sm font-semibold text-[#4C1E44]">
                           {formatReadableDate(entry.date)}
                         </span>
                         <span
@@ -936,7 +936,7 @@ export function SymptomJournalWorkspace() {
                           onClick={() => handleEditEntry(entry)}
                           disabled={submitting || isDeleting}
                           aria-label={`Edit symptom entry for ${entry.date}`}
-                          className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#E5D9CF] bg-[#EBD2BF]/65 px-3 py-1.5 text-xs font-semibold text-[#49362F] transition-colors hover:bg-[#AD7561] hover:text-[#FFFCF9] disabled:opacity-60"
+                          className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#E7D3E6] bg-[#F7DFE3]/65 px-3 py-1.5 text-xs font-semibold text-[#4C1E44] transition-colors hover:bg-[#8A4A7B] hover:text-[#FFFDFE] disabled:opacity-60"
                         >
                           <Pencil className="h-3 w-3" />
                           Edit
@@ -946,7 +946,7 @@ export function SymptomJournalWorkspace() {
                           onClick={() => handleDeleteEntry(entry.id)}
                           disabled={submitting || Boolean(deletingId)}
                           aria-label={`Delete symptom entry for ${entry.date}`}
-                          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#E5D9CF] bg-[#FFFCF9] text-[#89776D] transition-colors hover:border-[#AD7561] hover:bg-[#E9D9CC] hover:text-[#49362F] disabled:opacity-60"
+                          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#E7D3E6] bg-[#FFFDFC] text-[#6B5368] transition-colors hover:border-[#8A4A7B] hover:bg-[#F6E4E6] hover:text-[#4C1E44] disabled:opacity-60"
                         >
                           {isDeleting ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -961,7 +961,7 @@ export function SymptomJournalWorkspace() {
                       {entry.symptoms.map((symptom) => (
                         <span
                           key={symptom}
-                          className="rounded-full border border-[#E5D9CF] bg-[#FFFCF9] px-2.5 py-1 text-xs font-medium text-[#49362F]"
+                          className="rounded-full border border-[#E7D3E6] bg-[#FFFDFC] px-2.5 py-1 text-xs font-medium text-[#4C1E44]"
                         >
                           {symptom}
                         </span>
@@ -969,7 +969,7 @@ export function SymptomJournalWorkspace() {
                     </div>
 
                     {entry.notes && (
-                      <p className="break-words rounded-xl border border-[#E5D9CF] bg-[#FFFCF9] px-3 py-2 text-xs leading-relaxed text-[#89776D]">
+                      <p className="break-words rounded-xl border border-[#E7D3E6] bg-[#FFFDFC] px-3 py-2 text-xs leading-relaxed text-[#6B5368]">
                         {entry.notes}
                       </p>
                     )}
@@ -982,8 +982,8 @@ export function SymptomJournalWorkspace() {
       </section>
 
       {/* Medical Safety Disclaimer */}
-      <section className="rounded-2xl border border-[#E5D9CF] bg-[#EEE7DF] p-5 sm:p-6">
-        <p className="text-xs leading-6 text-[#49362F] sm:text-sm">
+      <section className="rounded-2xl border border-[#E7D3E6] bg-[#F5ECEA] p-5 sm:p-6">
+        <p className="text-xs leading-6 text-[#4C1E44] sm:text-sm">
           <strong>Remember:</strong> CyclHer is a personal symptom-recording
           and educational space—it does not diagnose conditions, identify
           hormonal disorders, or replace professional medical advice. If you

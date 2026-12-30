@@ -1,39 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
   <defs>
     <linearGradient id="qzBg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFCF9" />
-      <stop offset="50%" stop-color="#EEE7DF" />
-      <stop offset="100%" stop-color="#E9D9CC" />
+      <stop offset="0%" stop-color="#FFFDFE" />
+      <stop offset="50%" stop-color="#F6E1F0" />
+      <stop offset="100%" stop-color="#F2E0EF" />
     </linearGradient>
     <radialGradient id="qzGlow" cx="50%" cy="48%" r="45%">
-      <stop offset="0%" stop-color="#FFFCF9" stop-opacity="0.96" />
-      <stop offset="55%" stop-color="#EBD2BF" stop-opacity="0.5" />
-      <stop offset="100%" stop-color="#E9D9CC" stop-opacity="0" />
+      <stop offset="0%" stop-color="#FFFDFE" stop-opacity="0.96" />
+      <stop offset="55%" stop-color="#F4D9EA" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#F2E0EF" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="qzMedal" x1="250" y1="120" x2="390" y2="275" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#EBD2BF" />
-      <stop offset="55%" stop-color="#AD7561" />
-      <stop offset="100%" stop-color="#5C4352" />
+      <stop offset="0%" stop-color="#F4D9EA" />
+      <stop offset="55%" stop-color="#8A4A7B" />
+      <stop offset="100%" stop-color="#5C3156" />
     </linearGradient>
   </defs>
   <rect width="640" height="400" fill="url(#qzBg)" />
   <circle cx="320" cy="196" r="184" fill="url(#qzGlow)" />
-  <path d="M0 326C190 294 450 348 640 310V400H0V326Z" fill="#E9D9CC" fill-opacity="0.72" />
-  <circle cx="320" cy="194" r="124" stroke="#AD7561" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="5 7" />
+  <path d="M0 326C190 294 450 348 640 310V400H0V326Z" fill="#F2E0EF" fill-opacity="0.72" />
+  <circle cx="320" cy="194" r="124" stroke="#8A4A7B" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="5 7" />
   <!-- Symmetrical botanical laurel framing -->
-  <g stroke="#49362F" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#4C1E44" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M226 278C194 242 188 186 212 138" />
-    <path d="M196 226C174 222 162 204 168 186C186 190 196 208 196 226Z" fill="#EBD2BF" />
-    <path d="M198 182C180 174 172 154 180 138C196 144 202 164 198 182Z" fill="#FFFCF9" />
+    <path d="M196 226C174 222 162 204 168 186C186 190 196 208 196 226Z" fill="#F4D9EA" />
+    <path d="M198 182C180 174 172 154 180 138C196 144 202 164 198 182Z" fill="#FFFDFE" />
     <path d="M414 278C446 242 452 186 428 138" />
-    <path d="M444 226C466 222 478 204 472 186C454 190 444 208 444 226Z" fill="#C89B96" fill-opacity="0.5" />
-    <path d="M442 182C460 174 468 154 460 138C444 144 438 164 442 182Z" fill="#FFFCF9" />
+    <path d="M444 226C466 222 478 204 472 186C454 190 444 208 444 226Z" fill="#C996BC" fill-opacity="0.5" />
+    <path d="M442 182C460 174 468 154 460 138C444 144 438 164 442 182Z" fill="#FFFDFE" />
   </g>
   <!-- Center porcelain medallion -->
-  <circle cx="320" cy="194" r="82" fill="#FFFCF9" stroke="#E5D9CF" stroke-width="2" />
+  <circle cx="320" cy="194" r="82" fill="#FFFDFE" stroke="#E7D3E6" stroke-width="2" />
   <circle cx="320" cy="194" r="64" fill="url(#qzMedal)" />
-  <path d="M320 148L332 180L366 184L340 206L348 238L320 220L292 238L300 206L274 184L308 180L320 148Z" fill="#FFFCF9" fill-opacity="0.94" />
-  <circle cx="320" cy="194" r="8" fill="#5C4352" />
-  <rect x="242" y="302" width="156" height="10" rx="5" fill="#E5D9CF" />
-  <rect x="242" y="302" width="108" height="10" rx="5" fill="#AD7561" />
+  <path d="M320 148L332 180L366 184L340 206L348 238L320 220L292 238L300 206L274 184L308 180L320 148Z" fill="#FFFDFE" fill-opacity="0.94" />
+  <circle cx="320" cy="194" r="8" fill="#5C3156" />
+  <rect x="242" y="302" width="156" height="10" rx="5" fill="#E7D3E6" />
+  <rect x="242" y="302" width="108" height="10" rx="5" fill="#8A4A7B" />
 </svg>
