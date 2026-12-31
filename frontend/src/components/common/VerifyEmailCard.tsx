@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 
 type VerifyState = "loading" | "success" | "error";
@@ -18,11 +18,12 @@ export function VerifyEmailCard() {
     token ? "Confirming your email address..." : "Confirmation token is missing."
   );
   const [confirmedName, setConfirmedName] = useState<string | null>(null);
+  const requestedTokenRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!token) return;
+    if (!token || requestedTokenRef.current === token) return;
+    requestedTokenRef.current = token;
 
-    let cancelled = false;
     fetch("/api/auth/verify-email", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -34,7 +35,6 @@ export function VerifyEmailCard() {
           message?: string;
           data?: { name?: string };
         };
-        if (cancelled) return;
         if (res.ok && body.success) {
           setState("success");
           setConfirmedName(body.data?.name?.trim().split(/\s+/)[0] || null);
@@ -47,14 +47,9 @@ export function VerifyEmailCard() {
         }
       })
       .catch(() => {
-        if (cancelled) return;
         setState("error");
         setMessage("Network error. Please try opening the link again.");
       });
-
-    return () => {
-      cancelled = true;
-    };
   }, [token]);
 
   return (
