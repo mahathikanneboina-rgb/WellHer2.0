@@ -42,6 +42,29 @@ export async function POST(request: Request) {
     );
 
     if (!record) {
+      // Handle idempotent re-clicks or React Strict Mode double-requests
+      // if this token was already used to verify the user.
+      const existingUsed = await EmailVerificationToken.findOne({
+        tokenHash,
+        usedAt: { $ne: null },
+      }).lean();
+
+      if (existingUsed) {
+        const verifiedUser = await User.findById(existingUsed.userId)
+          .select("name email emailVerifiedAt")
+          .lean();
+        if (verifiedUser?.emailVerifiedAt) {
+          return jsonSuccess(
+            {
+              verified: true,
+              name: verifiedUser.name,
+              email: verifiedUser.email,
+            },
+            "Your email address has been confirmed!"
+          );
+        }
+      }
+
       return jsonError(
         "This confirmation link is invalid or has expired.",
         400
