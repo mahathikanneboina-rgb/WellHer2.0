@@ -140,7 +140,7 @@ export function MentalWellbeingShell({
   );
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] w-full bg-gradient-to-br from-[#FDF0F6] via-[#FFF9F7] to-[#F5EEFA]">
+    <div className="mental-wellbeing-shell min-h-[calc(100vh-4rem)] w-full bg-gradient-to-br from-[#FDF0F6] via-[#FFF9F7] to-[#F5EEFA]">
       <div className="mx-auto max-w-[1440px] flex flex-col lg:flex-row gap-6 lg:px-6 lg:py-6">
         {/* Desktop Left Sidebar — Mental Wellbeing features only */}
         <aside className="hidden lg:block lg:w-64 shrink-0">
