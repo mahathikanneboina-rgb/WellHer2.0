@@ -2,21 +2,21 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 const PROTECTED_PREFIXES = [
+  "/dashboard",
   "/complete-profile",
-  "/femtech/calendar",
-  "/femtech/symptoms",
-  "/femtech/insights",
-  "/femtech/hormones",
-  "/femtech/myths",
+  "/nutritech",
+  "/nutriher",
+  "/femtech",
+  "/mentalwellbeing",
 ];
 
 /**
  * Optimistic Next.js 16 route protection proxy.
- * Checks for an Auth.js session cookie before loading private pages.
- * Public educational pages (`/femtech`, `/femtech/life-stages`) remain
- * accessible like other modules, while all private FemTech pages and API
- * routes enforce cryptographic verification server-side (`await auth()` and
- * `requireAuthSession()`).
+ * Checks for an Auth.js session cookie before loading any app module.
+ * Only the landing home page (`/`) and auth routes remain public;
+ * clicking any module (`/dashboard`, `/nutritech`, `/nutriher`, `/femtech`,
+ * `/mentalwellbeing`, `/complete-profile`) redirects unauthenticated users
+ * to `/login` (with link to `/signup`).
  */
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -29,9 +29,13 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const hasSessionCookie =
-    request.cookies.has("authjs.session-token") ||
-    request.cookies.has("__Secure-authjs.session-token");
+  const hasSessionCookie = request.cookies
+    .getAll()
+    .some(
+      (cookie) =>
+        cookie.name.startsWith("authjs.session-token") ||
+        cookie.name.startsWith("__Secure-authjs.session-token")
+    );
 
   if (!hasSessionCookie) {
     const loginUrl = new URL("/login", request.url);
@@ -44,11 +48,11 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/dashboard/:path*",
     "/complete-profile/:path*",
-    "/femtech/calendar/:path*",
-    "/femtech/symptoms/:path*",
-    "/femtech/insights/:path*",
-    "/femtech/hormones/:path*",
-    "/femtech/myths/:path*",
+    "/nutritech/:path*",
+    "/nutriher/:path*",
+    "/femtech/:path*",
+    "/mentalwellbeing/:path*",
   ],
 };
