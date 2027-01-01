@@ -12,7 +12,7 @@ export function PhaseIllustration({
   phaseId: ExplorePhaseTopicId;
   active?: boolean;
 }) {
-  const strokeAccent = active ? "#4C1E44" : "#8A4A7B";
+  const strokeAccent = active ? "#3D1833" : "#8F3F5E";
 
   if (phaseId === "phase:menstrual") {
     return (
@@ -21,10 +21,10 @@ export function PhaseIllustration({
         className="h-11 w-11 shrink-0"
         aria-hidden="true"
       >
-        <circle cx="32" cy="32" r="28" fill="#F2E0EF" />
+        <circle cx="32" cy="32" r="28" fill="#F6E4E6" />
         <path
           d="M32 16C26 24 22 30 22 37C22 42.5 26.5 47 32 47C37.5 47 42 42.5 42 37C42 30 38 24 32 16Z"
-          fill="#8A4A7B"
+          fill="#8F3F5E"
           fillOpacity="0.22"
           stroke={strokeAccent}
           strokeWidth="2.2"
@@ -33,7 +33,7 @@ export function PhaseIllustration({
         <path
           d="M27 38C27 40.5 29.2 42.5 32 42.5"
           fill="none"
-          stroke="#4C1E44"
+          stroke="#3D1833"
           strokeWidth="2"
           strokeLinecap="round"
         />
@@ -48,7 +48,7 @@ export function PhaseIllustration({
         className="h-11 w-11 shrink-0"
         aria-hidden="true"
       >
-        <circle cx="32" cy="32" r="28" fill="#F6E1F0" />
+        <circle cx="32" cy="32" r="28" fill="#F7E6E7" />
         <path
           d="M32 47V23"
           stroke={strokeAccent}
@@ -57,14 +57,14 @@ export function PhaseIllustration({
         />
         <path
           d="M32 34C24 34 20 28 21 22C27 22 32 26 32 34Z"
-          fill="#F4D9EA"
+          fill="#F7DFE3"
           stroke={strokeAccent}
           strokeWidth="2"
           strokeLinejoin="round"
         />
         <path
           d="M32 29C39 29 44 24 43 18C37 18 32 22 32 29Z"
-          fill="#8A4A7B"
+          fill="#8F3F5E"
           fillOpacity="0.24"
           stroke={strokeAccent}
           strokeWidth="2"
@@ -81,13 +81,13 @@ export function PhaseIllustration({
         className="h-11 w-11 shrink-0"
         aria-hidden="true"
       >
-        <circle cx="32" cy="32" r="28" fill="#F4D9EA" fillOpacity="0.65" />
+        <circle cx="32" cy="32" r="28" fill="#F7DFE3" fillOpacity="0.65" />
         <circle
           cx="32"
           cy="32"
           r="17"
           fill="none"
-          stroke="#8A4A7B"
+          stroke="#8F3F5E"
           strokeOpacity="0.45"
           strokeWidth="2"
           strokeDasharray="4 4"
@@ -96,12 +96,12 @@ export function PhaseIllustration({
           cx="32"
           cy="32"
           r="9"
-          fill="#8A4A7B"
+          fill="#8F3F5E"
           fillOpacity="0.22"
-          stroke="#4C1E44"
+          stroke="#3D1833"
           strokeWidth="2.2"
         />
-        <circle cx="32" cy="32" r="3" fill="#8A4A7B" />
+        <circle cx="32" cy="32" r="3" fill="#8F3F5E" />
       </svg>
     );
   }
@@ -112,18 +112,18 @@ export function PhaseIllustration({
       className="h-11 w-11 shrink-0"
       aria-hidden="true"
     >
-      <circle cx="32" cy="32" r="28" fill="#F6E1F0" />
+      <circle cx="32" cy="32" r="28" fill="#F7E6E7" />
       <path
         d="M38 19C30 20 24 27 25 35C26 42 32 47 40 46C34 43 32 37 32 32C32 27 34 22 38 19Z"
-        fill="#F4D9EA"
-        stroke="#4C1E44"
+        fill="#F7DFE3"
+        stroke="#3D1833"
         strokeWidth="2.1"
         strokeLinejoin="round"
       />
       <path
         d="M19 42C24 40 29 41 34 44"
         fill="none"
-        stroke="#8A4A7B"
+        stroke="#8F3F5E"
         strokeWidth="2"
         strokeLinecap="round"
       />
@@ -148,7 +148,7 @@ export function CycleRhythmWave({
   const highlightX = PHASE_BAND_X[activePhaseId];
 
   return (
-    <div className="space-y-2 rounded-2xl border border-[#E7D3E6] bg-[#F7E6E7]/60 p-4">
+    <div className="space-y-2 rounded-2xl border border-[#EDE0DE] bg-[#F7E6E7]/60 p-4">
       <svg
         viewBox="0 0 400 108"
         className="h-24 w-full overflow-visible sm:h-28"
@@ -161,23 +161,23 @@ export function CycleRhythmWave({
           width="100"
           height="78"
           rx="12"
-          fill="#F4D9EA"
+          fill="#F7DFE3"
           fillOpacity="0.6"
-          stroke="#E7D3E6"
+          stroke="#EDE0DE"
           strokeWidth="1.5"
           className="transition-all duration-300"
         />
 
         {/* Subtle vertical dividers */}
-        <line x1="100" y1="10" x2="100" y2="82" stroke="#E7D3E6" strokeDasharray="3 3" />
-        <line x1="200" y1="10" x2="200" y2="82" stroke="#E7D3E6" strokeDasharray="3 3" />
-        <line x1="300" y1="10" x2="300" y2="82" stroke="#E7D3E6" strokeDasharray="3 3" />
+        <line x1="100" y1="10" x2="100" y2="82" stroke="#EDE0DE" strokeDasharray="3 3" />
+        <line x1="200" y1="10" x2="200" y2="82" stroke="#EDE0DE" strokeDasharray="3 3" />
+        <line x1="300" y1="10" x2="300" y2="82" stroke="#EDE0DE" strokeDasharray="3 3" />
 
         {/* Estrogen illustrative curve (rose) */}
         <path
           d="M 10 72 C 55 72, 120 68, 175 40 C 205 20, 222 18, 240 44 C 268 62, 315 38, 345 48 C 370 56, 382 68, 392 72"
           fill="none"
-          stroke="#8A4A7B"
+          stroke="#8F3F5E"
           strokeWidth="3"
           strokeLinecap="round"
         />
@@ -186,7 +186,7 @@ export function CycleRhythmWave({
         <path
           d="M 10 76 C 100 76, 180 76, 225 72 C 265 66, 295 26, 335 28 C 365 30, 380 62, 392 75"
           fill="none"
-          stroke="#4C1E44"
+          stroke="#3D1833"
           strokeWidth="3"
           strokeLinecap="round"
           strokeDasharray="6 4"
@@ -204,7 +204,7 @@ export function CycleRhythmWave({
               textAnchor="middle"
               fontSize="10"
               fontWeight={isCurrent ? "700" : "500"}
-              fill={isCurrent ? "#8A4A7B" : "#6B5368"}
+              fill={isCurrent ? "#8F3F5E" : "#6E5960"}
             >
               {label.split(" ")[0]}
             </text>
@@ -227,14 +227,14 @@ const HORMONE_SERIES_META: Record<
   { color: string; shortLabel: string; path: string; peakX: number; peakY: number; dash?: string }
 > = {
   "hormone:estrogen": {
-    color: "#8A4A7B",
+    color: "#8F3F5E",
     shortLabel: "E2",
     path: "M 14 134 C 66 134, 134 118, 186 58 C 210 30, 224 28, 244 74 C 272 108, 326 68, 366 86 C 398 100, 412 124, 426 134",
     peakX: 212,
     peakY: 36,
   },
   "hormone:progesterone": {
-    color: "#5C3156",
+    color: "#4A1D3D",
     shortLabel: "P4",
     path: "M 14 140 C 110 140, 198 140, 242 128 C 282 114, 314 38, 356 42 C 388 46, 408 108, 426 136",
     peakX: 350,
@@ -242,14 +242,14 @@ const HORMONE_SERIES_META: Record<
     dash: "7 4",
   },
   "hormone:fsh": {
-    color: "#C996BC",
+    color: "#D7B9BE",
     shortLabel: "FSH",
     path: "M 14 114 C 54 84, 88 82, 128 110 C 166 128, 194 122, 224 72 C 244 98, 290 128, 426 128",
     peakX: 78,
     peakY: 90,
   },
   "hormone:lh": {
-    color: "#4C1E44",
+    color: "#3D1833",
     shortLabel: "LH",
     path: "M 14 138 L 194 134 C 208 130, 218 28, 226 20 C 234 28, 244 130, 258 134 L 426 138",
     peakX: 226,
@@ -278,7 +278,7 @@ export function HormoneComparisonDiagram({
   ];
 
   return (
-    <div className="space-y-4 rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] p-5 shadow-[0_12px_30px_-18px_rgba(76,30,68,0.16)] sm:p-6">
+    <div className="space-y-4 rounded-[2rem] border border-[#EDE0DE] bg-[#FFFDFC] p-5 shadow-[0_12px_30px_-18px_rgba(76,30,68,0.16)] sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Hormone curves">
           {orderedIds.map((id) => {
@@ -290,15 +290,15 @@ export function HormoneComparisonDiagram({
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => onSelectHormone(id)}
-                className={`inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C3156] ${
+                className={`inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A1D3D] ${
                   isActive
-                    ? "border-[#4C1E44] bg-[#4C1E44] text-[#FFFDFE] shadow-xs"
-                    : "border-[#E7D3E6] bg-[#FAF4F2] text-[#4C1E44] hover:border-[#8A4A7B]/55 hover:bg-[#F7E6E7]"
+                    ? "border-[#3D1833] bg-[#3D1833] text-[#FFFDFC] shadow-xs"
+                    : "border-[#EDE0DE] bg-[#FAF4F2] text-[#3D1833] hover:border-[#8F3F5E]/55 hover:bg-[#F7E6E7]"
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className="h-2.5 w-2.5 rounded-full border border-[#FFFDFE]/60"
+                  className="h-2.5 w-2.5 rounded-full border border-[#FFFDFC]/60"
                   style={{ backgroundColor: meta.color }}
                 />
                 <span>{hormoneLabels[id]}</span>
@@ -306,30 +306,30 @@ export function HormoneComparisonDiagram({
             );
           })}
         </div>
-        <span className="text-[11px] font-medium text-[#6B5368]">
+        <span className="text-[11px] font-medium text-[#6E5960]">
           {HORMONE_SERIES_META[activeHormoneId].shortLabel} · illustrative wave
         </span>
       </div>
 
-      <div className="rounded-2xl border border-[#E7D3E6] bg-gradient-to-b from-[#FAF4F2] to-[#F7E6E7]/65 p-3 sm:p-4">
+      <div className="rounded-2xl border border-[#EDE0DE] bg-gradient-to-b from-[#FAF4F2] to-[#F7E6E7]/65 p-3 sm:p-4">
         <svg
           viewBox="0 0 440 170"
           className="h-44 w-full overflow-visible sm:h-52"
           aria-hidden="true"
         >
           {/* Soft phase column bands */}
-          <rect x="10" y="10" width="105" height="136" rx="10" fill="#F2E0EF" fillOpacity="0.45" />
-          <rect x="115" y="10" width="105" height="136" rx="10" fill="#FFFDFE" fillOpacity="0.65" />
-          <rect x="220" y="10" width="105" height="136" rx="10" fill="#F4D9EA" fillOpacity="0.55" />
-          <rect x="325" y="10" width="105" height="136" rx="10" fill="#F2E0EF" fillOpacity="0.35" />
+          <rect x="10" y="10" width="105" height="136" rx="10" fill="#F6E4E6" fillOpacity="0.45" />
+          <rect x="115" y="10" width="105" height="136" rx="10" fill="#FFFDFC" fillOpacity="0.65" />
+          <rect x="220" y="10" width="105" height="136" rx="10" fill="#F7DFE3" fillOpacity="0.55" />
+          <rect x="325" y="10" width="105" height="136" rx="10" fill="#F6E4E6" fillOpacity="0.35" />
 
           {/* Vertical dividers */}
-          <line x1="115" y1="14" x2="115" y2="144" stroke="#E7D3E6" strokeDasharray="3 3" />
-          <line x1="220" y1="14" x2="220" y2="144" stroke="#E7D3E6" strokeDasharray="3 3" />
-          <line x1="325" y1="14" x2="325" y2="144" stroke="#E7D3E6" strokeDasharray="3 3" />
+          <line x1="115" y1="14" x2="115" y2="144" stroke="#EDE0DE" strokeDasharray="3 3" />
+          <line x1="220" y1="14" x2="220" y2="144" stroke="#EDE0DE" strokeDasharray="3 3" />
+          <line x1="325" y1="14" x2="325" y2="144" stroke="#EDE0DE" strokeDasharray="3 3" />
 
           {/* Baseline */}
-          <line x1="10" y1="144" x2="430" y2="144" stroke="#E7D3E6" strokeWidth="1.5" />
+          <line x1="10" y1="144" x2="430" y2="144" stroke="#EDE0DE" strokeWidth="1.5" />
 
           {/* Curves */}
           {orderedIds.map((id) => {
@@ -360,7 +360,7 @@ export function HormoneComparisonDiagram({
                       cy={meta.peakY}
                       r="4.5"
                       fill={meta.color}
-                      stroke="#FFFDFE"
+                      stroke="#FFFDFC"
                       strokeWidth="1.5"
                     />
                   </>
@@ -378,7 +378,7 @@ export function HormoneComparisonDiagram({
               textAnchor="middle"
               fontSize="10.5"
               fontWeight="600"
-              fill="#4C1E44"
+              fill="#3D1833"
             >
               {label.split(" ")[0]}
             </text>
@@ -386,7 +386,7 @@ export function HormoneComparisonDiagram({
         </svg>
       </div>
 
-      <p className="text-xs leading-relaxed text-[#6B5368]">{caption}</p>
+      <p className="text-xs leading-relaxed text-[#6E5960]">{caption}</p>
     </div>
   );
 }
@@ -402,11 +402,11 @@ export function HormoneSparkline({
         <path
           d="M 6 40 C 34 40, 56 34, 82 14 C 92 8, 100 18, 110 28 C 126 34, 142 20, 156 26 C 166 30, 172 38, 175 40"
           fill="none"
-          stroke="#8A4A7B"
+          stroke="#8F3F5E"
           strokeWidth="3"
           strokeLinecap="round"
         />
-        <circle cx="86" cy="12" r="4" fill="#8A4A7B" />
+        <circle cx="86" cy="12" r="4" fill="#8F3F5E" />
       </svg>
     );
   }
@@ -417,11 +417,11 @@ export function HormoneSparkline({
         <path
           d="M 6 41 C 45 41, 75 41, 95 38 C 115 32, 128 10, 148 12 C 162 14, 170 30, 175 40"
           fill="none"
-          stroke="#4C1E44"
+          stroke="#3D1833"
           strokeWidth="3"
           strokeLinecap="round"
         />
-        <circle cx="144" cy="12" r="4" fill="#4C1E44" />
+        <circle cx="144" cy="12" r="4" fill="#3D1833" />
       </svg>
     );
   }
@@ -432,11 +432,11 @@ export function HormoneSparkline({
         <path
           d="M 6 34 C 24 22, 40 20, 56 32 C 70 38, 78 36, 88 18 C 96 28, 116 38, 175 38"
           fill="none"
-          stroke="#6B5368"
+          stroke="#6E5960"
           strokeWidth="2.8"
           strokeLinecap="round"
         />
-        <circle cx="36" cy="22" r="3.5" fill="#6B5368" />
+        <circle cx="36" cy="22" r="3.5" fill="#6E5960" />
       </svg>
     );
   }
@@ -446,11 +446,11 @@ export function HormoneSparkline({
       <path
         d="M 6 40 L 68 39 C 78 38, 84 10, 90 8 C 96 10, 102 38, 112 39 L 175 40"
         fill="none"
-        stroke="#8A4A7B"
+        stroke="#8F3F5E"
         strokeWidth="3"
         strokeLinecap="round"
       />
-      <circle cx="90" cy="9" r="4" fill="#8A4A7B" />
+      <circle cx="90" cy="9" r="4" fill="#8F3F5E" />
     </svg>
   );
 }

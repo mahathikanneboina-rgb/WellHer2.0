@@ -13,12 +13,14 @@ import {
   BookHeart,
   BookOpen,
   CalendarDays,
+  FileText,
   Flower2,
   Heart,
   LayoutDashboard,
   LineChart,
   Menu,
   ShieldQuestion,
+  Stethoscope,
   X,
 } from "lucide-react";
 
@@ -41,6 +43,16 @@ const NAV_ITEMS = [
     href: "/femtech/myths",
     label: "Myth vs Fact",
     icon: ShieldQuestion,
+  },
+  {
+    href: "/femtech/reports",
+    label: "My Health Reports",
+    icon: FileText,
+  },
+  {
+    href: "/femtech/doctors",
+    label: "Find a Doctor",
+    icon: Stethoscope,
   },
 ] as const;
 
