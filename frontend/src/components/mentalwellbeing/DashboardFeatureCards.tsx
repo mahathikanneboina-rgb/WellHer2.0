@@ -13,7 +13,6 @@ import {
   Moon,
   SmilePlus,
   Sparkles,
-  Wind,
 } from "lucide-react";
 import {
   Area,
@@ -26,7 +25,6 @@ import {
   DASHBOARD_PREVIEW_TABS,
   MOOD_OPTIONS,
 } from "@/lib/mentalwellbeing/constants";
-import { formatDurationHours } from "@/lib/mentalwellbeing/analytics";
 import type { MentalWellbeingOverview } from "@/types/mentalWellbeing";
 
 interface DashboardFeatureCardsProps {
@@ -67,14 +65,6 @@ export function DashboardFeatureCards({
   }, []);
 
   const currentMoodValue = overview.todayCheckIn?.mood ?? null;
-  const latestSleepQuality = overview.latestSleep?.qualityScore ?? null;
-  const latestSleepDuration = overview.latestSleep
-    ? formatDurationHours(overview.latestSleep.durationMinutes)
-    : null;
-  const latestStressLabel = overview.latestStress?.level
-    ? overview.latestStress.level.charAt(0).toUpperCase() +
-      overview.latestStress.level.slice(1)
-    : null;
 
   return (
     <section
