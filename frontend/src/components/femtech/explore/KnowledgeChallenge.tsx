@@ -99,20 +99,20 @@ export function KnowledgeChallenge({
   return (
     <section id="explore-quiz" className="space-y-6">
       <div className="space-y-1.5">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5C3156]">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4A1D3D]">
           {locale.eyebrow}
         </p>
-        <h2 className="font-display text-2xl font-semibold text-[#4C1E44] sm:text-3xl">
+        <h2 className="font-display text-2xl font-semibold text-[#3D1833] sm:text-3xl">
           {locale.title}
         </h2>
-        <p className="max-w-2xl text-sm text-[#6B5368]">{locale.subtitle}</p>
+        <p className="max-w-2xl text-sm text-[#6E5960]">{locale.subtitle}</p>
       </div>
 
-      <div className="overflow-hidden rounded-[2rem] border border-[#E7D3E6] bg-[#FFFDFC] shadow-[0_14px_34px_-18px_rgba(76,30,68,0.16)]">
+      <div className="overflow-hidden rounded-[2rem] border border-[#EDE0DE] bg-[#FFFDFC] shadow-[0_14px_34px_-18px_rgba(76,30,68,0.16)]">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Editorial Visual Side */}
-          <div className="flex flex-col justify-between gap-4 border-b border-[#E7D3E6] bg-gradient-to-br from-[#F9ECEA]/85 via-[#F6E6E7]/75 to-[#F7DFE3]/65 p-5 sm:p-6 lg:col-span-5 lg:border-b-0 lg:border-r">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E7D3E6] bg-[#FAF4F2] shadow-xs">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#EDE0DE] bg-gradient-to-br from-[#F9ECEA]/85 via-[#F6E6E7]/75 to-[#F7DFE3]/65 p-5 sm:p-6 lg:col-span-5 lg:border-b-0 lg:border-r">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#EDE0DE] bg-[#FAF4F2] shadow-xs">
               <Image
                 src="/femtech/explore/knowledge-challenge.svg"
                 alt={locale.title}
@@ -123,13 +123,13 @@ export function KnowledgeChallenge({
               />
             </div>
 
-            <div className="space-y-3 rounded-2xl border border-[#E7D3E6] bg-[#FFFDFC]/90 p-4">
-              <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#4C1E44]">
+            <div className="space-y-3 rounded-2xl border border-[#EDE0DE] bg-[#FFFDFC]/90 p-4">
+              <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#3D1833]">
                 <span>
                   {locale.progressLabel}: {progressPct}%
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#C996BC]/60 bg-[#F7DFE3]/55 px-2.5 py-0.5 text-[#5C3156]">
-                  <Award className="h-3.5 w-3.5 text-[#8A4A7B]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#D7B9BE]/60 bg-[#F7DFE3]/55 px-2.5 py-0.5 text-[#4A1D3D]">
+                  <Award className="h-3.5 w-3.5 text-[#8F3F5E]" aria-hidden="true" />
                   {locale.scoreLabel}: {score}/{locale.questions.length}
                 </span>
               </div>
@@ -139,14 +139,14 @@ export function KnowledgeChallenge({
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={progressPct}
-                className="h-2.5 overflow-hidden rounded-full border border-[#E7D3E6] bg-[#F7E6E7]"
+                className="h-2.5 overflow-hidden rounded-full border border-[#EDE0DE] bg-[#F7E6E7]"
               >
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#8A4A7B] via-[#C996BC] to-[#5C3156] transition-[width] duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-[#8F3F5E] via-[#D7B9BE] to-[#4A1D3D] transition-[width] duration-500"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
-              <p className="text-[11px] leading-relaxed text-[#6B5368]">
+              <p className="text-[11px] leading-relaxed text-[#6E5960]">
                 {locale.disclaimer}
               </p>
             </div>
@@ -158,7 +158,7 @@ export function KnowledgeChallenge({
               <>
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5C3156] px-3 py-1 text-xs font-semibold text-[#FFFDFE]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#4A1D3D] px-3 py-1 text-xs font-semibold text-[#FFFDFC]">
                       <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                       {locale.questionPrefix} {questionIndex + 1} /{" "}
                       {locale.questions.length}
@@ -170,10 +170,10 @@ export function KnowledgeChallenge({
                           aria-hidden="true"
                           className={`h-2 rounded-full transition-all ${
                             idx === questionIndex
-                              ? "w-6 bg-[#8A4A7B]"
+                              ? "w-6 bg-[#8F3F5E]"
                               : idx < questionIndex
-                                ? "w-2 bg-[#5C3156]"
-                                : "w-2 bg-[#E7D3E6]"
+                                ? "w-2 bg-[#4A1D3D]"
+                                : "w-2 bg-[#EDE0DE]"
                           }`}
                         />
                       ))}
@@ -198,9 +198,9 @@ export function KnowledgeChallenge({
                   />
 
                   <h3
-                    className={`rounded-2xl p-2 font-display text-xl font-semibold leading-snug text-[#4C1E44] transition-colors sm:text-2xl ${
+                    className={`rounded-2xl p-2 font-display text-xl font-semibold leading-snug text-[#3D1833] transition-colors sm:text-2xl ${
                       narration.activeSegmentId === "quiz-question"
-                        ? "bg-[#F7DFE3]/55 ring-1 ring-[#8A4A7B]/45"
+                        ? "bg-[#F7DFE3]/55 ring-1 ring-[#8F3F5E]/45"
                         : ""
                     }`}
                   >
@@ -210,7 +210,7 @@ export function KnowledgeChallenge({
                   <div
                     className={`space-y-2.5 rounded-2xl transition-colors ${
                       narration.activeSegmentId === "quiz-options"
-                        ? "bg-[#F7E6E7]/55 p-1.5 ring-1 ring-[#C996BC]/55"
+                        ? "bg-[#F7E6E7]/55 p-1.5 ring-1 ring-[#D7B9BE]/55"
                         : ""
                     }`}
                   >
@@ -219,17 +219,17 @@ export function KnowledgeChallenge({
                       const isAnswer =
                         optionIdx === currentQuestion.correctIndex;
                       let stateClasses =
-                        "border-[#E7D3E6] bg-[#FAF4F2] text-[#4C1E44] hover:border-[#8A4A7B]/60 hover:bg-[#F7E6E7]";
+                        "border-[#EDE0DE] bg-[#FAF4F2] text-[#3D1833] hover:border-[#8F3F5E]/60 hover:bg-[#F7E6E7]";
                       if (isAnswered) {
                         if (isAnswer) {
                           stateClasses =
-                            "border-[#5C3156] bg-[#F7DFE3]/65 text-[#4C1E44] ring-1 ring-[#5C3156]/30";
+                            "border-[#4A1D3D] bg-[#F7DFE3]/65 text-[#3D1833] ring-1 ring-[#4A1D3D]/30";
                         } else if (chosen) {
                           stateClasses =
-                            "border-[#8A4A7B] bg-[#F7E6E7] text-[#4C1E44]";
+                            "border-[#8F3F5E] bg-[#F7E6E7] text-[#3D1833]";
                         } else {
                           stateClasses =
-                            "border-[#E7D3E6] bg-[#FAF4F2]/60 text-[#6B5368]";
+                            "border-[#EDE0DE] bg-[#FAF4F2]/60 text-[#6E5960]";
                         }
                       }
 
@@ -244,13 +244,13 @@ export function KnowledgeChallenge({
                           <span>{option}</span>
                           {isAnswered && isAnswer && (
                             <CheckCircle2
-                              className="h-4.5 w-4.5 shrink-0 text-[#5C3156]"
+                              className="h-4.5 w-4.5 shrink-0 text-[#4A1D3D]"
                               aria-hidden="true"
                             />
                           )}
                           {isAnswered && chosen && !isAnswer && (
                             <XCircle
-                              className="h-4.5 w-4.5 shrink-0 text-[#8A4A7B]"
+                              className="h-4.5 w-4.5 shrink-0 text-[#8F3F5E]"
                               aria-hidden="true"
                             />
                           )}
@@ -265,14 +265,14 @@ export function KnowledgeChallenge({
                       aria-live="polite"
                       className={`space-y-1.5 rounded-2xl border p-4 animate-pop-in ${
                         narration.activeSegmentId === "quiz-explanation"
-                          ? "border-[#5C3156] bg-[#F7DFE3]/55"
-                          : "border-[#C996BC]/60 bg-[#F7E6E7]/75"
+                          ? "border-[#4A1D3D] bg-[#F7DFE3]/55"
+                          : "border-[#D7B9BE]/60 bg-[#F7E6E7]/75"
                       }`}
                     >
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#5C3156]">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#4A1D3D]">
                         {isCorrect ? locale.correctBadge : locale.reviewBadge}
                       </p>
-                      <p className="text-sm leading-relaxed text-[#4C1E44]">
+                      <p className="text-sm leading-relaxed text-[#3D1833]">
                         {currentQuestion.explanation}
                       </p>
                     </div>
@@ -284,7 +284,7 @@ export function KnowledgeChallenge({
                     type="button"
                     disabled={!isAnswered}
                     onClick={handleNext}
-                    className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[#8A4A7B] px-6 py-2.5 text-xs font-semibold text-[#FFFDFE] shadow-xs transition-colors hover:bg-[#4C1E44] disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
+                    className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[#8F3F5E] px-6 py-2.5 text-xs font-semibold text-[#FFFDFC] shadow-xs transition-colors hover:bg-[#3D1833] disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
                   >
                     {questionIndex + 1 >= locale.questions.length
                       ? locale.finishButton
@@ -295,24 +295,24 @@ export function KnowledgeChallenge({
               </>
             ) : (
               <div className="flex flex-1 flex-col items-center justify-center gap-5 py-6 text-center animate-pop-in">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#C996BC]/65 bg-gradient-to-br from-[#F9ECEA] to-[#F7DFE3] text-[#5C3156] shadow-sm">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#D7B9BE]/65 bg-gradient-to-br from-[#F9ECEA] to-[#F7DFE3] text-[#4A1D3D] shadow-sm">
                   <Award className="h-8 w-8" aria-hidden="true" />
                 </span>
                 <div className="max-w-md space-y-2">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A4A7B]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8F3F5E]">
                     {locale.completeEyebrow}
                   </p>
-                  <h3 className="font-display text-2xl font-semibold text-[#4C1E44] sm:text-3xl">
+                  <h3 className="font-display text-2xl font-semibold text-[#3D1833] sm:text-3xl">
                     {locale.completeTitle}
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#6B5368]">
+                  <p className="text-sm leading-relaxed text-[#6E5960]">
                     {locale.completeBody(score, locale.questions.length)}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleRestart}
-                  className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[#5C3156] px-6 py-2.5 text-xs font-semibold text-[#FFFDFE] transition-colors hover:bg-[#4C1E44] sm:text-sm"
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[#4A1D3D] px-6 py-2.5 text-xs font-semibold text-[#FFFDFC] transition-colors hover:bg-[#3D1833] sm:text-sm"
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden="true" />
                   {locale.restartButton}

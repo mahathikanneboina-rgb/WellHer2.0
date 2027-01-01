@@ -666,25 +666,25 @@ export function FemtechLifeStageLearningStudio({
       key={item.videoId}
       type="button"
       onClick={() => openVideo(item)}
-      className="group flex min-h-44 w-full min-w-0 flex-col rounded-[1.4rem] border border-[#E7D3E6] bg-[#FFFDFE] p-4 text-left shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#8A4A7B]/55 hover:shadow-[0_12px_28px_-16px_rgba(76,30,68,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B] sm:p-5"
+      className="group flex min-h-44 w-full min-w-0 flex-col rounded-[1.4rem] border border-[#EDE0DE] bg-[#FFFDFC] p-4 text-left shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#8F3F5E]/55 hover:shadow-[0_12px_28px_-16px_rgba(76,30,68,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F3F5E] sm:p-5"
     >
       <span className="flex items-center justify-between gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E7D3E6] bg-[#F6E1F0] text-[#8A4A7B]">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#EDE0DE] bg-[#F7E6E7] text-[#8F3F5E]">
           <Video className="h-5 w-5" aria-hidden="true" />
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#F4D9EA]/65 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#4C1E44]">
-          <Play className="h-3 w-3 text-[#8A4A7B]" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#F7DFE3]/65 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3D1833]">
+          <Play className="h-3 w-3 text-[#8F3F5E]" aria-hidden="true" />
           {copy.openVideo}
         </span>
       </span>
       <span className="mt-4 flex-1 space-y-1">
-        <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8A4A7B]">
+        <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8F3F5E]">
           {item.publisher}
         </span>
-        <span className="block font-display text-base font-semibold leading-snug text-[#4C1E44]">
+        <span className="block font-display text-base font-semibold leading-snug text-[#3D1833]">
           {item.title}
         </span>
-        <span className="mt-1 block text-xs leading-relaxed text-[#6B5368]">
+        <span className="mt-1 block text-xs leading-relaxed text-[#6E5960]">
           {item.description}
         </span>
       </span>
@@ -704,33 +704,33 @@ export function FemtechLifeStageLearningStudio({
       className="scroll-mt-24 space-y-5"
     >
       <div className="max-w-3xl space-y-2">
-        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#8A4A7B]">
+        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#8F3F5E]">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           {locale.introduction}
         </p>
         <h2
           id={`learning-heading-${stage.id}`}
-          className="font-display text-2xl font-semibold text-[#4C1E44] sm:text-3xl"
+          className="font-display text-2xl font-semibold text-[#3D1833] sm:text-3xl"
         >
           {stage.title}
         </h2>
-        <p className="text-sm leading-relaxed text-[#6B5368]">
+        <p className="text-sm leading-relaxed text-[#6E5960]">
           {copy.learnDescription}
         </p>
       </div>
 
       <section
         aria-labelledby={`learning-progress-title-${stage.id}`}
-        className="space-y-4 rounded-[1.6rem] border border-[#E7D3E6] bg-gradient-to-br from-[#F6E1F0]/85 to-[#FFFDFE] p-4 shadow-xs sm:p-5"
+        className="space-y-4 rounded-[1.6rem] border border-[#EDE0DE] bg-gradient-to-br from-[#F7E6E7]/85 to-[#FFFDFC] p-4 shadow-xs sm:p-5"
       >
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <h3
             id={`learning-progress-title-${stage.id}`}
-            className="font-display text-lg font-semibold text-[#4C1E44]"
+            className="font-display text-lg font-semibold text-[#3D1833]"
           >
             {copy.progressTitle}
           </h3>
-          <span className="text-xs font-semibold text-[#8A4A7B]">
+          <span className="text-xs font-semibold text-[#8F3F5E]">
             {copy.stageProgress}: {currentCompleted.length}/{sections.length}
           </span>
         </div>
@@ -740,44 +740,44 @@ export function FemtechLifeStageLearningStudio({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={progressPercent}
-          className="h-2.5 overflow-hidden rounded-full border border-[#E7D3E6] bg-[#FFFDFE]"
+          className="h-2.5 overflow-hidden rounded-full border border-[#EDE0DE] bg-[#FFFDFC]"
         >
           <div
-            className="h-full rounded-full bg-[#8A4A7B] transition-[width] duration-500"
+            className="h-full rounded-full bg-[#8F3F5E] transition-[width] duration-500"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-          <div className="rounded-xl border border-[#E7D3E6] bg-[#FFFDFE] p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#6B5368]">
+          <div className="rounded-xl border border-[#EDE0DE] bg-[#FFFDFC] p-3">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#6E5960]">
               {copy.topicsExplored}
             </p>
-            <p className="mt-1 font-display text-xl font-semibold text-[#4C1E44]">
+            <p className="mt-1 font-display text-xl font-semibold text-[#3D1833]">
               {topicsExplored}
             </p>
           </div>
-          <div className="rounded-xl border border-[#E7D3E6] bg-[#FFFDFE] p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#6B5368]">
+          <div className="rounded-xl border border-[#EDE0DE] bg-[#FFFDFC] p-3">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#6E5960]">
               {copy.topicsRemaining}
             </p>
-            <p className="mt-1 font-display text-xl font-semibold text-[#4C1E44]">
+            <p className="mt-1 font-display text-xl font-semibold text-[#3D1833]">
               {topicsRemaining}
             </p>
           </div>
-          <div className="rounded-xl border border-[#E7D3E6] bg-[#FFFDFE] p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#6B5368]">
+          <div className="rounded-xl border border-[#EDE0DE] bg-[#FFFDFC] p-3">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#6E5960]">
               {copy.completedChapters}
             </p>
-            <p className="mt-1 font-display text-xl font-semibold text-[#4C1E44]">
+            <p className="mt-1 font-display text-xl font-semibold text-[#3D1833]">
               {completedChapters}/{LIFE_STAGE_ORDER.length}
             </p>
           </div>
         </div>
-        <p className="text-[11px] leading-relaxed text-[#6B5368]">
+        <p className="text-[11px] leading-relaxed text-[#6E5960]">
           {copy.storedLocally}
         </p>
         {(writeError ?? readError) && (
-          <p role="status" className="text-xs font-medium text-[#4C1E44]">
+          <p role="status" className="text-xs font-medium text-[#3D1833]">
             {writeError ?? readError}
           </p>
         )}
@@ -786,7 +786,7 @@ export function FemtechLifeStageLearningStudio({
       <div
         role="tablist"
         aria-label={`${stage.title} learning sections`}
-        className="grid grid-cols-3 gap-2 rounded-2xl border border-[#E7D3E6] bg-[#F6E1F0] p-1.5"
+        className="grid grid-cols-3 gap-2 rounded-2xl border border-[#EDE0DE] bg-[#F7E6E7] p-1.5"
       >
         {tabItems.map(({ key, label, icon: Icon }) => (
           <button
@@ -800,13 +800,13 @@ export function FemtechLifeStageLearningStudio({
             data-learning-tab={key}
             onClick={() => setActiveTab(key)}
             onKeyDown={(event) => selectTabByKeyboard(event, key)}
-            className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B] sm:gap-2 sm:text-sm ${
+            className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F3F5E] sm:gap-2 sm:text-sm ${
               activeTab === key
-                ? "bg-[#FFFDFE] text-[#4C1E44] shadow-xs"
-                : "text-[#6B5368] hover:bg-[#FFFDFE]/70 hover:text-[#4C1E44]"
+                ? "bg-[#FFFDFC] text-[#3D1833] shadow-xs"
+                : "text-[#6E5960] hover:bg-[#FFFDFC]/70 hover:text-[#3D1833]"
             }`}
           >
-            <Icon className="h-4 w-4 shrink-0 text-[#8A4A7B]" aria-hidden="true" />
+            <Icon className="h-4 w-4 shrink-0 text-[#8F3F5E]" aria-hidden="true" />
             {label}
           </button>
         ))}
@@ -817,7 +817,7 @@ export function FemtechLifeStageLearningStudio({
         role="tabpanel"
         aria-labelledby={`learning-tab-${stage.id}-${activeTab}`}
         tabIndex={0}
-        className="min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B]"
+        className="min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F3F5E]"
       >
         {activeTab === "learn" && (
           <div className="space-y-4">
@@ -857,27 +857,27 @@ export function FemtechLifeStageLearningStudio({
                     id={`learning-topic-${stage.id}-${key}`}
                     className={`flex h-full flex-col rounded-[1.5rem] border p-4 shadow-xs transition-all duration-300 sm:p-5 ${
                       isNarrating
-                        ? "border-[#5C3156] bg-[#F4D9EA]/35 shadow-[0_14px_30px_-16px_rgba(92,67,82,0.28)] ring-2 ring-[#5C3156]/25"
+                        ? "border-[#4A1D3D] bg-[#F7DFE3]/35 shadow-[0_14px_30px_-16px_rgba(92,67,82,0.28)] ring-2 ring-[#4A1D3D]/25"
                         : isComplete
-                          ? "border-[#8A4A7B]/60 bg-[#FFFDFE]"
-                          : "border-[#E7D3E6] bg-[#FFFDFE] hover:border-[#8A4A7B]/45"
+                          ? "border-[#8F3F5E]/60 bg-[#FFFDFC]"
+                          : "border-[#EDE0DE] bg-[#FFFDFC] hover:border-[#8F3F5E]/45"
                     }`}
                   >
                     <button
                       type="button"
                       aria-expanded={isExpanded}
                       onClick={() => toggleTopicExpanded(key)}
-                      className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C3156]"
+                      className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A1D3D]"
                     >
                       <span className="flex items-center gap-3 min-w-0">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E7D3E6] bg-[#F6E1F0] text-[#8A4A7B]">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#EDE0DE] bg-[#F7E6E7] text-[#8F3F5E]">
                           <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                         </span>
-                        <h3 className="font-display text-base font-semibold leading-snug text-[#4C1E44]">
+                        <h3 className="font-display text-base font-semibold leading-snug text-[#3D1833]">
                           {data.title}
                         </h3>
                       </span>
-                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E7D3E6] bg-[#FAF2F9] text-[#5C3156]">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#EDE0DE] bg-[#FAF4F2] text-[#4A1D3D]">
                         {isExpanded ? (
                           <ChevronUp className="h-4 w-4" aria-hidden="true" />
                         ) : (
@@ -891,18 +891,18 @@ export function FemtechLifeStageLearningStudio({
                         {data.points.map((point) => (
                           <li
                             key={point}
-                            className="flex items-start gap-2.5 text-sm leading-relaxed text-[#6B5368]"
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-[#6E5960]"
                           >
                             <span
                               aria-hidden="true"
-                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8A4A7B]"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8F3F5E]"
                             />
                             <span>{point}</span>
                           </li>
                         ))}
                       </ul>
                     ) : (
-                      <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#6B5368]">
+                      <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#6E5960]">
                         {data.points[0]}
                       </p>
                     )}
@@ -912,16 +912,16 @@ export function FemtechLifeStageLearningStudio({
                         type="button"
                         aria-pressed={isComplete}
                         onClick={() => toggleCompleted(key)}
-                        className={`inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B] ${
+                        className={`inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F3F5E] ${
                           isComplete
-                            ? "border-[#8A4A7B]/40 bg-[#F4D9EA]/65 text-[#4C1E44] hover:bg-[#F6E1F0]"
-                            : "border-[#E7D3E6] bg-[#FAF2F9] text-[#4C1E44] hover:bg-[#F6E1F0]"
+                            ? "border-[#8F3F5E]/40 bg-[#F7DFE3]/65 text-[#3D1833] hover:bg-[#F7E6E7]"
+                            : "border-[#EDE0DE] bg-[#FAF4F2] text-[#3D1833] hover:bg-[#F7E6E7]"
                         }`}
                       >
                         {isComplete ? (
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[#8A4A7B]" aria-hidden="true" />
+                          <CheckCircle2 className="h-3.5 w-3.5 text-[#8F3F5E]" aria-hidden="true" />
                         ) : (
-                          <Circle className="h-3.5 w-3.5 text-[#6B5368]" aria-hidden="true" />
+                          <Circle className="h-3.5 w-3.5 text-[#6E5960]" aria-hidden="true" />
                         )}
                         {isComplete ? copy.markIncomplete : copy.markComplete}
                       </button>
@@ -932,9 +932,9 @@ export function FemtechLifeStageLearningStudio({
                           setExpandedTopics((prev) => ({ ...prev, [key]: true }));
                           narration.play(topicSegments, narration.selectedLanguage);
                         }}
-                        className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#C996BC]/60 bg-[#FFFDFE] px-3 py-1.5 text-xs font-semibold text-[#5C3156] transition-colors hover:bg-[#F4D9EA]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C3156]"
+                        className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#D7B9BE]/60 bg-[#FFFDFC] px-3 py-1.5 text-xs font-semibold text-[#4A1D3D] transition-colors hover:bg-[#F7DFE3]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A1D3D]"
                       >
-                        <Volume2 className="h-3.5 w-3.5 text-[#8A4A7B]" aria-hidden="true" />
+                        <Volume2 className="h-3.5 w-3.5 text-[#8F3F5E]" aria-hidden="true" />
                         <span>{narrationCopy.listen}</span>
                       </button>
                     </div>
@@ -950,14 +950,14 @@ export function FemtechLifeStageLearningStudio({
             <div className="max-w-3xl space-y-1">
               <h3
                 id={`watch-heading-${stage.id}`}
-                className="font-display text-xl font-semibold text-[#4C1E44]"
+                className="font-display text-xl font-semibold text-[#3D1833]"
               >
                 {copy.videoPlayer}
               </h3>
-              <p className="text-sm leading-relaxed text-[#6B5368]">
+              <p className="text-sm leading-relaxed text-[#6E5960]">
                 {copy.watchDescription}
               </p>
-              <p className="text-xs leading-relaxed text-[#6B5368]">
+              <p className="text-xs leading-relaxed text-[#6E5960]">
                 {copy.captionsNote}
               </p>
             </div>
@@ -965,11 +965,11 @@ export function FemtechLifeStageLearningStudio({
             {video ? (
               <div className="grid gap-3 md:grid-cols-2">
                 {renderVideoCard(video)}
-                <aside className="flex flex-col justify-center rounded-[1.4rem] border border-[#E7D3E6] bg-gradient-to-br from-[#F6E1F0]/80 to-[#FFFDFE] p-5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E7D3E6] bg-[#FFFDFE] text-[#8A4A7B]">
+                <aside className="flex flex-col justify-center rounded-[1.4rem] border border-[#EDE0DE] bg-gradient-to-br from-[#F7E6E7]/80 to-[#FFFDFC] p-5">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#EDE0DE] bg-[#FFFDFC] text-[#8F3F5E]">
                     <Sparkles className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#8A4A7B]">
+                  <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#8F3F5E]">
                     {copy.captionLanguage}:{" "}
                     {language === "te"
                       ? "తెలుగు"
@@ -977,7 +977,7 @@ export function FemtechLifeStageLearningStudio({
                         ? "हिन्दी"
                         : "English"}
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-[#6B5368]">
+                  <p className="mt-1 text-sm leading-relaxed text-[#6E5960]">
                     {copy.captionsNote}
                   </p>
                 </aside>
@@ -985,16 +985,16 @@ export function FemtechLifeStageLearningStudio({
             ) : (
               <aside
                 role="status"
-                className="flex flex-col gap-4 rounded-[1.5rem] border border-[#E7D3E6] bg-gradient-to-br from-[#F2E0EF]/60 via-[#FFFDFE] to-[#F6E1F0]/65 p-5 sm:flex-row sm:items-center sm:p-6"
+                className="flex flex-col gap-4 rounded-[1.5rem] border border-[#EDE0DE] bg-gradient-to-br from-[#F6E4E6]/60 via-[#FFFDFC] to-[#F7E6E7]/65 p-5 sm:flex-row sm:items-center sm:p-6"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#E7D3E6] bg-[#FFFDFE] text-[#8A4A7B]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#EDE0DE] bg-[#FFFDFC] text-[#8F3F5E]">
                   <Film className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div className="flex-1 space-y-1">
-                  <h3 className="font-display text-lg font-semibold text-[#4C1E44]">
+                  <h3 className="font-display text-lg font-semibold text-[#3D1833]">
                     {copy.noVideoTitle}
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#6B5368]">
+                  <p className="text-sm leading-relaxed text-[#6E5960]">
                     {copy.noVideoDescription}
                   </p>
                 </div>
@@ -1003,10 +1003,10 @@ export function FemtechLifeStageLearningStudio({
                     href={stage.references[0].href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 self-start rounded-full border border-[#E7D3E6] bg-[#FFFDFE] px-4 py-2 text-xs font-semibold text-[#4C1E44] transition-colors hover:bg-[#F6E1F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B] sm:self-center"
+                    className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 self-start rounded-full border border-[#EDE0DE] bg-[#FFFDFC] px-4 py-2 text-xs font-semibold text-[#3D1833] transition-colors hover:bg-[#F7E6E7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F3F5E] sm:self-center"
                   >
                     {copy.trustedResource}
-                    <ExternalLink className="h-3.5 w-3.5 text-[#8A4A7B]" aria-hidden="true" />
+                    <ExternalLink className="h-3.5 w-3.5 text-[#8F3F5E]" aria-hidden="true" />
                   </a>
                 )}
               </aside>
@@ -1014,7 +1014,7 @@ export function FemtechLifeStageLearningStudio({
 
             {relatedVideos.length > 0 && (
               <div className="space-y-3">
-                <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#8A4A7B]">
+                <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#8F3F5E]">
                   {copy.relatedVideos}
                 </h4>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -1031,11 +1031,11 @@ export function FemtechLifeStageLearningStudio({
               <div className="space-y-1">
                 <h3
                   id={`explore-topics-${stage.id}`}
-                  className="font-display text-xl font-semibold text-[#4C1E44]"
+                  className="font-display text-xl font-semibold text-[#3D1833]"
                 >
                   {copy.relatedTopics}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#6B5368]">
+                <p className="text-sm leading-relaxed text-[#6E5960]">
                   {copy.exploreDescription}
                 </p>
               </div>
@@ -1045,24 +1045,24 @@ export function FemtechLifeStageLearningStudio({
                   return (
                     <article
                       key={key}
-                      className="flex h-full flex-col rounded-[1.4rem] border border-[#E7D3E6] bg-[#FFFDFE] p-4 shadow-xs"
+                      className="flex h-full flex-col rounded-[1.4rem] border border-[#EDE0DE] bg-[#FFFDFC] p-4 shadow-xs"
                     >
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E7D3E6] bg-[#F6E1F0] text-[#8A4A7B]">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#EDE0DE] bg-[#F7E6E7] text-[#8F3F5E]">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
-                      <h4 className="mt-3 font-display text-base font-semibold text-[#4C1E44]">
+                      <h4 className="mt-3 font-display text-base font-semibold text-[#3D1833]">
                         {data.title}
                       </h4>
-                      <p className="mt-1 flex-1 text-xs leading-relaxed text-[#6B5368]">
+                      <p className="mt-1 flex-1 text-xs leading-relaxed text-[#6E5960]">
                         {data.points[0]}
                       </p>
                       <button
                         type="button"
                         onClick={openLearnTab}
-                        className="mt-3 inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full bg-[#FAF2F9] px-3 py-1.5 text-xs font-semibold text-[#4C1E44] transition-colors hover:bg-[#F4D9EA]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B]"
+                        className="mt-3 inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full bg-[#FAF4F2] px-3 py-1.5 text-xs font-semibold text-[#3D1833] transition-colors hover:bg-[#F7DFE3]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F3F5E]"
                       >
                         {copy.learn}
-                        <ArrowRight className="h-3.5 w-3.5 text-[#8A4A7B]" aria-hidden="true" />
+                        <ArrowRight className="h-3.5 w-3.5 text-[#8F3F5E]" aria-hidden="true" />
                       </button>
                     </article>
                   );
@@ -1072,26 +1072,26 @@ export function FemtechLifeStageLearningStudio({
 
             <section
               aria-labelledby={`myth-fact-${stage.id}`}
-              className="rounded-[1.5rem] border border-[#E7D3E6] bg-gradient-to-br from-[#F2E0EF]/65 to-[#FFFDFE] p-5 sm:p-6"
+              className="rounded-[1.5rem] border border-[#EDE0DE] bg-gradient-to-br from-[#F6E4E6]/65 to-[#FFFDFC] p-5 sm:p-6"
             >
               <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E7D3E6] bg-[#FFFDFE] text-[#8A4A7B]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#EDE0DE] bg-[#FFFDFC] text-[#8F3F5E]">
                   <Lightbulb className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1 space-y-3">
                   <h3
                     id={`myth-fact-${stage.id}`}
-                    className="font-display text-xl font-semibold text-[#4C1E44]"
+                    className="font-display text-xl font-semibold text-[#3D1833]"
                   >
                     {copy.mythFact}
                   </h3>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8A4A7B]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8F3F5E]">
                     {copy.myth}
                   </p>
                   <p
-                    className={`rounded-xl p-2 text-sm leading-relaxed text-[#6B5368] transition-colors ${
+                    className={`rounded-xl p-2 text-sm leading-relaxed text-[#6E5960] transition-colors ${
                       narration.activeSegmentId === `ls-myth-${stage.id}`
-                        ? "bg-[#F4D9EA]/55 text-[#4C1E44]"
+                        ? "bg-[#F7DFE3]/55 text-[#3D1833]"
                         : ""
                     }`}
                   >
@@ -1101,7 +1101,7 @@ export function FemtechLifeStageLearningStudio({
                     type="button"
                     aria-expanded={factVisible}
                     onClick={() => setFactVisible((visible) => !visible)}
-                    className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full bg-[#8A4A7B] px-4 py-2 text-xs font-semibold text-[#FFFDFE] transition-colors hover:bg-[#4C1E44] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B] focus-visible:ring-offset-2"
+                    className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full bg-[#8F3F5E] px-4 py-2 text-xs font-semibold text-[#FFFDFC] transition-colors hover:bg-[#3D1833] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F3F5E] focus-visible:ring-offset-2"
                   >
                     {factVisible ? copy.hideFact : copy.revealFact}
                   </button>
@@ -1109,14 +1109,14 @@ export function FemtechLifeStageLearningStudio({
                     <div
                       className={`space-y-1 rounded-xl border p-4 transition-colors ${
                         narration.activeSegmentId === `ls-fact-${stage.id}`
-                          ? "border-[#5C3156] bg-[#F4D9EA]/65"
-                          : "border-[#E7D3E6] bg-[#F6E1F0]/80"
+                          ? "border-[#4A1D3D] bg-[#F7DFE3]/65"
+                          : "border-[#EDE0DE] bg-[#F7E6E7]/80"
                       }`}
                     >
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C3156]">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4A1D3D]">
                         {copy.fact}
                       </p>
-                      <p className="text-sm leading-relaxed text-[#4C1E44]">
+                      <p className="text-sm leading-relaxed text-[#3D1833]">
                         {fact}
                       </p>
                     </div>
@@ -1146,7 +1146,7 @@ export function FemtechLifeStageLearningStudio({
             >
               <h3
                 id={`faq-title-${stage.id}`}
-                className="font-display text-xl font-semibold text-[#4C1E44]"
+                className="font-display text-xl font-semibold text-[#3D1833]"
               >
                 {copy.faqs}
               </h3>
@@ -1160,12 +1160,12 @@ export function FemtechLifeStageLearningStudio({
                   return (
                     <details
                       key={question}
-                      className="group rounded-[1.3rem] border border-[#E7D3E6] bg-[#FFFDFE] p-4 shadow-xs open:border-[#8A4A7B]/55"
+                      className="group rounded-[1.3rem] border border-[#EDE0DE] bg-[#FFFDFC] p-4 shadow-xs open:border-[#8F3F5E]/55"
                     >
-                      <summary className="cursor-pointer list-none font-semibold leading-relaxed text-[#4C1E44] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B] [&::-webkit-details-marker]:hidden">
+                      <summary className="cursor-pointer list-none font-semibold leading-relaxed text-[#3D1833] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F3F5E] [&::-webkit-details-marker]:hidden">
                         {question}
                       </summary>
-                      <p className="mt-3 border-t border-[#E7D3E6] pt-3 text-sm leading-relaxed text-[#6B5368]">
+                      <p className="mt-3 border-t border-[#EDE0DE] pt-3 text-sm leading-relaxed text-[#6E5960]">
                         {answers[index]}
                       </p>
                     </details>
@@ -1176,16 +1176,16 @@ export function FemtechLifeStageLearningStudio({
 
             <section
               aria-labelledby={`chapter-map-title-${stage.id}`}
-              className="space-y-4 rounded-[1.5rem] border border-[#E7D3E6] bg-gradient-to-br from-[#F6E1F0]/75 to-[#FFFDFE] p-5 sm:p-6"
+              className="space-y-4 rounded-[1.5rem] border border-[#EDE0DE] bg-gradient-to-br from-[#F7E6E7]/75 to-[#FFFDFC] p-5 sm:p-6"
             >
               <div className="space-y-1">
                 <h3
                   id={`chapter-map-title-${stage.id}`}
-                  className="font-display text-xl font-semibold text-[#4C1E44]"
+                  className="font-display text-xl font-semibold text-[#3D1833]"
                 >
                   {copy.chapterMap}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#6B5368]">
+                <p className="text-sm leading-relaxed text-[#6E5960]">
                   {copy.chapterPreview}
                 </p>
               </div>
@@ -1203,10 +1203,10 @@ export function FemtechLifeStageLearningStudio({
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setSelectedChapter(stageId)}
-                      className={`flex min-h-[4.5rem] flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B] ${
+                      className={`flex min-h-[4.5rem] flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F3F5E] ${
                         selected
-                          ? "border-[#8A4A7B] bg-[#8A4A7B] text-[#FFFDFE] shadow-xs"
-                          : "border-[#E7D3E6] bg-[#FFFDFE] text-[#4C1E44] hover:border-[#8A4A7B]/50 hover:bg-[#F6E1F0]"
+                          ? "border-[#8F3F5E] bg-[#8F3F5E] text-[#FFFDFC] shadow-xs"
+                          : "border-[#EDE0DE] bg-[#FFFDFC] text-[#3D1833] hover:border-[#8F3F5E]/50 hover:bg-[#F7E6E7]"
                       }`}
                     >
                       <span className="text-[10px] font-bold tabular-nums">
@@ -1221,25 +1221,25 @@ export function FemtechLifeStageLearningStudio({
               </div>
               <article
                 aria-live="polite"
-                className="flex flex-col gap-3 rounded-xl border border-[#E7D3E6] bg-[#FFFDFE] p-4 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-xl border border-[#EDE0DE] bg-[#FFFDFC] p-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="space-y-1">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8A4A7B]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8F3F5E]">
                     {copy.stagePrefix} {chapterPreview.number}
                   </p>
-                  <h4 className="font-display text-base font-semibold text-[#4C1E44]">
+                  <h4 className="font-display text-base font-semibold text-[#3D1833]">
                     {chapterPreview.title}
                   </h4>
-                  <p className="text-xs leading-relaxed text-[#6B5368]">
+                  <p className="text-xs leading-relaxed text-[#6E5960]">
                     {chapterPreview.introduction}
                   </p>
                 </div>
                 <Link
                   href={`/femtech/life-stages/${selectedChapter}`}
-                  className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 self-start rounded-full border border-[#E7D3E6] bg-[#F4D9EA]/65 px-4 py-2 text-xs font-semibold text-[#4C1E44] transition-colors hover:bg-[#F2E0EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B] sm:self-center"
+                  className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 self-start rounded-full border border-[#EDE0DE] bg-[#F7DFE3]/65 px-4 py-2 text-xs font-semibold text-[#3D1833] transition-colors hover:bg-[#F6E4E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F3F5E] sm:self-center"
                 >
                   {copy.openChapter}
-                  <ArrowRight className="h-3.5 w-3.5 text-[#8A4A7B]" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#8F3F5E]" aria-hidden="true" />
                 </Link>
               </article>
             </section>
@@ -1254,22 +1254,22 @@ export function FemtechLifeStageLearningStudio({
         onClick={(event) => {
           if (event.target === event.currentTarget) setActiveVideo(null);
         }}
-        className="m-auto max-h-[92vh] w-[min(96vw,64rem)] max-w-none overflow-y-auto rounded-[1.5rem] border border-[#E7D3E6] bg-[#FFFDFE] p-0 text-[#4C1E44] shadow-[0_24px_60px_-20px_rgba(76,30,68,0.35)] backdrop:bg-[#4C1E44]/65"
+        className="m-auto max-h-[92vh] w-[min(96vw,64rem)] max-w-none overflow-y-auto rounded-[1.5rem] border border-[#EDE0DE] bg-[#FFFDFC] p-0 text-[#3D1833] shadow-[0_24px_60px_-20px_rgba(76,30,68,0.35)] backdrop:bg-[#3D1833]/65"
       >
         {activeVideo && (
           <div className="space-y-4 p-4 sm:p-6">
             <header className="flex items-start justify-between gap-4">
               <div className="min-w-0 space-y-1">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A4A7B]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8F3F5E]">
                   {copy.videoPlayer} · {activeVideo.publisher}
                 </p>
                 <h3
                   id={`video-title-${stage.id}`}
-                  className="font-display text-xl font-semibold leading-snug text-[#4C1E44] sm:text-2xl"
+                  className="font-display text-xl font-semibold leading-snug text-[#3D1833] sm:text-2xl"
                 >
                   {activeVideo.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#6B5368]">
+                <p className="text-sm leading-relaxed text-[#6E5960]">
                   {activeVideo.description}
                 </p>
               </div>
@@ -1277,15 +1277,15 @@ export function FemtechLifeStageLearningStudio({
                 type="button"
                 autoFocus
                 onClick={() => setActiveVideo(null)}
-                className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-[#E7D3E6] bg-[#FFFDFE] px-3.5 py-2 text-xs font-semibold text-[#4C1E44] transition-colors hover:bg-[#F6E1F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B]"
+                className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-[#EDE0DE] bg-[#FFFDFC] px-3.5 py-2 text-xs font-semibold text-[#3D1833] transition-colors hover:bg-[#F7E6E7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F3F5E]"
               >
-                <ArrowLeft className="h-4 w-4 text-[#8A4A7B]" aria-hidden="true" />
+                <ArrowLeft className="h-4 w-4 text-[#8F3F5E]" aria-hidden="true" />
                 <span className="hidden sm:inline">{copy.backToWatch}</span>
                 <span className="sr-only sm:hidden">{copy.closePlayer}</span>
               </button>
             </header>
 
-            <div className="aspect-video overflow-hidden rounded-xl border border-[#E7D3E6] bg-[#4C1E44]">
+            <div className="aspect-video overflow-hidden rounded-xl border border-[#EDE0DE] bg-[#3D1833]">
               <iframe
                 key={activeVideo.videoId}
                 src={getEmbedUrl(activeVideo, language)}
@@ -1296,15 +1296,15 @@ export function FemtechLifeStageLearningStudio({
                 referrerPolicy="strict-origin-when-cross-origin"
               />
             </div>
-            <p className="text-xs leading-relaxed text-[#6B5368]">
+            <p className="text-xs leading-relaxed text-[#6E5960]">
               {copy.captionsNote}
             </p>
 
-            <details className="rounded-xl border border-[#E7D3E6] bg-[#F6E1F0]/60 p-4">
-              <summary className="cursor-pointer font-semibold text-[#4C1E44] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B] [&::-webkit-details-marker]:hidden">
+            <details className="rounded-xl border border-[#EDE0DE] bg-[#F7E6E7]/60 p-4">
+              <summary className="cursor-pointer font-semibold text-[#3D1833] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F3F5E] [&::-webkit-details-marker]:hidden">
                 {copy.transcriptNotes}
               </summary>
-              <p className="mt-3 text-xs leading-relaxed text-[#6B5368]">
+              <p className="mt-3 text-xs leading-relaxed text-[#6E5960]">
                 {copy.transcriptDisclaimer}
               </p>
               <ul className="mt-3 space-y-2">
@@ -1315,11 +1315,11 @@ export function FemtechLifeStageLearningStudio({
                 ].map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-2 text-sm leading-relaxed text-[#6B5368]"
+                    className="flex items-start gap-2 text-sm leading-relaxed text-[#6E5960]"
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8A4A7B]"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8F3F5E]"
                     />
                     <span>{point}</span>
                   </li>
@@ -1330,7 +1330,7 @@ export function FemtechLifeStageLearningStudio({
             <section aria-labelledby={`video-related-${stage.id}`} className="space-y-2">
               <h4
                 id={`video-related-${stage.id}`}
-                className="text-xs font-semibold uppercase tracking-[0.12em] text-[#4C1E44]"
+                className="text-xs font-semibold uppercase tracking-[0.12em] text-[#3D1833]"
               >
                 {copy.relatedTopics}
               </h4>
@@ -1343,7 +1343,7 @@ export function FemtechLifeStageLearningStudio({
                       setActiveVideo(null);
                       setActiveTab("learn");
                     }}
-                    className="inline-flex min-h-9 items-center rounded-full border border-[#E7D3E6] bg-[#F6E1F0]/75 px-3 py-1.5 text-xs font-medium text-[#4C1E44] transition-colors hover:bg-[#F4D9EA]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B]"
+                    className="inline-flex min-h-9 items-center rounded-full border border-[#EDE0DE] bg-[#F7E6E7]/75 px-3 py-1.5 text-xs font-medium text-[#3D1833] transition-colors hover:bg-[#F7DFE3]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F3F5E]"
                   >
                     {data.title}
                   </button>
@@ -1355,10 +1355,10 @@ export function FemtechLifeStageLearningStudio({
               href={activeVideo.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#E7D3E6] bg-[#FFFDFE] px-4 py-2 text-xs font-semibold text-[#4C1E44] transition-colors hover:bg-[#F6E1F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4A7B]"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#EDE0DE] bg-[#FFFDFC] px-4 py-2 text-xs font-semibold text-[#3D1833] transition-colors hover:bg-[#F7E6E7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F3F5E]"
             >
               {copy.openSource}
-              <ExternalLink className="h-3.5 w-3.5 text-[#8A4A7B]" aria-hidden="true" />
+              <ExternalLink className="h-3.5 w-3.5 text-[#8F3F5E]" aria-hidden="true" />
             </a>
           </div>
         )}

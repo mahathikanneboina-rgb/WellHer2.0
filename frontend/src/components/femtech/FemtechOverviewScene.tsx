@@ -46,7 +46,7 @@ function FloatingCycleScene({ animated }: { animated: boolean }) {
         intensity={1.5}
         color="#FFF8F4"
       />
-      <pointLight position={[-2.8, 0.8, 1.6]} intensity={0.5} color="#D9C2ED" />
+      <pointLight position={[-2.8, 0.8, 1.6]} intensity={0.5} color="#E5CED2" />
 
       <group ref={orbitRef}>
         <mesh rotation={[0.8, 0.1, 0.3]}>
@@ -55,7 +55,7 @@ function FloatingCycleScene({ animated }: { animated: boolean }) {
         </mesh>
         <mesh rotation={[1.15, -0.3, -0.5]}>
           <torusGeometry args={[2.55, 0.007, 8, 120]} />
-          <meshBasicMaterial color="#B494BE" transparent opacity={0.38} />
+          <meshBasicMaterial color="#C297A5" transparent opacity={0.38} />
         </mesh>
         <mesh rotation={[0.42, 0.55, 0.9]}>
           <torusGeometry args={[1.88, 0.006, 8, 120]} />
@@ -64,7 +64,7 @@ function FloatingCycleScene({ animated }: { animated: boolean }) {
 
         {[
           { position: [-2.08, 0.57, 0.24], color: "#78A98A" },
-          { position: [1.67, 1.48, 0.16], color: "#AD8BBC" },
+          { position: [1.67, 1.48, 0.16], color: "#B98B9A" },
           { position: [2.26, -0.18, 0.3], color: "#E3A48E" },
           { position: [-1.46, -1.32, 0.25], color: "#D889A2" },
         ].map((node, index) => (
@@ -112,7 +112,7 @@ function FloatingCycleScene({ animated }: { animated: boolean }) {
         size={2}
         speed={animated ? 0.35 : 0}
         opacity={0.42}
-        color="#A78BB8"
+        color="#B88D9B"
       />
     </>
   );
@@ -184,10 +184,10 @@ export function FemtechOverviewScene() {
           />
         )}
 
-        <span className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 rounded-full border border-white/80 bg-white/80 px-2.5 py-1.5 text-[9px] font-semibold text-[#4C1E44] shadow-sm backdrop-blur-md sm:left-4 sm:px-3 sm:text-[10px]">
+        <span className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 rounded-full border border-white/80 bg-white/80 px-2.5 py-1.5 text-[9px] font-semibold text-[#3D1833] shadow-sm backdrop-blur-md sm:left-4 sm:px-3 sm:text-[10px]">
           Cycle phases
         </span>
-        <span className="pointer-events-none absolute right-2 top-[18%] rounded-full border border-white/80 bg-white/80 px-2.5 py-1.5 text-[9px] font-semibold text-[#4C1E44] shadow-sm backdrop-blur-md sm:right-4 sm:px-3 sm:text-[10px]">
+        <span className="pointer-events-none absolute right-2 top-[18%] rounded-full border border-white/80 bg-white/80 px-2.5 py-1.5 text-[9px] font-semibold text-[#3D1833] shadow-sm backdrop-blur-md sm:right-4 sm:px-3 sm:text-[10px]">
           Hormone health
         </span>
 

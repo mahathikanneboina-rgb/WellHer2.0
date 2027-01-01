@@ -236,3 +236,75 @@ export interface ExploreLearningProgress {
 export interface ExploreProgressData {
   progress: ExploreLearningProgress;
 }
+
+export const HEALTH_REPORT_MIME_TYPES = [
+  "application/pdf",
+  "image/png",
+  "image/jpeg",
+] as const;
+
+export type HealthReportMimeType = (typeof HEALTH_REPORT_MIME_TYPES)[number];
+
+export type HealthReportLabStatus =
+  | "high"
+  | "low"
+  | "within-range"
+  | "undetermined";
+
+export interface HealthReportLabItem {
+  testName: string;
+  value: string;
+  unit: string;
+  referenceRange: string;
+  status: HealthReportLabStatus;
+  rawLine: string;
+}
+
+export type HealthReportExtractionStatus =
+  | "extracted"
+  | "no-text-found"
+  | "image-requires-vision-ai"
+  | "unsupported";
+
+export type HealthReportAiStatus =
+  | "explained"
+  | "not-configured"
+  | "no-text"
+  | "error";
+
+export interface HealthReportSummary {
+  id: string;
+  title: string;
+  reportDate: string | null; // YYYY-MM-DD or null
+  originalFileName: string;
+  mimeType: HealthReportMimeType;
+  fileSizeBytes: number;
+  extractionStatus: HealthReportExtractionStatus;
+  extractedCount: number;
+  aiStatus: HealthReportAiStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface HealthReportDetail extends HealthReportSummary {
+  notes: string;
+  extractedText: string;
+  parsedItems: HealthReportLabItem[];
+  aiExplanation: string;
+  aiProvider: "xai-grok" | "none";
+}
+
+export interface HealthReportsListData {
+  reports: HealthReportSummary[];
+  aiConfigured: boolean;
+}
+
+export interface HealthReportDetailData {
+  report: HealthReportDetail;
+  aiConfigured: boolean;
+}
+
+export interface HealthReportDeleteData {
+  id: string;
+  deleted: boolean;
+}

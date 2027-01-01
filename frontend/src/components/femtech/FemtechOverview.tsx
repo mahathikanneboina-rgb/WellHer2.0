@@ -71,13 +71,38 @@ export function FemtechOverview() {
       {/* 2. Four Quick-Access Summary Cards (Real user data when logged in, exact reference look) */}
       <FemtechQuickCards />
 
-      {/* 3. Full-Width Extended Second Banner (gap filled, zero flowers) */}
+      {/* 3. Full-Width Extended Second Banner — clean serene woman (no food, leaves, or glass) */}
       <section
         aria-labelledby="femtech-patterns-title"
-        className="relative w-full overflow-hidden rounded-[1.8rem] border border-[#EDE0DE] bg-gradient-to-r from-[#FAF0EE] via-[#F9ECED] to-[#F7E5E7] shadow-[0_12px_28px_-20px_rgba(61,24,51,0.15)]"
+        className="relative w-full overflow-hidden rounded-[1.8rem] border border-[#EDE0DE] bg-gradient-to-r from-[#F9EEEC] via-[#F9EEEC] to-[#F3D6DB] shadow-[0_12px_28px_-20px_rgba(61,24,51,0.15)] lg:min-h-[340px]"
       >
-        <div className="grid w-full grid-cols-1 items-center lg:grid-cols-12">
-          <div className="relative z-10 space-y-4 px-6 py-8 sm:px-9 sm:py-9 lg:col-span-6 lg:px-11">
+        {/* Full uncropped woman portrait balanced toward the middle with seamless fade mask on both sides */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden justify-end lg:flex lg:pr-10 xl:pr-16"
+        >
+          <div
+            className="relative aspect-[16/9] h-full shrink-0"
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(to right, transparent 0%, black 30%, black 94%, transparent 100%)",
+              maskImage:
+                "linear-gradient(to right, transparent 0%, black 30%, black 94%, transparent 100%)",
+            }}
+          >
+            <Image
+              src="/femtech/dashboard/serene-woman-clean.jpg"
+              alt=""
+              fill
+              unoptimized
+              sizes="680px"
+              className="object-contain object-center"
+            />
+          </div>
+        </div>
+
+        <div className="relative z-10 grid w-full grid-cols-1 items-center lg:min-h-[340px] lg:grid-cols-12">
+          <div className="space-y-4 px-6 py-8 sm:px-9 sm:py-9 lg:col-span-6 lg:px-11">
             <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7D5668]">
               <span className="h-px w-6 bg-[#B28799]" aria-hidden="true" />
               A deeper view of FemTech
@@ -112,22 +137,16 @@ export function FemtechOverview() {
             </div>
           </div>
 
-          {/* Right Clean Woman-in-Circle Artwork extending smoothly to fill full width */}
-          <div className="relative flex w-full items-center justify-end overflow-hidden lg:col-span-6 lg:self-stretch">
-            <div className="relative aspect-[392/198] w-full">
-              <Image
-                src="/femtech/dashboard/patterns-woman-clean.jpg"
-                alt="Serene woman profile inside a soft blush wellness circle surrounded by cycle and wellbeing symbols"
-                fill
-                unoptimized
-                sizes="(max-width: 1024px) 100vw, 580px"
-                className="object-contain object-right"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#F9ECED] to-transparent"
-              />
-            </div>
+          {/* Mobile & Tablet portrait image stacked neatly below copy */}
+          <div className="relative aspect-[16/9] w-full overflow-hidden lg:hidden">
+            <Image
+              src="/femtech/dashboard/serene-woman-clean.jpg"
+              alt="Serene illustrated woman with flowing dark hair in a soft pink top on a clean warm blush background"
+              fill
+              unoptimized
+              sizes="100vw"
+              className="object-cover object-right"
+            />
           </div>
         </div>
       </section>
