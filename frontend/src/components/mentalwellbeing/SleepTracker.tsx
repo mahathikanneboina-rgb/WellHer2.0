@@ -61,7 +61,7 @@ export function SleepTracker({
   const [wakeTime, setWakeTime] = useState("06:30");
   const [bedTime, setBedTime] = useState("23:00");
 
-  const currentTime = useMemo(() => formatCurrentTime(new Date()), [mode]);
+  const currentTime = useMemo(() => formatCurrentTime(new Date()), []);
 
   const calculatedTimes = useMemo(() => {
     if (mode === "wake") {

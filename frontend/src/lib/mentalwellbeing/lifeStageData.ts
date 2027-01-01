@@ -8,14 +8,16 @@ export type LifeStageSlug =
   | "menopause-older";
 
 export type BrainRegionKey =
-  | "prefrontal-cortex"
+  | "frontal-lobe"
+  | "parietal-lobe"
+  | "temporal-lobe"
+  | "occipital-lobe"
+  | "cerebellum"
+  | "brainstem"
   | "hippocampus"
   | "amygdala"
-  | "cerebellum"
-  | "hypothalamus"
-  | "occipital-lobe"
-  | "temporal-lobe"
-  | "parietal-lobe";
+  | "thalamus"
+  | "corpus-callosum";
 
 export type NutritionCategory =
   | "healthy-fats"
@@ -29,8 +31,21 @@ export interface BrainRegionDefinition {
   name: string;
   generalFunction: string;
   location: string;
+  everydayExamples: string;
+  networkCommunication: string;
+  developmentNote: string;
+  scienceFact: string;
   color: string;
   position: [number, number, number];
+  cameraTarget: [number, number, number];
+}
+
+export interface BrainScienceCardItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  explanation: string;
+  takeaway: string;
 }
 
 export interface BrainFoodItem {
@@ -95,78 +110,266 @@ export interface LifeStageDefinition {
 
 export const BRAIN_REGIONS: readonly BrainRegionDefinition[] = [
   {
-    key: "prefrontal-cortex",
-    name: "Prefrontal Cortex",
+    key: "frontal-lobe",
+    name: "Frontal Lobe",
+    location:
+      "Front of both cerebral hemispheres, directly behind the forehead and extending back to the central sulcus.",
     generalFunction:
-      "Supports planning, attention, decision-making, working memory, and thoughtful emotional regulation.",
-    location: "Front of the cerebral cortex, above and behind the eyes.",
+      "Supports executive planning, sustained attention, working memory, speech production, and weighing choices in context—working alongside distributed cortical and subcortical networks.",
+    everydayExamples:
+      "Organizing a study schedule, pausing before reacting in a tense conversation, or choosing steps for a recipe.",
+    networkCommunication:
+      "Exchanges continuous feedback with the parietal lobe for attention, the limbic system (amygdala and hippocampus) for emotional and memory context, and the thalamus for sensory filtering.",
+    developmentNote:
+      "Maturation of prefrontal networks and white-matter myelination continues gradually from childhood into the mid-twenties, and remains adaptable throughout adulthood.",
+    scienceFact:
+      "The prefrontal region of the frontal lobe is one of the last cortical areas to finish refining its synaptic connections.",
     color: "#D97AA6",
-    position: [0, 0.25, 0.65],
-  },
-  {
-    key: "hippocampus",
-    name: "Hippocampus",
-    generalFunction:
-      "Plays a central role in forming new memories, spatial learning, and connecting experiences with context.",
-    location: "Deep within the temporal lobes on both sides of the brain.",
-    color: "#9E6BB8",
-    position: [-0.42, -0.05, 0.05],
-  },
-  {
-    key: "amygdala",
-    name: "Amygdala",
-    generalFunction:
-      "Processes emotional salience, threat awareness, and how strongly we notice or remember emotional events.",
-    location: "Deep within each temporal lobe, near the hippocampus.",
-    color: "#E09A6C",
-    position: [0.38, -0.1, 0.15],
-  },
-  {
-    key: "cerebellum",
-    name: "Cerebellum",
-    generalFunction:
-      "Coordinates smooth movement, posture, balance, and timing—and also contributes to attention and learning.",
-    location: "At the back and base of the brain, beneath the cerebral hemispheres.",
-    color: "#6FA387",
-    position: [0, -0.45, -0.5],
-  },
-  {
-    key: "hypothalamus",
-    name: "Hypothalamus",
-    generalFunction:
-      "Helps regulate sleep-wake timing, body temperature, hunger, thirst, stress signals, and hormones.",
-    location: "Near the center of the brain, below the thalamus and above the pituitary gland.",
-    color: "#C779A4",
-    position: [0, -0.18, 0.42],
-  },
-  {
-    key: "occipital-lobe",
-    name: "Occipital Lobe",
-    generalFunction:
-      "Processes visual information such as shape, colour, depth, and movement.",
-    location: "At the back of the cerebral cortex.",
-    color: "#6DB7C7",
-    position: [0, 0.05, -0.72],
-  },
-  {
-    key: "temporal-lobe",
-    name: "Temporal Lobe",
-    generalFunction:
-      "Supports hearing, language understanding, memory processing, and recognition.",
-    location: "Along both sides of the brain, beneath the parietal lobes.",
-    color: "#D6A85D",
-    position: [-0.58, -0.05, -0.05],
+    position: [0, 0.24, 0.68],
+    cameraTarget: [0.35, 0.45, 2.35],
   },
   {
     key: "parietal-lobe",
     name: "Parietal Lobe",
+    location:
+      "Upper middle portion of both cerebral hemispheres, behind the frontal lobe and above the occipital lobe.",
     generalFunction:
-      "Integrates touch, spatial awareness, body position, attention, and sensory information.",
-    location: "Across the upper middle area of each cerebral hemisphere.",
+      "Integrates touch, temperature, spatial awareness, body position (proprioception), and numerical or visuospatial attention.",
+    everydayExamples:
+      "Reaching accurately for a cup without looking, navigating a crowded room, or reading a map.",
+    networkCommunication:
+      "Partners closely with the frontal lobe for focused attention, the occipital lobe for hand–eye coordination, and the thalamus for incoming sensory relay.",
+    developmentNote:
+      "Sensory maps refine rapidly in childhood through movement and play, while cross-network attention efficiency stays responsive to new physical and mental skills across life.",
+    scienceFact:
+      "Your somatosensory cortex along the front edge of the parietal lobe devotes extra neural space to sensitive areas like the fingertips and lips.",
     color: "#8DAD72",
-    position: [0.05, 0.52, -0.18],
+    position: [0.08, 0.54, -0.15],
+    cameraTarget: [0.4, 1.15, 2.15],
+  },
+  {
+    key: "temporal-lobe",
+    name: "Temporal Lobe",
+    location:
+      "Lower sides of both cerebral hemispheres, roughly behind the temples and above the ears.",
+    generalFunction:
+      "Processes auditory information, spoken and written language comprehension, object/face recognition, and works with medial temporal structures in memory.",
+    everydayExamples:
+      "Following a friend's voice in a café, recognizing a familiar song, or recalling what a word means.",
+    networkCommunication:
+      "Connects directly with the hippocampus and amygdala in its inner fold, and links with frontal language areas via major white-matter tracts.",
+    developmentNote:
+      "Language and auditory circuits tune rapidly in early life and remain capable of learning new languages, music, and vocabulary at every age.",
+    scienceFact:
+      "Specialized patches on the underside of the temporal lobe help the brain recognize familiar faces within fractions of a second.",
+    color: "#D6A85D",
+    position: [-0.6, -0.04, 0.02],
+    cameraTarget: [-2.15, 0.2, 1.35],
+  },
+  {
+    key: "occipital-lobe",
+    name: "Occipital Lobe",
+    location:
+      "Backmost region of the cerebral cortex, resting just above the cerebellum.",
+    generalFunction:
+      "Receives and processes visual signals—colour, edges, motion, depth, and pattern—before sending them to other cortical regions for recognition and action.",
+    everydayExamples:
+      "Reading text on a screen, judging how fast a bicycle is approaching, or noticing subtle colour shifts at sunset.",
+    networkCommunication:
+      "Sends visual streams forward to the parietal lobe (for spatial action) and the temporal lobe (for object and face recognition), guided by thalamic relay.",
+    developmentNote:
+      "Early visual experience shapes primary visual pathways in childhood, while higher-order visual recognition continues to support reading and learning across adulthood.",
+    scienceFact:
+      "Even though it sits at the very back of your head, the occipital lobe processes signals coming from your eyes at the front.",
+    color: "#6DB7C7",
+    position: [0, 0.08, -0.74],
+    cameraTarget: [0.35, 0.3, -2.35],
+  },
+  {
+    key: "cerebellum",
+    name: "Cerebellum",
+    location:
+      "Tucked beneath the occipital lobes at the back and base of the skull, behind the brainstem.",
+    generalFunction:
+      "Coordinates smooth movement, balance, posture, and fine motor timing, and also contributes to cognitive timing, rhythm, and procedural learning.",
+    everydayExamples:
+      "Keeping balance while walking, typing smoothly without looking at every key, or learning a dance step.",
+    networkCommunication:
+      "Loops continuously with the motor cortex, frontal lobe, brainstem, and spinal cord to compare intended movement with real-time sensory feedback.",
+    developmentNote:
+      "Physical coordination and balance skills build steadily through childhood and adolescence and benefit from regular movement and balance practice in later life.",
+    scienceFact:
+      "Despite making up only about 10% of brain volume, the cerebellum holds more than half of the brain's neurons.",
+    color: "#6FA387",
+    position: [0, -0.45, -0.48],
+    cameraTarget: [0.55, -0.45, -2.25],
+  },
+  {
+    key: "brainstem",
+    name: "Brainstem",
+    location:
+      "Base of the brain connecting the cerebrum and cerebellum to the spinal cord (midbrain, pons, and medulla).",
+    generalFunction:
+      "Maintains essential automatic body rhythms—breathing, heart rate, blood pressure, swallowing, and sleep–wake arousal states.",
+    everydayExamples:
+      "Keeping your breathing steady while you sleep, adjusting heart rate when you stand up, or triggering a blink reflex.",
+    networkCommunication:
+      "Acts as the two-way highway between the brain and spinal cord while sending alertness and neuromodulatory signals upward to the thalamus and cortex.",
+    developmentNote:
+      "Core brainstem rhythms mature early to support vital functions, while sleep–wake regulation interacts closely with daily light, stress, and life-stage routines.",
+    scienceFact:
+      "Every nerve signal travelling between your brain and the rest of your body passes through the brainstem.",
+    color: "#C47D9E",
+    position: [0, -0.66, -0.22],
+    cameraTarget: [0.8, -0.7, 2.05],
+  },
+  {
+    key: "hippocampus",
+    name: "Hippocampus",
+    location:
+      "Curved, seahorse-shaped structure nestled deep inside each temporal lobe.",
+    generalFunction:
+      "Plays a central role in encoding new declarative memories, spatial navigation, and linking events with time and context.",
+    everydayExamples:
+      "Remembering where you parked, recalling a conversation from yesterday, or learning new study material.",
+    networkCommunication:
+      "Works closely with the prefrontal cortex to organize memories, the amygdala to tag emotional significance, and cortical areas for long-term storage during sleep.",
+    developmentNote:
+      "Supports lifelong learning and neuroplasticity; consistent sleep, aerobic movement, and low chronic stress help keep hippocampal memory consolidation running smoothly.",
+    scienceFact:
+      "During deep and REM sleep, the hippocampus replays neural patterns from the day to help stabilize new memories.",
+    color: "#9E6BB8",
+    position: [-0.4, -0.05, 0.06],
+    cameraTarget: [-1.85, 0.15, 1.55],
+  },
+  {
+    key: "amygdala",
+    name: "Amygdala",
+    location:
+      "Almond-shaped cluster of nuclei deep in each temporal lobe, just in front of the hippocampus.",
+    generalFunction:
+      "Helps evaluate emotional salience, novelty, and potential threat, collaborating with wider cortical and autonomic circuits rather than acting alone.",
+    everydayExamples:
+      "Noticing a sudden loud noise, feeling alert before a big presentation, or remembering an emotionally meaningful moment vividly.",
+    networkCommunication:
+      "Sends rapid signals to the hypothalamus and brainstem for body arousal while receiving calming, contextual regulation from the frontal lobe.",
+    developmentNote:
+      "Emotional reactivity and regulatory connections with the frontal lobe mature at different paces during adolescence and continue adapting through adulthood.",
+    scienceFact:
+      "The amygdala does not create emotions by itself—emotional experience emerges from communication across the amygdala, insula, frontal cortex, and body.",
+    color: "#E09A6C",
+    position: [0.38, -0.08, 0.16],
+    cameraTarget: [1.85, 0.15, 1.55],
+  },
+  {
+    key: "thalamus",
+    name: "Thalamus",
+    location:
+      "Paired egg-shaped hub deep near the center of the brain, just above the brainstem.",
+    generalFunction:
+      "Acts as a selective relay and filtering hub for nearly all sensory signals (except smell) and helps coordinate attention and sleep–wake states.",
+    everydayExamples:
+      "Tuning out background traffic while reading, or shifting smoothly from quiet rest into alert focus.",
+    networkCommunication:
+      "Maintains two-way loops with every lobe of the cerebral cortex and receives upward state signals from the brainstem.",
+    developmentNote:
+      "Thalamocortical pathways support sensory integration from infancy onward and remain essential for sleep quality and cognitive focus across all life stages.",
+    scienceFact:
+      "During sleep, the thalamus partially dials down incoming sensory signals so the cortex can rest and consolidate memories.",
+    color: "#B47AC9",
+    position: [0, 0.03, 0.02],
+    cameraTarget: [0.85, 0.25, 2.05],
+  },
+  {
+    key: "corpus-callosum",
+    name: "Corpus Callosum",
+    location:
+      "Thick, C-shaped band of myelinated nerve fibers spanning the midline beneath the cerebral cortex.",
+    generalFunction:
+      "Connects the left and right cerebral hemispheres so sensory, motor, language, and reasoning information can be shared rapidly.",
+    everydayExamples:
+      "Coordinating both hands while playing an instrument, or combining visual details with words when describing a picture.",
+    networkCommunication:
+      "Links matching and complementary cortical areas across both hemispheres with over 200 million axons.",
+    developmentNote:
+      "Myelination of corpus callosum fibers increases steadily through childhood and adolescence, supporting faster cross-brain coordination.",
+    scienceFact:
+      "Neither hemisphere works in isolation—everyday tasks like reading, problem-solving, and creativity rely on constant left–right sharing across the corpus callosum.",
+    color: "#E39CC2",
+    position: [0, 0.22, 0.02],
+    cameraTarget: [0.75, 0.65, 2.05],
   },
 ];
+
+export const BRAIN_SCIENCE_CARDS: readonly BrainScienceCardItem[] = [
+  {
+    id: "memory-learning",
+    title: "Memory & Learning",
+    subtitle: "How experiences become recall",
+    explanation:
+      "Learning does not sit in one single spot. The hippocampus helps encode new experiences with context, while sensory and frontal cortical networks gradually store and retrieve them.",
+    takeaway: "Spaced review and active recall strengthen memory pathways more effectively than cramming.",
+  },
+  {
+    id: "neuroplasticity",
+    title: "Neuroplasticity",
+    subtitle: "Your brain adapts across life",
+    explanation:
+      "Neuroplasticity is the brain's ability to reorganize and strengthen synaptic connections in response to practice, new environments, and recovery—not just in youth, but throughout adulthood.",
+    takeaway: "Learning a new skill, instrument, or language keeps neural circuits flexible at any age.",
+  },
+  {
+    id: "sleep-memory",
+    title: "Sleep & Memory",
+    subtitle: "Why rest consolidates learning",
+    explanation:
+      "During sleep, the thalamus quiets outside distractions while hippocampal–cortical dialogue replays and stabilizes the day's memories and clears metabolic byproducts.",
+    takeaway: "Consistent bed and wake times support both memory retention and next-day emotional balance.",
+  },
+  {
+    id: "attention-concentration",
+    title: "Attention & Concentration",
+    subtitle: "Filtering what matters",
+    explanation:
+      "Attention relies on teamwork between frontal planning networks, parietal spatial focus, and thalamic sensory filtering—helping you hold one goal in mind while ignoring noise.",
+    takeaway: "Single-tasking in focused 25-minute blocks reduces cognitive switching fatigue.",
+  },
+  {
+    id: "emotional-processing",
+    title: "Emotional Processing",
+    subtitle: "Networks working together",
+    explanation:
+      "Emotions arise from dynamic conversations between the amygdala, hippocampus, insula, and frontal lobe—combining bodily signals, past context, and thoughtful perspective.",
+    takeaway: "Naming feelings and slowing your breath helps regulatory cortical circuits engage.",
+  },
+  {
+    id: "brain-body-connection",
+    title: "Brain–Body Connection",
+    subtitle: "Two-way communication",
+    explanation:
+      "The brainstem, autonomic nerves, hormones, hydration, and movement continuously inform the brain. Gentle aerobic activity, balanced nutrition, and paced breathing directly support brain readiness.",
+    takeaway: "Caring for sleep, nourishment, and movement is caring for your brain.",
+  },
+];
+
+export function getRegionStageRelevance(
+  stage: LifeStageDefinition,
+  regionKey: BrainRegionKey
+): string {
+  const direct = stage.regionRelevance[regionKey];
+  if (direct) return direct;
+
+  switch (regionKey) {
+    case "brainstem":
+      return `During ${stage.cardTitle}, the brainstem quietly maintains steady breathing, heart rhythms, and sleep–wake transitions that underpin daily energy.`;
+    case "thalamus":
+      return `In ${stage.cardTitle}, the thalamus filters incoming sensory cues and coordinates alertness with rest cycles across cortical networks.`;
+    case "corpus-callosum":
+      return `During ${stage.cardTitle}, the corpus callosum links left and right hemispheres so reasoning, language, movement, and creativity work together smoothly.`;
+    default:
+      return `Plays a supportive role alongside wider brain networks during ${stage.cardTitle}.`;
+  }
+}
 
 export const NUTRITION_CATEGORY_LABELS: ReadonlyArray<{
   value: "all" | NutritionCategory;
@@ -211,7 +414,7 @@ const ALL_LIFE_STAGES: readonly LifeStageDefinition[] = [
     medicalGuidanceNote:
       "For persistent sleep, mood, learning, growth, or behaviour concerns, speak with a paediatrician or qualified child healthcare professional.",
     regionRelevance: {
-      "prefrontal-cortex":
+      "frontal-lobe":
         "Builds planning, self-control, and attention gradually through play, learning, routines, and supportive guidance.",
       hippocampus:
         "Strengthens new memories and helps children connect lessons, experiences, stories, and places.",
@@ -365,7 +568,7 @@ const ALL_LIFE_STAGES: readonly LifeStageDefinition[] = [
     individualVariationNote:
       "Every teenager's pace of development, energy, and learning style is unique.",
     regionRelevance: {
-      "prefrontal-cortex":
+      "frontal-lobe":
         "Continues maturing through the late teens and twenties, gradually strengthening planning, impulse pause, and study focus.",
       hippocampus:
         "Actively supports school learning, new skills, and consolidating memories during deep sleep.",
@@ -515,7 +718,7 @@ const ALL_LIFE_STAGES: readonly LifeStageDefinition[] = [
     individualVariationNote:
       "Workloads, routines, and stress responses vary widely from person to person.",
     regionRelevance: {
-      "prefrontal-cortex":
+      "frontal-lobe":
         "Drives executive planning, prioritizing tasks, and pausing before reacting under pressure.",
       hippocampus:
         "Supports continuous learning, new career skills, and organizing daily memories.",
@@ -667,7 +870,7 @@ const ALL_LIFE_STAGES: readonly LifeStageDefinition[] = [
     medicalGuidanceNote:
       "Pregnancy and postpartum nutrition, fish choices, and supplement needs require individualized guidance from your obstetrician, midwife, or registered dietitian.",
     regionRelevance: {
-      "prefrontal-cortex":
+      "frontal-lobe":
         "Adapts to constant multitasking and caregiving priorities, even when sleep is fragmented.",
       hippocampus:
         "Continues forming memories while managing heightened daily mental load.",
@@ -849,7 +1052,7 @@ const ALL_LIFE_STAGES: readonly LifeStageDefinition[] = [
       },
     ],
     regionRelevance: {
-      "prefrontal-cortex":
+      "frontal-lobe":
         "Helps create simple routines and plans, though fragmented sleep can temporarily increase mental load.",
       hippocampus:
         "Keeps navigating appointments and routines despite short-term attention and memory shifts.",
@@ -1003,7 +1206,7 @@ const ALL_LIFE_STAGES: readonly LifeStageDefinition[] = [
     individualVariationNote:
       "Every woman's midlife schedule, health, and cognitive rhythm is unique.",
     regionRelevance: {
-      "prefrontal-cortex":
+      "frontal-lobe":
         "Supports complex judgment, mentoring, and balancing competing responsibilities.",
       hippocampus:
         "Continues forming new connections when you learn new skills, languages, or hobbies.",
@@ -1153,7 +1356,7 @@ const ALL_LIFE_STAGES: readonly LifeStageDefinition[] = [
     individualVariationNote:
       "Not everyone experiences menopause-related sleep or focus shifts—individual experiences vary.",
     regionRelevance: {
-      "prefrontal-cortex":
+      "frontal-lobe":
         "Continues supporting thoughtful judgment, planning, and lifelong learning.",
       hippocampus:
         "Responds positively to regular walking, reading, social conversation, and good sleep.",
