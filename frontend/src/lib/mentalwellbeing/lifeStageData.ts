@@ -1285,3 +1285,91 @@ export function getLifeStageBySlug(
 ): LifeStageDefinition | undefined {
   return LIFE_STAGES.find((stage) => stage.slug === slug);
 }
+
+export const YOUTUBE_BRAIN_VIDEO_ID = "CurW-sIQPxU";
+
+export interface LifeStageVideoChapter {
+  stageSlug: LifeStageSlug;
+  stageLabel: string;
+  title: string;
+  timeLabel: string;
+  startSeconds: number;
+  endSeconds: number;
+  summary: string;
+}
+
+export const LIFE_STAGE_VIDEO_CHAPTERS: Record<
+  LifeStageSlug,
+  LifeStageVideoChapter
+> = {
+  childhood: {
+    stageSlug: "childhood",
+    stageLabel: "Childhood",
+    title: "Birth to Childhood: Early Brain Development & Structure",
+    timeLabel: "00:08 – 01:44",
+    startSeconds: 8,
+    endSeconds: 104,
+    summary:
+      "Starts at brain development from the womb and walks through how the early brain forms its core structure.",
+  },
+  adolescence: {
+    stageSlug: "adolescence",
+    stageLabel: "Adolescence",
+    title: "Adolescence: Prefrontal Cortex, Speech & Motor Control",
+    timeLabel: "05:47 – 07:00",
+    startSeconds: 347,
+    endSeconds: 420,
+    summary:
+      "Focuses on the prefrontal cortex, executive decision-making, and maturing cortical pathways.",
+  },
+  "young-adulthood": {
+    stageSlug: "young-adulthood",
+    stageLabel: "Young Adulthood",
+    title: "Young Adulthood: Nerve Cells, Synapses & Neocortex",
+    timeLabel: "03:36 – 05:20",
+    startSeconds: 216,
+    endSeconds: 320,
+    summary:
+      "Explains how nerve cells, synapses, and the cerebral cortex power complex thinking and learning.",
+  },
+  "pregnancy-postpartum": {
+    stageSlug: "pregnancy-postpartum",
+    stageLabel: "Pregnancy & Postpartum",
+    title: "Pregnancy & Postpartum: Hypothalamus & Limbic System",
+    timeLabel: "08:24 – 09:17",
+    startSeconds: 504,
+    endSeconds: 557,
+    summary:
+      "Explores the hypothalamus and limbic system involved in emotional processing, bonding, and regulation.",
+  },
+  breastfeeding: {
+    stageSlug: "breastfeeding",
+    stageLabel: "Breastfeeding",
+    title: "Breastfeeding: Pituitary & Pineal Glands",
+    timeLabel: "10:00 – 10:45",
+    startSeconds: 600,
+    endSeconds: 645,
+    summary:
+      "Covers the pituitary and pineal glands that coordinate hormonal signaling and sleep-wake rhythms.",
+  },
+  "midlife-adulthood": {
+    stageSlug: "midlife-adulthood",
+    stageLabel: "Midlife Adulthood",
+    title: "Midlife Adulthood: Thalamus & Corpus Callosum",
+    timeLabel: "07:01 – 08:23",
+    startSeconds: 421,
+    endSeconds: 503,
+    summary:
+      "Shows how the thalamus and corpus callosum integrate sensory signals and coordinate both hemispheres.",
+  },
+  "menopause-older": {
+    stageSlug: "menopause-older",
+    stageLabel: "Menopause & Older",
+    title: "Menopause & Older Adulthood: Cerebral Cortex & Healthy Ageing",
+    timeLabel: "05:00 – 05:46",
+    startSeconds: 300,
+    endSeconds: 346,
+    summary:
+      "Highlights the cerebral cortex and neocortex, plus supportive awareness for healthy cognitive ageing.",
+  },
+};

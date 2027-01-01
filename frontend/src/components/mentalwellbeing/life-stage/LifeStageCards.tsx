@@ -105,7 +105,7 @@ export function LifeStageCards() {
   return (
     <section
       aria-labelledby="mw-lifestage-heading"
-      className="rounded-[2rem] border border-[#F0D6E4] bg-gradient-to-br from-[#FFF6FA] via-white to-[#F7EFFB] p-5 sm:p-7 shadow-[0_14px_34px_-20px_rgba(75,42,82,0.18)] space-y-5"
+      className="relative overflow-hidden rounded-3xl border border-white/75 bg-white/65 backdrop-blur-xl p-6 sm:p-8 shadow-[0_16px_40px_-20px_rgba(130,48,98,0.2)] space-y-6"
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div className="space-y-1.5">

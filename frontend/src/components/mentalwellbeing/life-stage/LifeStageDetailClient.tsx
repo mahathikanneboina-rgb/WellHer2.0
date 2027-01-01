@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowLeft,
   ArrowRight,
@@ -33,7 +34,7 @@ const LifeStageBrainScene = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-[440px] rounded-[2rem] border border-[#ECCEE0] bg-white/80 animate-pulse flex items-center justify-center text-xs text-[#7E6484]">
+      <div className="h-[448px] rounded-3xl border border-white/80 bg-white/65 backdrop-blur-lg animate-pulse flex items-center justify-center text-xs text-[#7E6484]">
         Loading interactive 3D brain experience...
       </div>
     ),
@@ -48,23 +49,41 @@ export function LifeStageDetailClient({ stage }: LifeStageDetailClientProps) {
   const [selectedRegion, setSelectedRegion] =
     useState<BrainRegionKey>("prefrontal-cortex");
   const [answers, setAnswers] = useState<Record<number, number>>({});
-  const howWorksRef = useRef<HTMLDivElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const node = howWorksRef.current;
-    if (!node) return;
+    const root = pageRef.current;
+    if (!root) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    gsap.registerPlugin(ScrollTrigger);
+
     const ctx = gsap.context(() => {
-      gsap.from("[data-brain-card]", {
+      gsap.from("[data-hero-item]", {
         y: 16,
         opacity: 0,
-        duration: 0.55,
-        stagger: 0.1,
+        duration: 0.6,
+        stagger: 0.08,
         ease: "power2.out",
         clearProps: "transform,opacity",
       });
-    }, node);
+
+      const sections = gsap.utils.toArray<HTMLElement>("[data-scroll-reveal]");
+      sections.forEach((el) => {
+        gsap.from(el, {
+          y: 24,
+          opacity: 0,
+          duration: 0.65,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 86%",
+            once: true,
+          },
+        });
+      });
+    }, root);
 
     return () => ctx.revert();
   }, [stage.slug]);
@@ -76,92 +95,89 @@ export function LifeStageDetailClient({ stage }: LifeStageDetailClientProps) {
   );
 
   return (
-    <div className="space-y-6">
-      {/* Header & Back-to-Guide navigation */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="space-y-1.5">
-          <Link
-            href="/mentalwellbeing/life-stage"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7A448C] hover:underline"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Life-Stage Guide
-          </Link>
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <span className="rounded-full border border-[#E4D1EE] bg-[#F5EAF9] px-3 py-0.5 text-xs font-semibold text-[#643E80]">
-              {stage.cardTitle} &middot; {stage.ageBadge}
-            </span>
+    <div ref={pageRef} className="space-y-8">
+      {/* Full-Bleed Hero with Layered Glass */}
+      <section className="relative -mx-4 sm:-mx-6 lg:-mx-8 -mt-6 sm:-mt-8 overflow-hidden border-b border-[#F0D6E4] bg-gradient-to-br from-[#FCEAF3] via-[#FFF9FC] to-[#EFE5FA] px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 left-1/4 h-72 w-72 rounded-full bg-[#F7C9E0]/50 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-20 right-1/4 h-72 w-72 rounded-full bg-[#DEC4F4]/50 blur-3xl"
+        />
+
+        <div className="relative mx-auto max-w-6xl space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Link
+              href="/mentalwellbeing/life-stage"
+              className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/70 backdrop-blur-md px-4 py-1.5 text-xs font-semibold text-[#643A78] hover:bg-white transition-colors"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to Life-Stage Guide
+            </Link>
+
+            <Link
+              href="/mentalwellbeing"
+              className="rounded-full border border-white/80 bg-white/70 backdrop-blur-md px-4 py-1.5 text-xs font-semibold text-[#5A3463] hover:bg-white transition-colors"
+            >
+              Back to Hub
+            </Link>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#3E2245]">
-            {stage.pageTitle}
-          </h1>
-          <p className="text-sm text-[#6E5673] max-w-2xl leading-relaxed">
-            {stage.subtitle}
-          </p>
-        </div>
 
-        <Link
-          href="/mentalwellbeing"
-          className="self-start sm:self-auto rounded-full border border-[#E6D0DF] bg-white px-4 py-1.5 text-xs font-semibold text-[#5A3463] hover:bg-[#FCEFF5] transition-colors shrink-0"
-        >
-          Back to Hub
-        </Link>
-      </div>
+          <div className="rounded-3xl border border-white/80 bg-white/60 backdrop-blur-xl p-6 sm:p-8 shadow-[0_20px_48px_-20px_rgba(130,48,98,0.2)] space-y-4">
+            <div data-hero-item className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full border border-[#E4D1EE] bg-white/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#643E80]">
+                {stage.cardTitle} &middot; {stage.ageBadge}
+              </span>
+              <span className="rounded-full border border-[#F0CFE0] bg-[#FDF1F7] px-3 py-1 text-xs font-semibold text-[#9C4974]">
+                Recommended Sleep: {stage.sleepHoursRecommended}
+              </span>
+            </div>
 
-      {/* Interactive 360° 3D Human Brain */}
-      <LifeStageBrainScene
-        stage={stage}
-        selectedRegion={selectedRegion}
-        onSelectRegion={setSelectedRegion}
-      />
+            <h1
+              data-hero-item
+              className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-[#3E2245] leading-[1.1]"
+            >
+              {stage.pageTitle}
+            </h1>
 
-      {stage.breastfeedingLifeCycle && (
-        <section
-          aria-label="Breastfeeding life cycle"
-          className="rounded-[2rem] border border-[#ECCDD9] bg-gradient-to-br from-[#FFF7FA] to-[#FDF1F6] p-5 sm:p-7 space-y-4"
-        >
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#A44D78]">
-              Breastfeeding Life Cycle
+            <p
+              data-hero-item
+              className="text-sm sm:text-base text-[#614768] max-w-2xl leading-relaxed"
+            >
+              {stage.subtitle}
             </p>
-            <h2 className="mt-1 font-display text-2xl font-semibold text-[#3E2245]">
-              A flexible journey, with support at every stage
-            </h2>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {stage.breastfeedingLifeCycle.map((phase, index) => (
-              <article
-                key={phase.title}
-                className="relative rounded-3xl border border-[#EFD5E1] bg-white p-4 pt-5 shadow-[0_8px_20px_-16px_rgba(118,55,91,.3)]"
-              >
-                <span className="absolute -top-2.5 left-4 h-7 w-7 rounded-full bg-[#D87BA2] text-white text-xs font-bold flex items-center justify-center shadow-sm">
-                  {index + 1}
-                </span>
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#A44D78]">
-                  {phase.period}
-                </p>
-                <h3 className="mt-1 font-display text-lg font-semibold text-[#3E2245]">
-                  {phase.title}
-                </h3>
-                <p className="mt-1.5 text-xs text-[#5E4564] leading-relaxed">
-                  {phase.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
+        </div>
+      </section>
+
+      {/* Interactive 360° Procedural 3D Brain */}
+      <div data-scroll-reveal>
+        <LifeStageBrainScene
+          stage={stage}
+          selectedRegion={selectedRegion}
+          onSelectRegion={setSelectedRegion}
+        />
+      </div>
 
       {/* 1. Explore Your Brain (Clickable Regions) */}
       <section
+        data-scroll-reveal
         aria-label="Explore Your Brain"
-        className="rounded-[2rem] border border-[#EFD6E3] bg-white/95 p-5 sm:p-6 shadow-[0_10px_26px_-18px_rgba(75,42,82,0.18)] space-y-4"
+        className="rounded-3xl border border-white/75 bg-white/70 backdrop-blur-xl p-6 sm:p-8 shadow-[0_14px_34px_-20px_rgba(75,42,82,0.18)] space-y-6"
       >
-        <h2 className="font-display text-2xl font-semibold text-[#3E2245] flex items-center gap-2">
-          <Brain className="h-5 w-5 text-[#9E6BB8]" />
-          1. Explore Your Brain
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="space-y-1">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A68B0]">
+            Interactive Anatomy
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#3E2245] flex items-center gap-2">
+            <Brain className="h-6 w-6 text-[#9E6BB8]" />
+            1. Explore Your Brain
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {BRAIN_REGIONS.map((region) => {
             const active = region.key === selectedRegion;
             return (
@@ -171,19 +187,19 @@ export function LifeStageDetailClient({ stage }: LifeStageDetailClientProps) {
                 onClick={() => setSelectedRegion(region.key)}
                 className={`rounded-2xl border p-4 text-left transition cursor-pointer ${
                   active
-                    ? "border-[#9E6BB8] bg-[#F7EFFB] ring-2 ring-[#E4CEF0]"
-                    : "border-[#EFE0EA] bg-[#FFFAFC] hover:bg-[#FCEFF5]"
+                    ? "border-[#9E6BB8] bg-white ring-2 ring-[#E4CEF0] shadow-sm"
+                    : "border-white/80 bg-white/75 hover:bg-white"
                 }`}
               >
-                <p className="text-xs font-semibold text-[#3E2245] flex items-center gap-1.5">
+                <p className="text-sm font-semibold text-[#3E2245] flex items-center gap-2">
                   <span
                     className="h-2.5 w-2.5 rounded-full shrink-0"
                     style={{ backgroundColor: region.color }}
                   />
                   {region.name}
                 </p>
-                <p className="mt-1.5 text-[11px] text-[#664B6C] leading-relaxed">
-                  {stage.regionRelevance[region.key] ?? region.generalFunction}
+                <p className="mt-2 text-xs text-[#664B6C] leading-relaxed">
+                  {stage.regionRelevance[region.key]}
                 </p>
               </button>
             );
@@ -192,56 +208,58 @@ export function LifeStageDetailClient({ stage }: LifeStageDetailClientProps) {
       </section>
 
       {/* 2. Nutrition for Your Brain */}
-      <BrainNutritionSection
-        stageTitle={stage.cardTitle}
-        foods={stage.foods}
-        medicalGuidanceNote={stage.medicalGuidanceNote}
-      />
+      <div data-scroll-reveal>
+        <BrainNutritionSection
+          stageTitle={stage.cardTitle}
+          foods={stage.foods}
+          medicalGuidanceNote={stage.medicalGuidanceNote}
+        />
+      </div>
 
       {/* 3. How Your Brain Works */}
-      <section ref={howWorksRef} className="space-y-3">
-        <h2 className="font-display text-2xl font-semibold text-[#3E2245]">
-          3. How Your Brain Works During {stage.cardTitle}
-        </h2>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <article
-            data-brain-card
-            className="rounded-[1.75rem] border border-[#EFD6E3] bg-white/95 p-5 space-y-2.5"
-          >
-            <h3 className="font-display text-lg font-semibold text-[#3E2245] flex items-center gap-2">
-              <Brain className="h-4.5 w-4.5 text-[#9E6BB8]" />
+      <section data-scroll-reveal className="space-y-4">
+        <div className="space-y-1">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A68B0]">
+            Stage Neuroscience
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#3E2245]">
+            3. How Your Brain Works During {stage.cardTitle}
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <article className="rounded-3xl border border-white/80 bg-white/75 backdrop-blur-lg p-6 shadow-[0_10px_26px_-18px_rgba(75,42,82,0.16)] space-y-3">
+            <h3 className="font-display text-xl font-semibold text-[#3E2245] flex items-center gap-2">
+              <Brain className="h-5 w-5 text-[#9E6BB8]" />
               Brain &amp; Cognitive Context
             </h3>
-            <p className="text-xs text-[#5E4564] leading-relaxed">
+            <p className="text-sm text-[#5E4564] leading-relaxed">
               {stage.developmentSummary}
             </p>
-            <p className="text-[11px] text-[#84698B] italic">
+            <p className="text-xs text-[#84698B] italic">
               {stage.individualVariationNote}
             </p>
           </article>
 
-          <article
-            data-brain-card
-            className="rounded-[1.75rem] border border-[#E5D5EE] bg-white/95 p-5 space-y-2.5"
-          >
-            <h3 className="font-display text-lg font-semibold text-[#3E2245] flex items-center gap-2">
-              <Moon className="h-4.5 w-4.5 text-[#8768AD]" />
+          <article className="rounded-3xl border border-white/80 bg-white/75 backdrop-blur-lg p-6 shadow-[0_10px_26px_-18px_rgba(75,42,82,0.16)] space-y-3">
+            <h3 className="font-display text-xl font-semibold text-[#3E2245] flex items-center gap-2">
+              <Moon className="h-5 w-5 text-[#8768AD]" />
               Sleep, Learning &amp; Memory
             </h3>
-            <p className="text-xs text-[#5E4564] leading-relaxed">
+            <p className="text-xs font-semibold text-[#6D4180] bg-[#F5EAF9] inline-block px-3 py-1 rounded-full">
+              {stage.sleepHoursRecommended}
+            </p>
+            <p className="text-sm text-[#5E4564] leading-relaxed">
               {stage.sleepAndMemoryNote}
             </p>
           </article>
 
-          <article
-            data-brain-card
-            className="rounded-[1.75rem] border border-[#F0D3E1] bg-white/95 p-5 space-y-2.5"
-          >
-            <h3 className="font-display text-lg font-semibold text-[#3E2245] flex items-center gap-2">
-              <HeartHandshake className="h-4.5 w-4.5 text-[#C45D8B]" />
+          <article className="rounded-3xl border border-white/80 bg-white/75 backdrop-blur-lg p-6 shadow-[0_10px_26px_-18px_rgba(75,42,82,0.16)] space-y-3">
+            <h3 className="font-display text-xl font-semibold text-[#3E2245] flex items-center gap-2">
+              <HeartHandshake className="h-5 w-5 text-[#C45D8B]" />
               Emotional Wellbeing
             </h3>
-            <p className="text-xs text-[#5E4564] leading-relaxed">
+            <p className="text-sm text-[#5E4564] leading-relaxed">
               {stage.emotionalWellbeingNote}
             </p>
           </article>
@@ -249,18 +267,27 @@ export function LifeStageDetailClient({ stage }: LifeStageDetailClientProps) {
       </section>
 
       {/* 4. Daily Brain-Supportive Habits */}
-      <section className="rounded-[2rem] border border-[#E7D5EE] bg-gradient-to-br from-[#FBF5FE] to-[#FDF1F7] p-5 sm:p-7 space-y-4">
-        <h2 className="font-display text-2xl font-semibold text-[#3E2245] flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-[#B463A0]" />
-          4. Daily Brain-Supportive Habits
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <section
+        data-scroll-reveal
+        className="rounded-3xl border border-white/80 bg-gradient-to-br from-[#FBF5FE]/90 to-[#FDF1F7]/90 backdrop-blur-xl p-6 sm:p-8 space-y-6"
+      >
+        <div className="space-y-1">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A68B0]">
+            Everyday Routines
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#3E2245] flex items-center gap-2">
+            <Sparkles className="h-6 w-6 text-[#B463A0]" />
+            4. Daily Brain-Supportive Habits
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {stage.dailyHabits.map((habit) => (
             <div
               key={habit.pillar}
-              className="rounded-2xl border border-[#EAD5E9] bg-white p-4 space-y-1.5"
+              className="rounded-2xl border border-white/85 bg-white/85 backdrop-blur-md p-4 space-y-2 shadow-xs"
             >
-              <span className="inline-block rounded-full bg-[#F5EAF9] px-2.5 py-0.5 text-[10px] font-semibold text-[#6D4180]">
+              <span className="inline-block rounded-full bg-[#F5EAF9] px-3 py-0.5 text-[11px] font-semibold text-[#6D4180]">
                 {habit.pillar}
               </span>
               <p className="text-xs text-[#5E4564] leading-relaxed">
@@ -270,15 +297,15 @@ export function LifeStageDetailClient({ stage }: LifeStageDetailClientProps) {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {stage.activities.map((act) => (
             <Link
               key={act.title}
               href={act.href}
-              className="group rounded-3xl border border-[#EAD5E9] bg-white p-4 flex items-center justify-between gap-3 hover:border-[#C99ED8] transition-all"
+              className="group rounded-3xl border border-white/85 bg-white/85 p-4 flex items-center justify-between gap-4 hover:bg-white transition-all"
             >
               <div>
-                <span className="text-[10px] font-semibold text-[#8A549E]">
+                <span className="text-[11px] font-semibold text-[#8A549E]">
                   {act.tag}
                 </span>
                 <h3 className="text-sm font-semibold text-[#3E2245]">
@@ -292,17 +319,17 @@ export function LifeStageDetailClient({ stage }: LifeStageDetailClientProps) {
       </section>
 
       {/* 5. Did You Know? & 6. Knowledge Check Quiz */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <section className="lg:col-span-5 rounded-[1.75rem] border border-[#EFD6E3] bg-white/95 p-5 sm:p-6 space-y-3">
-          <h2 className="font-display text-xl font-semibold text-[#3E2245] flex items-center gap-2">
+      <div data-scroll-reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <section className="lg:col-span-5 rounded-3xl border border-white/80 bg-white/75 backdrop-blur-lg p-6 space-y-4">
+          <h2 className="font-display text-2xl font-semibold text-[#3E2245] flex items-center gap-2">
             <Lightbulb className="h-5 w-5 text-[#C7854B]" />
             5. Did You Know?
           </h2>
-          <ul className="space-y-2.5 text-xs text-[#5E4564] leading-relaxed">
+          <ul className="space-y-3 text-sm text-[#5E4564] leading-relaxed">
             {stage.didYouKnow.map((fact) => (
               <li
                 key={fact}
-                className="rounded-2xl border border-[#F2E2EC] bg-[#FFFAFC] p-3.5"
+                className="rounded-2xl border border-[#F2E2EC] bg-white/90 p-4 text-xs"
               >
                 {fact}
               </li>
@@ -310,9 +337,9 @@ export function LifeStageDetailClient({ stage }: LifeStageDetailClientProps) {
           </ul>
         </section>
 
-        <section className="lg:col-span-7 rounded-[1.75rem] border border-[#E5D5EE] bg-white/95 p-5 sm:p-6 space-y-4">
+        <section className="lg:col-span-7 rounded-3xl border border-white/80 bg-white/75 backdrop-blur-lg p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display text-xl font-semibold text-[#3E2245] flex items-center gap-2">
+            <h2 className="font-display text-2xl font-semibold text-[#3E2245] flex items-center gap-2">
               <HelpCircle className="h-5 w-5 text-[#9E6BB8]" />
               6. Knowledge Check
             </h2>
@@ -335,12 +362,12 @@ export function LifeStageDetailClient({ stage }: LifeStageDetailClientProps) {
               return (
                 <div
                   key={q.question}
-                  className="rounded-2xl border border-[#EFE0EA] bg-[#FFFAFC] p-4 space-y-2.5"
+                  className="rounded-2xl border border-[#EFE0EA] bg-white/90 p-4 space-y-3"
                 >
                   <p className="text-xs font-semibold text-[#3E2245]">
                     {qIdx + 1}. {q.question}
                   </p>
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     {q.options.map((opt, oIdx) => {
                       const isChosen = chosen === oIdx;
                       const isCorrect = oIdx === q.correctIndex;
@@ -387,12 +414,15 @@ export function LifeStageDetailClient({ stage }: LifeStageDetailClientProps) {
       </div>
 
       {/* Professional Support Guidance */}
-      <section className="rounded-3xl border border-[#E5D5EE] bg-white/95 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-start gap-3">
+      <section
+        data-scroll-reveal
+        className="rounded-3xl border border-white/80 bg-white/75 backdrop-blur-lg p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
+        <div className="flex items-start gap-4">
           <span className="h-10 w-10 shrink-0 rounded-2xl bg-[#F5EAF9] border border-[#E4D1EE] flex items-center justify-center text-[#8C55A4]">
             <Stethoscope className="h-5 w-5" />
           </span>
-          <div className="space-y-0.5">
+          <div className="space-y-1">
             <h2 className="text-sm font-semibold text-[#3E2245]">
               Professional Support &amp; Guidance
             </h2>
