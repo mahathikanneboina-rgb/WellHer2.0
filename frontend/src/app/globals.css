@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+html:has(.mental-wellbeing-shell) {
+  font-size: 90%;
+}
+
 @theme inline {
   /* Official WellHer Botanical Bloom Colour System */
   --color-cream: #fff9f5;          /* Warm Ivory — main background */
